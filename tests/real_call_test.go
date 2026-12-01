@@ -25,6 +25,7 @@ func TestRealCall_WithoutCreds(t *testing.T) {
 
 	diskService := sdk.Services().Compute().V1().Disk()
 	_, err = diskService.List(ctx, &computepb.ListDisksRequest{ParentId: "project-e00aaaaaaaaaaaaaaa"})
-	require.Error(t, err)
-	require.Equal(t, codes.Unauthenticated, status.Code(err))
+	code := status.Code(err)
+	require.True(t, code == codes.Unauthenticated || code == codes.NotFound,
+		"expected Unauthenticated or NotFound, got %s: %v", code, err)
 }

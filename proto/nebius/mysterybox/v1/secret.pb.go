@@ -141,6 +141,9 @@ type SecretSpec struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Description of the secret.
 	Description string `protobuf:"bytes,1,opt,name=description,proto3" json:"description,omitempty"`
+	// The KMS key to be used for encrypting the secret's payload. If not specified, the default KMS key will be used. This parameter must be
+	// specified only during create operations.
+	KmsKeyId *string `protobuf:"bytes,2,opt,name=kms_key_id,json=kmsKeyId,proto3,oneof" json:"kms_key_id,omitempty"`
 	// Specifies the primary version of the secret to update its payload. This parameter should only be provided during update operations.
 	PrimaryVersionId *string `protobuf:"bytes,3,opt,name=primary_version_id,json=primaryVersionId,proto3,oneof" json:"primary_version_id,omitempty"`
 	// Secret's version specification, defines the secret version, including its payload. This parameter must be specified only during create
@@ -183,6 +186,13 @@ func (*SecretSpec) Descriptor() ([]byte, []int) {
 func (x *SecretSpec) GetDescription() string {
 	if x != nil {
 		return x.Description
+	}
+	return ""
+}
+
+func (x *SecretSpec) GetKmsKeyId() string {
+	if x != nil && x.KmsKeyId != nil {
+		return *x.KmsKeyId
 	}
 	return ""
 }
@@ -280,14 +290,18 @@ const file_nebius_mysterybox_v1_secret_proto_rawDesc = "" +
 	"\x06Secret\x12L\n" +
 	"\bmetadata\x18\x01 \x01(\v2\".nebius.common.v1.ResourceMetadataB\f\xe2J\t\x12\aprojectR\bmetadata\x124\n" +
 	"\x04spec\x18\x02 \x01(\v2 .nebius.mysterybox.v1.SecretSpecR\x04spec\x12@\n" +
-	"\x06status\x18\x03 \x01(\v2\".nebius.mysterybox.v1.SecretStatusB\x04\xbaJ\x01\x05R\x06status\"\xe2\x01\n" +
+	"\x06status\x18\x03 \x01(\v2\".nebius.mysterybox.v1.SecretStatusB\x04\xbaJ\x01\x05R\x06status\"\xa8\x02\n" +
 	"\n" +
 	"SecretSpec\x12 \n" +
-	"\vdescription\x18\x01 \x01(\tR\vdescription\x12D\n" +
+	"\vdescription\x18\x01 \x01(\tR\vdescription\x125\n" +
+	"\n" +
+	"kms_key_id\x18\x02 \x01(\tB\x12\xbaJ\x01\x02\xe2J\v\n" +
+	"\tkmssymkeyH\x00R\bkmsKeyId\x88\x01\x01\x12D\n" +
 	"\x12primary_version_id\x18\x03 \x01(\tB\x11\xbaJ\x01\a\xe2J\n" +
 	"\n" +
-	"\bmbsecverH\x00R\x10primaryVersionId\x88\x01\x01\x12U\n" +
-	"\x0esecret_version\x18\x04 \x01(\v2'.nebius.mysterybox.v1.SecretVersionSpecB\x05\xbaJ\x02\x04\x02R\rsecretVersionB\x15\n" +
+	"\bmbsecverH\x01R\x10primaryVersionId\x88\x01\x01\x12U\n" +
+	"\x0esecret_version\x18\x04 \x01(\v2'.nebius.mysterybox.v1.SecretVersionSpecB\x05\xbaJ\x02\x04\x02R\rsecretVersionB\r\n" +
+	"\v_kms_key_idB\x15\n" +
 	"\x13_primary_version_id\"\xc9\x02\n" +
 	"\fSecretStatus\x12>\n" +
 	"\x05state\x18\x01 \x01(\x0e2(.nebius.mysterybox.v1.SecretStatus.StateR\x05state\x129\n" +

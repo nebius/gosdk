@@ -35,7 +35,10 @@ const (
 type JobServiceClient interface {
 	// Returns the specified job.
 	Get(ctx context.Context, in *GetJobRequest, opts ...grpc.CallOption) (*Job, error)
+	// Deprecated: Do not use.
 	// Returns the specified job by name.
+	//
+	// Deprecated: Use List with filter = 'metadata.name = "name"'.
 	GetByName(ctx context.Context, in *GetJobByNameRequest, opts ...grpc.CallOption) (*Job, error)
 	// Retrieves a list of jobs.
 	List(ctx context.Context, in *ListJobsRequest, opts ...grpc.CallOption) (*ListJobsResponse, error)
@@ -66,6 +69,7 @@ func (c *jobServiceClient) Get(ctx context.Context, in *GetJobRequest, opts ...g
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *jobServiceClient) GetByName(ctx context.Context, in *GetJobByNameRequest, opts ...grpc.CallOption) (*Job, error) {
 	out := new(Job)
 	err := c.cc.Invoke(ctx, JobService_GetByName_FullMethodName, in, out, opts...)
@@ -126,7 +130,10 @@ func (c *jobServiceClient) Restart(ctx context.Context, in *RestartJobRequest, o
 type JobServiceServer interface {
 	// Returns the specified job.
 	Get(context.Context, *GetJobRequest) (*Job, error)
+	// Deprecated: Do not use.
 	// Returns the specified job by name.
+	//
+	// Deprecated: Use List with filter = 'metadata.name = "name"'.
 	GetByName(context.Context, *GetJobByNameRequest) (*Job, error)
 	// Retrieves a list of jobs.
 	List(context.Context, *ListJobsRequest) (*ListJobsResponse, error)

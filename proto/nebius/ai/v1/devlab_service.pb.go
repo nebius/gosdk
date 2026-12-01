@@ -139,7 +139,12 @@ type ListDevlabsRequest struct {
 	PageSize int64 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	// The next_page_token from the previous response. Use an empty string for the first page.
 	// Keep parent_id unchanged when you request the next page.
-	PageToken     string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	PageToken string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// Filters results by exact, case-sensitive metadata.name equality. For example: metadata.name = "training".
+	// The name is a JSON string. Escape double quotes and backslashes with a backslash. Other expressions are invalid.
+	// Results can contain multiple resources with the same name.
+	// Keep the filter unchanged across pages.
+	Filter        string `protobuf:"bytes,5,opt,name=filter,proto3" json:"filter,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -191,6 +196,13 @@ func (x *ListDevlabsRequest) GetPageSize() int64 {
 func (x *ListDevlabsRequest) GetPageToken() string {
 	if x != nil {
 		return x.PageToken
+	}
+	return ""
+}
+
+func (x *ListDevlabsRequest) GetFilter() string {
+	if x != nil {
+		return x.Filter
 	}
 	return ""
 }
@@ -464,13 +476,14 @@ const file_nebius_ai_v1_devlab_service_proto_rawDesc = "" +
 	"\x04View\x12\x14\n" +
 	"\x10VIEW_UNSPECIFIED\x10\x00\x12\n" +
 	"\n" +
-	"\x06SECRET\x10\x01\"\x81\x01\n" +
+	"\x06SECRET\x10\x01\"\x99\x01\n" +
 	"\x12ListDevlabsRequest\x12/\n" +
 	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
 	"\aprojectR\bparentId\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
 	"\n" +
-	"page_token\x18\x03 \x01(\tR\tpageToken\"\xb4\x04\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n" +
+	"\x06filter\x18\x05 \x01(\tR\x06filter\"\xb4\x04\n" +
 	"\x13CreateDevlabRequest\x12R\n" +
 	"\bmetadata\x18\x01 \x01(\v2\".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\aprojectR\bmetadata\x124\n" +
 	"\x04spec\x18\x02 \x01(\v2\x18.nebius.ai.v1.DevlabSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12\x17\n" +
@@ -488,10 +501,12 @@ const file_nebius_ai_v1_devlab_service_proto_rawDesc = "" +
 	"\x06devlabR\x02id\"i\n" +
 	"\x13ListDevlabsResponse\x12*\n" +
 	"\x05items\x18\x01 \x03(\v2\x14.nebius.ai.v1.DevlabR\x05items\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\x93\x04\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xd1\x05\n" +
 	"\rDevlabService\x12;\n" +
-	"\x03Get\x12\x1e.nebius.ai.v1.GetDevlabRequest\x1a\x14.nebius.ai.v1.Devlab\x12E\n" +
-	"\tGetByName\x12\".nebius.common.v1.GetByNameRequest\x1a\x14.nebius.ai.v1.Devlab\x12K\n" +
+	"\x03Get\x12\x1e.nebius.ai.v1.GetDevlabRequest\x1a\x14.nebius.ai.v1.Devlab\x12\x82\x02\n" +
+	"\tGetByName\x12\".nebius.common.v1.GetByNameRequest\x1a\x14.nebius.ai.v1.Devlab\"\xba\x01\xd2J\xb3\x01\n" +
+	"\n" +
+	"2027-02-01\x12\xa4\x01Use List with filter = 'metadata.name = \"name\"'. In the CLI, use list --filter. Matching is exact and case-sensitive; duplicate names can return multiple resources.\x88\x02\x01\x12K\n" +
 	"\x04List\x12 .nebius.ai.v1.ListDevlabsRequest\x1a!.nebius.ai.v1.ListDevlabsResponse\x12H\n" +
 	"\x06Create\x12!.nebius.ai.v1.CreateDevlabRequest\x1a\x1b.nebius.common.v1.Operation\x12H\n" +
 	"\x06Delete\x12!.nebius.ai.v1.DeleteDevlabRequest\x1a\x1b.nebius.common.v1.Operation\x12J\n" +

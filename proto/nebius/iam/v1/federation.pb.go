@@ -148,9 +148,15 @@ type FederationSpec struct {
 	// Types that are valid to be assigned to Settings:
 	//
 	//	*FederationSpec_SamlSettings
-	Settings      isFederationSpec_Settings `protobuf_oneof:"settings"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Settings isFederationSpec_Settings `protobuf_oneof:"settings"`
+	// IDs of groups that new users of this federation join automatically.
+	// When `user_account_auto_creation` is enabled, IAM adds users to these groups as it creates their accounts at first sign-in.
+	// Only existing tenant-level groups in the same tenant as the federation are allowed.
+	// This setting does not apply to existing users or manually created accounts.
+	// Updating this list does not modify existing (previously automatically created according to the previous policy) group memberships.
+	DefaultGroupIds []string `protobuf:"bytes,22,rep,name=default_group_ids,json=defaultGroupIds,proto3" json:"default_group_ids,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *FederationSpec) Reset() {
@@ -210,6 +216,13 @@ func (x *FederationSpec) GetSamlSettings() *SamlSettings {
 		if x, ok := x.Settings.(*FederationSpec_SamlSettings); ok {
 			return x.SamlSettings
 		}
+	}
+	return nil
+}
+
+func (x *FederationSpec) GetDefaultGroupIds() []string {
+	if x != nil {
+		return x.DefaultGroupIds
 	}
 	return nil
 }
@@ -362,12 +375,15 @@ const file_nebius_iam_v1_federation_proto_rawDesc = "" +
 	"Federation\x12F\n" +
 	"\bmetadata\x18\x01 \x01(\v2\".nebius.common.v1.ResourceMetadataB\x06\xbaH\x03\xc8\x01\x01R\bmetadata\x129\n" +
 	"\x04spec\x18\x02 \x01(\v2\x1d.nebius.iam.v1.FederationSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12=\n" +
-	"\x06status\x18\x03 \x01(\v2\x1f.nebius.iam.v1.FederationStatusB\x04\xbaJ\x01\x05R\x06status\"\xd6\x02\n" +
+	"\x06status\x18\x03 \x01(\v2\x1f.nebius.iam.v1.FederationStatusB\x04\xbaJ\x01\x05R\x06status\"\x8e\x03\n" +
 	"\x0eFederationSpec\x12;\n" +
 	"\x1auser_account_auto_creation\x18\x01 \x01(\bR\x17userAccountAutoCreation\x12\xaf\x01\n" +
 	"\x06active\x18\x04 \x01(\bB\x96\x01\xd2J\x90\x01\x12\x8d\x01'active' field ignored. Use 'Activate/Deactivate' methods to manage federation state. A newly created federation is always active by default.\x18\x01R\x06active\x12B\n" +
 	"\rsaml_settings\x18\n" +
-	" \x01(\v2\x1b.nebius.iam.v1.SamlSettingsH\x00R\fsamlSettingsB\x11\n" +
+	" \x01(\v2\x1b.nebius.iam.v1.SamlSettingsH\x00R\fsamlSettings\x126\n" +
+	"\x11default_group_ids\x18\x16 \x03(\tB\n" +
+	"\xe2J\a\n" +
+	"\x05groupR\x0fdefaultGroupIdsB\x11\n" +
 	"\bsettings\x12\x05\xbaH\x02\b\x01\"g\n" +
 	"\fSamlSettings\x12\x1d\n" +
 	"\n" +

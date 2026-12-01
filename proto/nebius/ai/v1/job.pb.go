@@ -1236,7 +1236,7 @@ type JobSpec_FileInjection struct {
 	// segments, "." and ".." are not allowed.
 	ContainerPath string `protobuf:"bytes,1,opt,name=container_path,json=containerPath,proto3" json:"container_path,omitempty"`
 	// File content. On create, must contain between 1 byte and 64 KiB
-	// (one mystery box secret payload).
+	// (one SecretStash secret payload).
 	// Returned only by Get with view SECRET.
 	Content       []byte `protobuf:"bytes,2,opt,name=content,proto3" json:"content,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -1287,12 +1287,12 @@ func (x *JobSpec_FileInjection) GetContent() []byte {
 	return nil
 }
 
-// Reference to a MysteryBox secret.
+// Reference to a SecretStash secret.
 type JobSpec_MysteryBoxSecretRef struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// MysteryBox secret ID.
+	// SecretStash secret ID.
 	SecretId string `protobuf:"bytes,1,opt,name=secret_id,json=secretId,proto3" json:"secret_id,omitempty"`
-	// MysteryBox secret version ID.
+	// SecretStash secret version ID.
 	VersionId     string `protobuf:"bytes,2,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1442,7 +1442,7 @@ type JobSpec_VolumeMount_S3Config_Credentials struct {
 }
 
 type JobSpec_VolumeMount_S3Config_MysteryboxSecret struct {
-	// Reference to a MysteryBox secret containing S3 credentials.
+	// Reference to a SecretStash secret containing S3 credentials.
 	MysteryboxSecret *JobSpec_VolumeMount_S3Config_MysteryBoxSecretRef `protobuf:"bytes,5,opt,name=mysterybox_secret,json=mysteryboxSecret,proto3,oneof"`
 }
 
@@ -1514,12 +1514,12 @@ func (x *JobSpec_VolumeMount_S3Config_S3Credentials) GetSessionToken() string {
 	return ""
 }
 
-// Reference to a MysteryBox secret.
+// Reference to a SecretStash secret.
 type JobSpec_VolumeMount_S3Config_MysteryBoxSecretRef struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// MysteryBox secret ID.
+	// SecretStash secret ID.
 	SecretId string `protobuf:"bytes,1,opt,name=secret_id,json=secretId,proto3" json:"secret_id,omitempty"`
-	// MysteryBox secret version ID.
+	// SecretStash secret version ID.
 	VersionId     string `protobuf:"bytes,2,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

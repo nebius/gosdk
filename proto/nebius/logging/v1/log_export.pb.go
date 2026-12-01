@@ -582,11 +582,11 @@ const file_nebius_logging_v1_log_export_proto_rawDesc = "" +
 	"\x06format\x18\x03 \x01(\x0e2#.nebius.logging.v1.LogsExportFormatB\x06\xbaH\x03\xc8\x01\x01R\x06format\"Z\n" +
 	"\x1fNebiusObjectStorageBucketByName\x12\x1a\n" +
 	"\x04name\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name\x12\x1b\n" +
-	"\tparent_id\x18\x02 \x01(\tR\bparentId\"\xc4\x01\n" +
-	"\x1eNebiusObjectStorageDestination\x12$\n" +
-	"\x02id\x18\x01 \x01(\tB\x12\xe2J\x0f\n" +
-	"\rstoragebucketH\x00R\x02id\x12M\n" +
-	"\aby_name\x18\x02 \x01(\v22.nebius.logging.v1.NebiusObjectStorageBucketByNameH\x00R\x06byName\x12#\n" +
+	"\tparent_id\x18\x02 \x01(\tR\bparentId\"\xce\x01\n" +
+	"\x1eNebiusObjectStorageDestination\x12(\n" +
+	"\x02id\x18\x01 \x01(\tB\x16\xbaJ\x01\x02\xe2J\x0f\n" +
+	"\rstoragebucketH\x00R\x02id\x12S\n" +
+	"\aby_name\x18\x02 \x01(\v22.nebius.logging.v1.NebiusObjectStorageBucketByNameB\x04\xbaJ\x01\x02H\x00R\x06byName\x12#\n" +
 	"\robject_prefix\x18\x03 \x01(\tR\fobjectPrefixB\b\n" +
 	"\x06bucket\"\xcf\x01\n" +
 	"\fExportParams\x121\n" +
