@@ -35,7 +35,10 @@ const (
 type DevlabServiceClient interface {
 	// Returns the specified Devlab.
 	Get(ctx context.Context, in *GetDevlabRequest, opts ...grpc.CallOption) (*Devlab, error)
+	// Deprecated: Do not use.
 	// Returns the specified Devlab by name.
+	//
+	// Deprecated: Use List with filter = 'metadata.name = "name"'.
 	GetByName(ctx context.Context, in *v1.GetByNameRequest, opts ...grpc.CallOption) (*Devlab, error)
 	// Retrieves a list of Devlabs.
 	List(ctx context.Context, in *ListDevlabsRequest, opts ...grpc.CallOption) (*ListDevlabsResponse, error)
@@ -66,6 +69,7 @@ func (c *devlabServiceClient) Get(ctx context.Context, in *GetDevlabRequest, opt
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *devlabServiceClient) GetByName(ctx context.Context, in *v1.GetByNameRequest, opts ...grpc.CallOption) (*Devlab, error) {
 	out := new(Devlab)
 	err := c.cc.Invoke(ctx, DevlabService_GetByName_FullMethodName, in, out, opts...)
@@ -126,7 +130,10 @@ func (c *devlabServiceClient) Stop(ctx context.Context, in *StopDevlabRequest, o
 type DevlabServiceServer interface {
 	// Returns the specified Devlab.
 	Get(context.Context, *GetDevlabRequest) (*Devlab, error)
+	// Deprecated: Do not use.
 	// Returns the specified Devlab by name.
+	//
+	// Deprecated: Use List with filter = 'metadata.name = "name"'.
 	GetByName(context.Context, *v1.GetByNameRequest) (*Devlab, error)
 	// Retrieves a list of Devlabs.
 	List(context.Context, *ListDevlabsRequest) (*ListDevlabsResponse, error)

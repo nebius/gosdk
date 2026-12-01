@@ -36,7 +36,10 @@ const (
 type EndpointServiceClient interface {
 	// Returns the specified endpoint.
 	Get(ctx context.Context, in *GetEndpointRequest, opts ...grpc.CallOption) (*Endpoint, error)
+	// Deprecated: Do not use.
 	// Returns the specified endpoint by name.
+	//
+	// Deprecated: Use List with filter = 'metadata.name = "name"'.
 	GetByName(ctx context.Context, in *GetEndpointByNameRequest, opts ...grpc.CallOption) (*Endpoint, error)
 	// Retrieves a list of endpoints.
 	List(ctx context.Context, in *ListEndpointsRequest, opts ...grpc.CallOption) (*ListEndpointsResponse, error)
@@ -69,6 +72,7 @@ func (c *endpointServiceClient) Get(ctx context.Context, in *GetEndpointRequest,
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *endpointServiceClient) GetByName(ctx context.Context, in *GetEndpointByNameRequest, opts ...grpc.CallOption) (*Endpoint, error) {
 	out := new(Endpoint)
 	err := c.cc.Invoke(ctx, EndpointService_GetByName_FullMethodName, in, out, opts...)
@@ -138,7 +142,10 @@ func (c *endpointServiceClient) Stop(ctx context.Context, in *StopEndpointReques
 type EndpointServiceServer interface {
 	// Returns the specified endpoint.
 	Get(context.Context, *GetEndpointRequest) (*Endpoint, error)
+	// Deprecated: Do not use.
 	// Returns the specified endpoint by name.
+	//
+	// Deprecated: Use List with filter = 'metadata.name = "name"'.
 	GetByName(context.Context, *GetEndpointByNameRequest) (*Endpoint, error)
 	// Retrieves a list of endpoints.
 	List(context.Context, *ListEndpointsRequest) (*ListEndpointsResponse, error)
