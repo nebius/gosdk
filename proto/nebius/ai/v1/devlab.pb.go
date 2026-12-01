@@ -424,10 +424,11 @@ type DevlabSpec struct {
 	// starts. Intended for configs, not datasets. Read methods return target
 	// paths. File content is returned only by Get with view SECRET.
 	InjectedFiles []*DevlabSpec_FileInjection `protobuf:"bytes,33,rep,name=injected_files,json=injectedFiles,proto3" json:"injected_files,omitempty"`
-	// The MysteryBox secret that contains the authentication token under the `AUTH_TOKEN` payload key.
+	// The SecretStash secret that contains the authentication token under the `AUTH_TOKEN` payload key.
 	// This field enables an authentication proxy for the Devlab's HTTP ports.
 	// The proxy rejects requests without an `Authorization: Bearer <token>` header that contains the matching token.
-	// If absent, Serverless does not add this bearer-token check.
+	// To disable the bearer-token check, omit the secret reference.
+	// Read methods return the reference in this field.
 	AuthTokenMysteryboxSecret *DevlabSpec_MysteryBoxSecretRef `protobuf:"bytes,34,opt,name=auth_token_mysterybox_secret,json=authTokenMysteryboxSecret,proto3" json:"auth_token_mysterybox_secret,omitempty"`
 	// GPU model and optional count, such as ["H100:8"]. An omitted count means one GPU.
 	// Devlabs accept one entry, including template-based Devlabs. Mutually exclusive with cpu.
@@ -438,9 +439,14 @@ type DevlabSpec struct {
 	// Devlabs accept one entry, including template-based Devlabs. Mutually exclusive with gpu.
 	// Omit platform and preset in Create. Reads include the saved platform and preset.
 	// The caller still selects the disk.
-	Cpu           []string `protobuf:"bytes,37,rep,name=cpu,proto3" json:"cpu,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Cpu []string `protobuf:"bytes,37,rep,name=cpu,proto3" json:"cpu,omitempty"`
+	// Preferred field for the SecretStash secret that contains `AUTH_TOKEN`.
+	// This secret enables bearer-token authentication for the Devlab's HTTP ports.
+	// If you set both secret reference fields, use the same reference in both.
+	// Read methods return the reference in `auth_token_mysterybox_secret`.
+	AuthTokenSecretstashSecret *DevlabSpec_MysteryBoxSecretRef `protobuf:"bytes,38,opt,name=auth_token_secretstash_secret,json=authTokenSecretstashSecret,proto3" json:"auth_token_secretstash_secret,omitempty"`
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
 }
 
 func (x *DevlabSpec) Reset() {
@@ -623,6 +629,13 @@ func (x *DevlabSpec) GetGpu() []string {
 func (x *DevlabSpec) GetCpu() []string {
 	if x != nil {
 		return x.Cpu
+	}
+	return nil
+}
+
+func (x *DevlabSpec) GetAuthTokenSecretstashSecret() *DevlabSpec_MysteryBoxSecretRef {
+	if x != nil {
+		return x.AuthTokenSecretstashSecret
 	}
 	return nil
 }
@@ -1340,7 +1353,7 @@ type DevlabSpec_FileInjection struct {
 	// segments, "." and ".." are not allowed.
 	ContainerPath string `protobuf:"bytes,1,opt,name=container_path,json=containerPath,proto3" json:"container_path,omitempty"`
 	// File content. On create, must contain between 1 byte and 64 KiB
-	// (one mystery box secret payload).
+	// (one SecretStash secret payload).
 	// Returned only by Get with view SECRET.
 	Content       []byte `protobuf:"bytes,2,opt,name=content,proto3" json:"content,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -1457,12 +1470,12 @@ func (x *DevlabSpec_Template) GetInputFieldValues() map[string]*structpb.Value {
 	return nil
 }
 
-// Reference to a MysteryBox secret.
+// Reference to a SecretStash secret.
 type DevlabSpec_MysteryBoxSecretRef struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// MysteryBox secret ID.
+	// SecretStash secret ID.
 	SecretId string `protobuf:"bytes,1,opt,name=secret_id,json=secretId,proto3" json:"secret_id,omitempty"`
-	// MysteryBox secret version ID.
+	// SecretStash secret version ID.
 	VersionId     string `protobuf:"bytes,2,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1521,7 +1534,7 @@ type DevlabSpec_VolumeMount_S3Config struct {
 	Endpoint string `protobuf:"bytes,1,opt,name=endpoint,proto3" json:"endpoint,omitempty"`
 	// S3 region.
 	Region string `protobuf:"bytes,2,opt,name=region,proto3" json:"region,omitempty"`
-	// Reference to a MysteryBox secret containing S3 credentials.
+	// Reference to a SecretStash secret containing S3 credentials.
 	MysteryboxSecret *DevlabSpec_MysteryBoxSecretRef `protobuf:"bytes,3,opt,name=mysterybox_secret,json=mysteryboxSecret,proto3" json:"mysterybox_secret,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
@@ -1586,7 +1599,7 @@ const file_nebius_ai_v1_devlab_proto_rawDesc = "" +
 	"\x06Devlab\x12R\n" +
 	"\bmetadata\x18\x01 \x01(\v2\".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\aprojectR\bmetadata\x124\n" +
 	"\x04spec\x18\x02 \x01(\v2\x18.nebius.ai.v1.DevlabSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x128\n" +
-	"\x06status\x18\x03 \x01(\v2\x1a.nebius.ai.v1.DevlabStatusB\x04\xbaJ\x01\x05R\x06status\"\xf34\n" +
+	"\x06status\x18\x03 \x01(\v2\x1a.nebius.ai.v1.DevlabStatusB\x04\xbaJ\x01\x05R\x06status\"\xeb5\n" +
 	"\n" +
 	"DevlabSpec\x12\x1a\n" +
 	"\x05image\x18\x01 \x01(\tB\x04\xbaJ\x01\x02R\x05image\x12g\n" +
@@ -1615,7 +1628,8 @@ const file_nebius_ai_v1_devlab_proto_rawDesc = "" +
 	"\x0einjected_files\x18! \x03(\v2&.nebius.ai.v1.DevlabSpec.FileInjectionB\x04\xbaJ\x01\x02R\rinjectedFiles\x12s\n" +
 	"\x1cauth_token_mysterybox_secret\x18\" \x01(\v2,.nebius.ai.v1.DevlabSpec.MysteryBoxSecretRefB\x04\xbaJ\x01\x02R\x19authTokenMysteryboxSecret\x12$\n" +
 	"\x03gpu\x18$ \x03(\tB\x12\xbaH\v\x92\x01\b\x10\x01\"\x04r\x02\x10\x01\xbaJ\x01\x02R\x03gpu\x12$\n" +
-	"\x03cpu\x18% \x03(\tB\x12\xbaH\v\x92\x01\b\x10\x01\"\x04r\x02\x10\x01\xbaJ\x01\x02R\x03cpu\x1a\xa9\x03\n" +
+	"\x03cpu\x18% \x03(\tB\x12\xbaH\v\x92\x01\b\x10\x01\"\x04r\x02\x10\x01\xbaJ\x01\x02R\x03cpu\x12v\n" +
+	"\x1dauth_token_secretstash_secret\x18& \x01(\v2,.nebius.ai.v1.DevlabSpec.MysteryBoxSecretRefB\x05\xbaJ\x02\x04\x02R\x1aauthTokenSecretstashSecret\x1a\xa9\x03\n" +
 	"\x13EnvironmentVariable\x126\n" +
 	"\x04name\x18\x01 \x01(\tB\"\xbaH\x1f\xc8\x01\x01r\x1a2\x18^[a-zA-Z_][a-zA-Z0-9_]*$R\x04name\x12\x1b\n" +
 	"\x05value\x18\x02 \x01(\tB\x03\xc0J\x01H\x00R\x05value\x12[\n" +
@@ -1797,25 +1811,26 @@ var file_nebius_ai_v1_devlab_proto_depIdxs = []int32{
 	17, // 10: nebius.ai.v1.DevlabSpec.template:type_name -> nebius.ai.v1.DevlabSpec.Template
 	16, // 11: nebius.ai.v1.DevlabSpec.injected_files:type_name -> nebius.ai.v1.DevlabSpec.FileInjection
 	18, // 12: nebius.ai.v1.DevlabSpec.auth_token_mysterybox_secret:type_name -> nebius.ai.v1.DevlabSpec.MysteryBoxSecretRef
-	8,  // 13: nebius.ai.v1.DevlabStatus.instances:type_name -> nebius.ai.v1.DevlabInstanceStatus
-	2,  // 14: nebius.ai.v1.DevlabStatus.state:type_name -> nebius.ai.v1.DevlabStatus.State
-	7,  // 15: nebius.ai.v1.DevlabStatus.state_details:type_name -> nebius.ai.v1.DevlabStateDetails
-	22, // 16: nebius.ai.v1.DevlabStateDetails.service_error:type_name -> nebius.common.v1.ServiceError
-	3,  // 17: nebius.ai.v1.DevlabInstanceStatus.state:type_name -> nebius.ai.v1.DevlabInstanceStatus.State
-	23, // 18: nebius.ai.v1.DevlabInstanceStatus.compute_instance_state:type_name -> nebius.compute.v1.InstanceStatus.InstanceState
-	18, // 19: nebius.ai.v1.DevlabSpec.EnvironmentVariable.mysterybox_secret:type_name -> nebius.ai.v1.DevlabSpec.MysteryBoxSecretRef
-	0,  // 20: nebius.ai.v1.DevlabSpec.Port.protocol:type_name -> nebius.ai.v1.DevlabSpec.Port.Protocol
-	1,  // 21: nebius.ai.v1.DevlabSpec.VolumeMount.mode:type_name -> nebius.ai.v1.DevlabSpec.VolumeMount.Mode
-	19, // 22: nebius.ai.v1.DevlabSpec.VolumeMount.s3_config:type_name -> nebius.ai.v1.DevlabSpec.VolumeMount.S3Config
-	24, // 23: nebius.ai.v1.DevlabSpec.DiskSpec.type:type_name -> nebius.compute.v1.DiskSpec.DiskType
-	20, // 24: nebius.ai.v1.DevlabSpec.Template.input_field_values:type_name -> nebius.ai.v1.DevlabSpec.Template.InputFieldValuesEntry
-	18, // 25: nebius.ai.v1.DevlabSpec.VolumeMount.S3Config.mysterybox_secret:type_name -> nebius.ai.v1.DevlabSpec.MysteryBoxSecretRef
-	25, // 26: nebius.ai.v1.DevlabSpec.Template.InputFieldValuesEntry.value:type_name -> google.protobuf.Value
-	27, // [27:27] is the sub-list for method output_type
-	27, // [27:27] is the sub-list for method input_type
-	27, // [27:27] is the sub-list for extension type_name
-	27, // [27:27] is the sub-list for extension extendee
-	0,  // [0:27] is the sub-list for field type_name
+	18, // 13: nebius.ai.v1.DevlabSpec.auth_token_secretstash_secret:type_name -> nebius.ai.v1.DevlabSpec.MysteryBoxSecretRef
+	8,  // 14: nebius.ai.v1.DevlabStatus.instances:type_name -> nebius.ai.v1.DevlabInstanceStatus
+	2,  // 15: nebius.ai.v1.DevlabStatus.state:type_name -> nebius.ai.v1.DevlabStatus.State
+	7,  // 16: nebius.ai.v1.DevlabStatus.state_details:type_name -> nebius.ai.v1.DevlabStateDetails
+	22, // 17: nebius.ai.v1.DevlabStateDetails.service_error:type_name -> nebius.common.v1.ServiceError
+	3,  // 18: nebius.ai.v1.DevlabInstanceStatus.state:type_name -> nebius.ai.v1.DevlabInstanceStatus.State
+	23, // 19: nebius.ai.v1.DevlabInstanceStatus.compute_instance_state:type_name -> nebius.compute.v1.InstanceStatus.InstanceState
+	18, // 20: nebius.ai.v1.DevlabSpec.EnvironmentVariable.mysterybox_secret:type_name -> nebius.ai.v1.DevlabSpec.MysteryBoxSecretRef
+	0,  // 21: nebius.ai.v1.DevlabSpec.Port.protocol:type_name -> nebius.ai.v1.DevlabSpec.Port.Protocol
+	1,  // 22: nebius.ai.v1.DevlabSpec.VolumeMount.mode:type_name -> nebius.ai.v1.DevlabSpec.VolumeMount.Mode
+	19, // 23: nebius.ai.v1.DevlabSpec.VolumeMount.s3_config:type_name -> nebius.ai.v1.DevlabSpec.VolumeMount.S3Config
+	24, // 24: nebius.ai.v1.DevlabSpec.DiskSpec.type:type_name -> nebius.compute.v1.DiskSpec.DiskType
+	20, // 25: nebius.ai.v1.DevlabSpec.Template.input_field_values:type_name -> nebius.ai.v1.DevlabSpec.Template.InputFieldValuesEntry
+	18, // 26: nebius.ai.v1.DevlabSpec.VolumeMount.S3Config.mysterybox_secret:type_name -> nebius.ai.v1.DevlabSpec.MysteryBoxSecretRef
+	25, // 27: nebius.ai.v1.DevlabSpec.Template.InputFieldValuesEntry.value:type_name -> google.protobuf.Value
+	28, // [28:28] is the sub-list for method output_type
+	28, // [28:28] is the sub-list for method input_type
+	28, // [28:28] is the sub-list for extension type_name
+	28, // [28:28] is the sub-list for extension extendee
+	0,  // [0:28] is the sub-list for field type_name
 }
 
 func init() { file_nebius_ai_v1_devlab_proto_init() }

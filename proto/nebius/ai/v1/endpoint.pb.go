@@ -397,12 +397,13 @@ type EndpointSpec struct {
 	//
 	// Authentication can only be enabled if the endpoint exposes one and only one HTTP port.
 	//
-	// Mutually exclusive with `auth_token_mysterybox_secret`.
-	// If not provided, authentication will be disabled.
+	// Mutually exclusive with a secret reference.
+	// To disable authentication, omit the token and the secret reference.
 	AuthToken string `protobuf:"bytes,30,opt,name=auth_token,json=authToken,proto3" json:"auth_token,omitempty"`
-	// Secret storing the authentication token.
+	// SecretStash secret with the authentication token.
 	// Mutually exclusive with `auth_token`.
 	// Must reference a secret payload containing `AUTH_TOKEN`.
+	// Read methods return the reference in this field.
 	AuthTokenMysteryboxSecret *EndpointSpec_MysteryBoxSecretRef `protobuf:"bytes,31,opt,name=auth_token_mysterybox_secret,json=authTokenMysteryboxSecret,proto3" json:"auth_token_mysterybox_secret,omitempty"`
 	// Small config files injected into the container before the user process
 	// starts. Intended for configs, not datasets. Read methods return target
@@ -415,9 +416,14 @@ type EndpointSpec struct {
 	// CPU family and vCPU count, such as ["amd:16"].
 	// Endpoints accept one entry. Mutually exclusive with gpu. Omit platform and preset in Create.
 	// Reads include the saved platform and preset. The caller still selects the disk and pricing model.
-	Cpu           []string `protobuf:"bytes,36,rep,name=cpu,proto3" json:"cpu,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Cpu []string `protobuf:"bytes,36,rep,name=cpu,proto3" json:"cpu,omitempty"`
+	// Preferred field for the SecretStash secret that contains `AUTH_TOKEN`.
+	// Mutually exclusive with `auth_token`.
+	// If you set both secret reference fields, use the same reference in both.
+	// Read methods return the reference in `auth_token_mysterybox_secret`.
+	AuthTokenSecretstashSecret *EndpointSpec_MysteryBoxSecretRef `protobuf:"bytes,37,opt,name=auth_token_secretstash_secret,json=authTokenSecretstashSecret,proto3" json:"auth_token_secretstash_secret,omitempty"`
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
 }
 
 func (x *EndpointSpec) Reset() {
@@ -600,6 +606,13 @@ func (x *EndpointSpec) GetGpu() []string {
 func (x *EndpointSpec) GetCpu() []string {
 	if x != nil {
 		return x.Cpu
+	}
+	return nil
+}
+
+func (x *EndpointSpec) GetAuthTokenSecretstashSecret() *EndpointSpec_MysteryBoxSecretRef {
+	if x != nil {
+		return x.AuthTokenSecretstashSecret
 	}
 	return nil
 }
@@ -1207,7 +1220,7 @@ type EndpointSpec_FileInjection struct {
 	// segments, "." and ".." are not allowed.
 	ContainerPath string `protobuf:"bytes,1,opt,name=container_path,json=containerPath,proto3" json:"container_path,omitempty"`
 	// File content. On create, must contain between 1 byte and 64 KiB
-	// (one mystery box secret payload).
+	// (one SecretStash secret payload).
 	// Returned only by Get with view SECRET.
 	Content       []byte `protobuf:"bytes,2,opt,name=content,proto3" json:"content,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -1258,13 +1271,13 @@ func (x *EndpointSpec_FileInjection) GetContent() []byte {
 	return nil
 }
 
-// Reference to a MysteryBox secret.
+// Reference to a SecretStash secret.
 type EndpointSpec_MysteryBoxSecretRef struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// MysteryBox secret ID.
+	// SecretStash secret ID.
 	// If you omit it, the service sets it from version_id.
 	SecretId string `protobuf:"bytes,1,opt,name=secret_id,json=secretId,proto3" json:"secret_id,omitempty"`
-	// MysteryBox secret version ID.
+	// SecretStash secret version ID.
 	// If you omit it, the service sets the primary version of the secret at create time.
 	VersionId     string `protobuf:"bytes,2,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -1415,7 +1428,7 @@ type EndpointSpec_VolumeMount_S3Config_Credentials struct {
 }
 
 type EndpointSpec_VolumeMount_S3Config_MysteryboxSecret struct {
-	// Reference to a MysteryBox secret containing S3 credentials.
+	// Reference to a SecretStash secret containing S3 credentials.
 	MysteryboxSecret *EndpointSpec_VolumeMount_S3Config_MysteryBoxSecretRef `protobuf:"bytes,5,opt,name=mysterybox_secret,json=mysteryboxSecret,proto3,oneof"`
 }
 
@@ -1488,13 +1501,13 @@ func (x *EndpointSpec_VolumeMount_S3Config_S3Credentials) GetSessionToken() stri
 	return ""
 }
 
-// Reference to a MysteryBox secret.
+// Reference to a SecretStash secret.
 type EndpointSpec_VolumeMount_S3Config_MysteryBoxSecretRef struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// MysteryBox secret ID.
+	// SecretStash secret ID.
 	// If you omit it, the service sets it from version_id.
 	SecretId string `protobuf:"bytes,1,opt,name=secret_id,json=secretId,proto3" json:"secret_id,omitempty"`
-	// MysteryBox secret version ID.
+	// SecretStash secret version ID.
 	// If you omit it, the service sets the primary version of the secret at create time.
 	VersionId     string `protobuf:"bytes,2,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -1553,7 +1566,7 @@ const file_nebius_ai_v1_endpoint_proto_rawDesc = "" +
 	"\bEndpoint\x12R\n" +
 	"\bmetadata\x18\x01 \x01(\v2\".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\aprojectR\bmetadata\x126\n" +
 	"\x04spec\x18\x02 \x01(\v2\x1a.nebius.ai.v1.EndpointSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12:\n" +
-	"\x06status\x18\x03 \x01(\v2\x1c.nebius.ai.v1.EndpointStatusB\x04\xbaJ\x01\x05R\x06status\"\x91\"\n" +
+	"\x06status\x18\x03 \x01(\v2\x1c.nebius.ai.v1.EndpointStatusB\x04\xbaJ\x01\x05R\x06status\"\x8a#\n" +
 	"\fEndpointSpec\x12\x1c\n" +
 	"\x05image\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x05image\x12c\n" +
 	"\x15environment_variables\x18\x02 \x03(\v2..nebius.ai.v1.EndpointSpec.EnvironmentVariableR\x14environmentVariables\x125\n" +
@@ -1580,7 +1593,8 @@ const file_nebius_ai_v1_endpoint_proto_rawDesc = "" +
 	"\x1cauth_token_mysterybox_secret\x18\x1f \x01(\v2..nebius.ai.v1.EndpointSpec.MysteryBoxSecretRefR\x19authTokenMysteryboxSecret\x12U\n" +
 	"\x0einjected_files\x18  \x03(\v2(.nebius.ai.v1.EndpointSpec.FileInjectionB\x04\xbaJ\x01\x02R\rinjectedFiles\x12$\n" +
 	"\x03gpu\x18# \x03(\tB\x12\xbaH\v\x92\x01\b\x10\x01\"\x04r\x02\x10\x01\xbaJ\x01\x02R\x03gpu\x12$\n" +
-	"\x03cpu\x18$ \x03(\tB\x12\xbaH\v\x92\x01\b\x10\x01\"\x04r\x02\x10\x01\xbaJ\x01\x02R\x03cpu\x1a\x90\x03\n" +
+	"\x03cpu\x18$ \x03(\tB\x12\xbaH\v\x92\x01\b\x10\x01\"\x04r\x02\x10\x01\xbaJ\x01\x02R\x03cpu\x12w\n" +
+	"\x1dauth_token_secretstash_secret\x18% \x01(\v2..nebius.ai.v1.EndpointSpec.MysteryBoxSecretRefB\x04\xbaJ\x01\x04R\x1aauthTokenSecretstashSecret\x1a\x90\x03\n" +
 	"\x13EnvironmentVariable\x126\n" +
 	"\x04name\x18\x01 \x01(\tB\"\xbaH\x1f\xc8\x01\x01r\x1a2\x18^[a-zA-Z_][a-zA-Z0-9_]*$R\x04name\x12\x19\n" +
 	"\x05value\x18\x02 \x01(\tB\x03\xc0J\x01R\x05value\x12[\n" +
@@ -1745,24 +1759,25 @@ var file_nebius_ai_v1_endpoint_proto_depIdxs = []int32{
 	20, // 8: nebius.ai.v1.EndpointSpec.pricing_model:type_name -> nebius.ai.v1.PricingModelSpec
 	15, // 9: nebius.ai.v1.EndpointSpec.auth_token_mysterybox_secret:type_name -> nebius.ai.v1.EndpointSpec.MysteryBoxSecretRef
 	14, // 10: nebius.ai.v1.EndpointSpec.injected_files:type_name -> nebius.ai.v1.EndpointSpec.FileInjection
-	8,  // 11: nebius.ai.v1.EndpointStatus.instances:type_name -> nebius.ai.v1.EndpointInstanceStatus
-	2,  // 12: nebius.ai.v1.EndpointStatus.state:type_name -> nebius.ai.v1.EndpointStatus.State
-	7,  // 13: nebius.ai.v1.EndpointStatus.state_details:type_name -> nebius.ai.v1.EndpointStateDetails
-	21, // 14: nebius.ai.v1.EndpointStateDetails.service_error:type_name -> nebius.common.v1.ServiceError
-	3,  // 15: nebius.ai.v1.EndpointInstanceStatus.state:type_name -> nebius.ai.v1.EndpointInstanceStatus.State
-	22, // 16: nebius.ai.v1.EndpointInstanceStatus.compute_instance_state:type_name -> nebius.compute.v1.InstanceStatus.InstanceState
-	15, // 17: nebius.ai.v1.EndpointSpec.EnvironmentVariable.mysterybox_secret:type_name -> nebius.ai.v1.EndpointSpec.MysteryBoxSecretRef
-	0,  // 18: nebius.ai.v1.EndpointSpec.Port.protocol:type_name -> nebius.ai.v1.EndpointSpec.Port.Protocol
-	1,  // 19: nebius.ai.v1.EndpointSpec.VolumeMount.mode:type_name -> nebius.ai.v1.EndpointSpec.VolumeMount.Mode
-	16, // 20: nebius.ai.v1.EndpointSpec.VolumeMount.s3_config:type_name -> nebius.ai.v1.EndpointSpec.VolumeMount.S3Config
-	23, // 21: nebius.ai.v1.EndpointSpec.DiskSpec.type:type_name -> nebius.compute.v1.DiskSpec.DiskType
-	17, // 22: nebius.ai.v1.EndpointSpec.VolumeMount.S3Config.credentials:type_name -> nebius.ai.v1.EndpointSpec.VolumeMount.S3Config.S3Credentials
-	18, // 23: nebius.ai.v1.EndpointSpec.VolumeMount.S3Config.mysterybox_secret:type_name -> nebius.ai.v1.EndpointSpec.VolumeMount.S3Config.MysteryBoxSecretRef
-	24, // [24:24] is the sub-list for method output_type
-	24, // [24:24] is the sub-list for method input_type
-	24, // [24:24] is the sub-list for extension type_name
-	24, // [24:24] is the sub-list for extension extendee
-	0,  // [0:24] is the sub-list for field type_name
+	15, // 11: nebius.ai.v1.EndpointSpec.auth_token_secretstash_secret:type_name -> nebius.ai.v1.EndpointSpec.MysteryBoxSecretRef
+	8,  // 12: nebius.ai.v1.EndpointStatus.instances:type_name -> nebius.ai.v1.EndpointInstanceStatus
+	2,  // 13: nebius.ai.v1.EndpointStatus.state:type_name -> nebius.ai.v1.EndpointStatus.State
+	7,  // 14: nebius.ai.v1.EndpointStatus.state_details:type_name -> nebius.ai.v1.EndpointStateDetails
+	21, // 15: nebius.ai.v1.EndpointStateDetails.service_error:type_name -> nebius.common.v1.ServiceError
+	3,  // 16: nebius.ai.v1.EndpointInstanceStatus.state:type_name -> nebius.ai.v1.EndpointInstanceStatus.State
+	22, // 17: nebius.ai.v1.EndpointInstanceStatus.compute_instance_state:type_name -> nebius.compute.v1.InstanceStatus.InstanceState
+	15, // 18: nebius.ai.v1.EndpointSpec.EnvironmentVariable.mysterybox_secret:type_name -> nebius.ai.v1.EndpointSpec.MysteryBoxSecretRef
+	0,  // 19: nebius.ai.v1.EndpointSpec.Port.protocol:type_name -> nebius.ai.v1.EndpointSpec.Port.Protocol
+	1,  // 20: nebius.ai.v1.EndpointSpec.VolumeMount.mode:type_name -> nebius.ai.v1.EndpointSpec.VolumeMount.Mode
+	16, // 21: nebius.ai.v1.EndpointSpec.VolumeMount.s3_config:type_name -> nebius.ai.v1.EndpointSpec.VolumeMount.S3Config
+	23, // 22: nebius.ai.v1.EndpointSpec.DiskSpec.type:type_name -> nebius.compute.v1.DiskSpec.DiskType
+	17, // 23: nebius.ai.v1.EndpointSpec.VolumeMount.S3Config.credentials:type_name -> nebius.ai.v1.EndpointSpec.VolumeMount.S3Config.S3Credentials
+	18, // 24: nebius.ai.v1.EndpointSpec.VolumeMount.S3Config.mysterybox_secret:type_name -> nebius.ai.v1.EndpointSpec.VolumeMount.S3Config.MysteryBoxSecretRef
+	25, // [25:25] is the sub-list for method output_type
+	25, // [25:25] is the sub-list for method input_type
+	25, // [25:25] is the sub-list for extension type_name
+	25, // [25:25] is the sub-list for extension extendee
+	0,  // [0:25] is the sub-list for field type_name
 }
 
 func init() { file_nebius_ai_v1_endpoint_proto_init() }
