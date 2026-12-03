@@ -27,6 +27,7 @@ const (
 	ClusterService_Update_FullMethodName                   = "/nebius.mk8s.v1.ClusterService/Update"
 	ClusterService_Delete_FullMethodName                   = "/nebius.mk8s.v1.ClusterService/Delete"
 	ClusterService_ListControlPlaneVersions_FullMethodName = "/nebius.mk8s.v1.ClusterService/ListControlPlaneVersions"
+	ClusterService_GetUpgradeChecks_FullMethodName         = "/nebius.mk8s.v1.ClusterService/GetUpgradeChecks"
 )
 
 // ClusterServiceClient is the client API for ClusterService service.
@@ -47,6 +48,9 @@ type ClusterServiceClient interface {
 	Delete(ctx context.Context, in *DeleteClusterRequest, opts ...grpc.CallOption) (*v1.Operation, error)
 	// ListControlPlaneVersions returns all k8s release versions available in Nebius API.
 	ListControlPlaneVersions(ctx context.Context, in *ListClusterControlPlaneVersionsRequest, opts ...grpc.CallOption) (*ListClusterControlPlaneVersionsResponse, error)
+	// Returns the upgrade checks of a cluster for the next Kubernetes minor version.
+	// The checks show what can break after the upgrade. They do not prevent an upgrade.
+	GetUpgradeChecks(ctx context.Context, in *GetClusterUpgradeChecksRequest, opts ...grpc.CallOption) (*ClusterUpgradeChecks, error)
 }
 
 type clusterServiceClient struct {
@@ -120,6 +124,15 @@ func (c *clusterServiceClient) ListControlPlaneVersions(ctx context.Context, in 
 	return out, nil
 }
 
+func (c *clusterServiceClient) GetUpgradeChecks(ctx context.Context, in *GetClusterUpgradeChecksRequest, opts ...grpc.CallOption) (*ClusterUpgradeChecks, error) {
+	out := new(ClusterUpgradeChecks)
+	err := c.cc.Invoke(ctx, ClusterService_GetUpgradeChecks_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ClusterServiceServer is the server API for ClusterService service.
 // All implementations should embed UnimplementedClusterServiceServer
 // for forward compatibility
@@ -138,6 +151,9 @@ type ClusterServiceServer interface {
 	Delete(context.Context, *DeleteClusterRequest) (*v1.Operation, error)
 	// ListControlPlaneVersions returns all k8s release versions available in Nebius API.
 	ListControlPlaneVersions(context.Context, *ListClusterControlPlaneVersionsRequest) (*ListClusterControlPlaneVersionsResponse, error)
+	// Returns the upgrade checks of a cluster for the next Kubernetes minor version.
+	// The checks show what can break after the upgrade. They do not prevent an upgrade.
+	GetUpgradeChecks(context.Context, *GetClusterUpgradeChecksRequest) (*ClusterUpgradeChecks, error)
 }
 
 // UnimplementedClusterServiceServer should be embedded to have forward compatible implementations.
@@ -164,6 +180,9 @@ func (UnimplementedClusterServiceServer) Delete(context.Context, *DeleteClusterR
 }
 func (UnimplementedClusterServiceServer) ListControlPlaneVersions(context.Context, *ListClusterControlPlaneVersionsRequest) (*ListClusterControlPlaneVersionsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListControlPlaneVersions not implemented")
+}
+func (UnimplementedClusterServiceServer) GetUpgradeChecks(context.Context, *GetClusterUpgradeChecksRequest) (*ClusterUpgradeChecks, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetUpgradeChecks not implemented")
 }
 
 // UnsafeClusterServiceServer may be embedded to opt out of forward compatibility for this service.
@@ -303,6 +322,24 @@ func _ClusterService_ListControlPlaneVersions_Handler(srv interface{}, ctx conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ClusterService_GetUpgradeChecks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetClusterUpgradeChecksRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ClusterServiceServer).GetUpgradeChecks(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ClusterService_GetUpgradeChecks_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ClusterServiceServer).GetUpgradeChecks(ctx, req.(*GetClusterUpgradeChecksRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // ClusterService_ServiceDesc is the grpc.ServiceDesc for ClusterService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -337,6 +374,10 @@ var ClusterService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListControlPlaneVersions",
 			Handler:    _ClusterService_ListControlPlaneVersions_Handler,
+		},
+		{
+			MethodName: "GetUpgradeChecks",
+			Handler:    _ClusterService_GetUpgradeChecks_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

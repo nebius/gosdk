@@ -6,25 +6,21 @@ import (
 	"log/slog"
 	"os/exec"
 	"runtime"
-	"strings"
 
 	"github.com/nebius/gosdk/config/paths"
 	"github.com/nebius/gosdk/platform"
 )
 
+// Command returns the command that opens the URL with the default handler of
+// the platform. Command does not validate the URL: the handler can also open
+// a scheme that is not HTTP, or a local file. Validate a URL that comes from
+// configuration before the call.
 func Command(ctx context.Context, url string) (*exec.Cmd, error) {
 	var cmd *exec.Cmd
 	switch runtime.GOOS {
 	case "linux":
 		if platform.IsWSL() {
-			//nolint:gosec // URL is passed as a browser argument.
-			cmd = exec.CommandContext(ctx, "cmd.exe", "/c", "start", strings.ReplaceAll(url, "&", "^&"))
-			home, err := paths.UserHomeDir()
-			if err != nil {
-				return nil, err
-			}
-			cmd.Dir = home
-			return cmd, nil
+			return wslCommand(ctx, url)
 		}
 		providers := []string{"xdg-open", "x-www-browser", "www-browser"}
 		for _, provider := range providers {
@@ -51,6 +47,19 @@ func Command(ctx context.Context, url string) (*exec.Cmd, error) {
 	if err != nil {
 		return nil, err
 	}
+	return cmd, nil
+}
+
+// wslCommand returns the command that opens the URL from WSL.
+// It starts the Windows URL handler directly, as the Windows branch of
+// [Command] does. No shell reads the URL, thus the URL needs no escapes.
+func wslCommand(ctx context.Context, url string) (*exec.Cmd, error) {
+	cmd := exec.CommandContext(ctx, "rundll32.exe", "url.dll,FileProtocolHandler", url)
+	home, err := paths.UserHomeDir()
+	if err != nil {
+		return nil, err
+	}
+	cmd.Dir = home
 	return cmd, nil
 }
 

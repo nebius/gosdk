@@ -420,6 +420,9 @@ type InstanceSpec struct {
 	// Specified boot disk attached to the instance.
 	BootDisk *AttachedDiskSpec `protobuf:"bytes,5,opt,name=boot_disk,json=bootDisk,proto3" json:"boot_disk,omitempty"`
 	// List of additional data disks attached to the instance beyond the boot disk.
+	// Removing a `managed_disk` entry from this list deletes the disk.
+	// To detach and keep the disk, first change the entry to `existing_disk` with the disk's ID.
+	// Then remove the entry from `secondary_disks` in a separate update.
 	SecondaryDisks []*AttachedDiskSpec `protobuf:"bytes,6,rep,name=secondary_disks,json=secondaryDisks,proto3" json:"secondary_disks,omitempty"`
 	// List of Shared Filesystems attached to the instance.
 	Filesystems []*AttachedFilesystemSpec `protobuf:"bytes,7,rep,name=filesystems,proto3" json:"filesystems,omitempty"`

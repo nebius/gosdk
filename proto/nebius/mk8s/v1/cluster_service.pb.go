@@ -25,6 +25,117 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// Type of the check.
+type ClusterUpgradeCheck_Type int32
+
+const (
+	ClusterUpgradeCheck_TYPE_UNSPECIFIED ClusterUpgradeCheck_Type = 0
+	// Clients called Kubernetes APIs that the target version removes.
+	// Custom resources and their APIs are not checked.
+	ClusterUpgradeCheck_REMOVED_API_USAGE ClusterUpgradeCheck_Type = 1
+	// Node groups are too far from the target control-plane version.
+	// The API rejects the version change of such a cluster.
+	ClusterUpgradeCheck_NODE_VERSION_SKEW ClusterUpgradeCheck_Type = 2
+)
+
+// Enum value maps for ClusterUpgradeCheck_Type.
+var (
+	ClusterUpgradeCheck_Type_name = map[int32]string{
+		0: "TYPE_UNSPECIFIED",
+		1: "REMOVED_API_USAGE",
+		2: "NODE_VERSION_SKEW",
+	}
+	ClusterUpgradeCheck_Type_value = map[string]int32{
+		"TYPE_UNSPECIFIED":  0,
+		"REMOVED_API_USAGE": 1,
+		"NODE_VERSION_SKEW": 2,
+	}
+)
+
+func (x ClusterUpgradeCheck_Type) Enum() *ClusterUpgradeCheck_Type {
+	p := new(ClusterUpgradeCheck_Type)
+	*p = x
+	return p
+}
+
+func (x ClusterUpgradeCheck_Type) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ClusterUpgradeCheck_Type) Descriptor() protoreflect.EnumDescriptor {
+	return file_nebius_mk8s_v1_cluster_service_proto_enumTypes[0].Descriptor()
+}
+
+func (ClusterUpgradeCheck_Type) Type() protoreflect.EnumType {
+	return &file_nebius_mk8s_v1_cluster_service_proto_enumTypes[0]
+}
+
+func (x ClusterUpgradeCheck_Type) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ClusterUpgradeCheck_Type.Descriptor instead.
+func (ClusterUpgradeCheck_Type) EnumDescriptor() ([]byte, []int) {
+	return file_nebius_mk8s_v1_cluster_service_proto_rawDescGZIP(), []int{11, 0}
+}
+
+// Result of the check. A result describes what the service observed. It does not say whether the upgrade is safe.
+type ClusterUpgradeCheck_Result int32
+
+const (
+	ClusterUpgradeCheck_RESULT_UNSPECIFIED ClusterUpgradeCheck_Result = 0
+	// The check found a problem. The details name it.
+	ClusterUpgradeCheck_ISSUE_DETECTED ClusterUpgradeCheck_Result = 1
+	// The check found no problem. This is not a promise that the upgrade is safe.
+	ClusterUpgradeCheck_NO_ISSUE_DETECTED ClusterUpgradeCheck_Result = 2
+	// The check cannot get a result. For example, the observed period is shorter than the check needs.
+	// The message explains the reason.
+	ClusterUpgradeCheck_UNKNOWN ClusterUpgradeCheck_Result = 3
+)
+
+// Enum value maps for ClusterUpgradeCheck_Result.
+var (
+	ClusterUpgradeCheck_Result_name = map[int32]string{
+		0: "RESULT_UNSPECIFIED",
+		1: "ISSUE_DETECTED",
+		2: "NO_ISSUE_DETECTED",
+		3: "UNKNOWN",
+	}
+	ClusterUpgradeCheck_Result_value = map[string]int32{
+		"RESULT_UNSPECIFIED": 0,
+		"ISSUE_DETECTED":     1,
+		"NO_ISSUE_DETECTED":  2,
+		"UNKNOWN":            3,
+	}
+)
+
+func (x ClusterUpgradeCheck_Result) Enum() *ClusterUpgradeCheck_Result {
+	p := new(ClusterUpgradeCheck_Result)
+	*p = x
+	return p
+}
+
+func (x ClusterUpgradeCheck_Result) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ClusterUpgradeCheck_Result) Descriptor() protoreflect.EnumDescriptor {
+	return file_nebius_mk8s_v1_cluster_service_proto_enumTypes[1].Descriptor()
+}
+
+func (ClusterUpgradeCheck_Result) Type() protoreflect.EnumType {
+	return &file_nebius_mk8s_v1_cluster_service_proto_enumTypes[1]
+}
+
+func (x ClusterUpgradeCheck_Result) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ClusterUpgradeCheck_Result.Descriptor instead.
+func (ClusterUpgradeCheck_Result) EnumDescriptor() ([]byte, []int) {
+	return file_nebius_mk8s_v1_cluster_service_proto_rawDescGZIP(), []int{11, 1}
+}
+
 type CreateClusterRequest struct {
 	state    protoimpl.MessageState `protogen:"open.v1"`
 	Metadata *v1.ResourceMetadata   `protobuf:"bytes,1,opt,name=metadata,proto3" json:"metadata,omitempty"`
@@ -501,6 +612,502 @@ func (x *ClusterControlPlaneVersion) GetDeprecated() bool {
 	return false
 }
 
+type GetClusterUpgradeChecksRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID of the cluster to check.
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetClusterUpgradeChecksRequest) Reset() {
+	*x = GetClusterUpgradeChecksRequest{}
+	mi := &file_nebius_mk8s_v1_cluster_service_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetClusterUpgradeChecksRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetClusterUpgradeChecksRequest) ProtoMessage() {}
+
+func (x *GetClusterUpgradeChecksRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_mk8s_v1_cluster_service_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetClusterUpgradeChecksRequest.ProtoReflect.Descriptor instead.
+func (*GetClusterUpgradeChecksRequest) Descriptor() ([]byte, []int) {
+	return file_nebius_mk8s_v1_cluster_service_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *GetClusterUpgradeChecksRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type ClusterUpgradeChecks struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Current Kubernetes version of the cluster control plane, in the MAJOR.MINOR format. Example: "1.32".
+	CurrentVersion string `protobuf:"bytes,1,opt,name=current_version,json=currentVersion,proto3" json:"current_version,omitempty"`
+	// Kubernetes version that the checks apply to, in the MAJOR.MINOR format. Example: "1.33".
+	// It is the next minor version after `current_version`.
+	// It is empty when no newer version is available. Then the list of checks is also empty.
+	TargetVersion string `protobuf:"bytes,2,opt,name=target_version,json=targetVersion,proto3" json:"target_version,omitempty"`
+	// Time when the service computed the results.
+	EvaluatedAt *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=evaluated_at,json=evaluatedAt,proto3" json:"evaluated_at,omitempty"`
+	// Results of the checks for `target_version`.
+	Checks        []*ClusterUpgradeCheck `protobuf:"bytes,4,rep,name=checks,proto3" json:"checks,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ClusterUpgradeChecks) Reset() {
+	*x = ClusterUpgradeChecks{}
+	mi := &file_nebius_mk8s_v1_cluster_service_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ClusterUpgradeChecks) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ClusterUpgradeChecks) ProtoMessage() {}
+
+func (x *ClusterUpgradeChecks) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_mk8s_v1_cluster_service_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ClusterUpgradeChecks.ProtoReflect.Descriptor instead.
+func (*ClusterUpgradeChecks) Descriptor() ([]byte, []int) {
+	return file_nebius_mk8s_v1_cluster_service_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *ClusterUpgradeChecks) GetCurrentVersion() string {
+	if x != nil {
+		return x.CurrentVersion
+	}
+	return ""
+}
+
+func (x *ClusterUpgradeChecks) GetTargetVersion() string {
+	if x != nil {
+		return x.TargetVersion
+	}
+	return ""
+}
+
+func (x *ClusterUpgradeChecks) GetEvaluatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.EvaluatedAt
+	}
+	return nil
+}
+
+func (x *ClusterUpgradeChecks) GetChecks() []*ClusterUpgradeCheck {
+	if x != nil {
+		return x.Checks
+	}
+	return nil
+}
+
+type ClusterUpgradeCheck struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Type of the check.
+	Type ClusterUpgradeCheck_Type `protobuf:"varint,1,opt,name=type,proto3,enum=nebius.mk8s.v1.ClusterUpgradeCheck_Type" json:"type,omitempty"`
+	// Result of the check.
+	Result ClusterUpgradeCheck_Result `protobuf:"varint,2,opt,name=result,proto3,enum=nebius.mk8s.v1.ClusterUpgradeCheck_Result" json:"result,omitempty"`
+	// Explanation of the result for a person. It also describes the limits of the check.
+	Message string `protobuf:"bytes,3,opt,name=message,proto3" json:"message,omitempty"`
+	// Findings of the check. The field is set only when the result is `ISSUE_DETECTED`.
+	// Its type matches the type of the check.
+	//
+	// Types that are valid to be assigned to Details:
+	//
+	//	*ClusterUpgradeCheck_RemovedApiUsage
+	//	*ClusterUpgradeCheck_NodeVersionSkew
+	Details       isClusterUpgradeCheck_Details `protobuf_oneof:"details"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ClusterUpgradeCheck) Reset() {
+	*x = ClusterUpgradeCheck{}
+	mi := &file_nebius_mk8s_v1_cluster_service_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ClusterUpgradeCheck) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ClusterUpgradeCheck) ProtoMessage() {}
+
+func (x *ClusterUpgradeCheck) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_mk8s_v1_cluster_service_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ClusterUpgradeCheck.ProtoReflect.Descriptor instead.
+func (*ClusterUpgradeCheck) Descriptor() ([]byte, []int) {
+	return file_nebius_mk8s_v1_cluster_service_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *ClusterUpgradeCheck) GetType() ClusterUpgradeCheck_Type {
+	if x != nil {
+		return x.Type
+	}
+	return ClusterUpgradeCheck_TYPE_UNSPECIFIED
+}
+
+func (x *ClusterUpgradeCheck) GetResult() ClusterUpgradeCheck_Result {
+	if x != nil {
+		return x.Result
+	}
+	return ClusterUpgradeCheck_RESULT_UNSPECIFIED
+}
+
+func (x *ClusterUpgradeCheck) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *ClusterUpgradeCheck) GetDetails() isClusterUpgradeCheck_Details {
+	if x != nil {
+		return x.Details
+	}
+	return nil
+}
+
+func (x *ClusterUpgradeCheck) GetRemovedApiUsage() *RemovedAPIUsageDetails {
+	if x != nil {
+		if x, ok := x.Details.(*ClusterUpgradeCheck_RemovedApiUsage); ok {
+			return x.RemovedApiUsage
+		}
+	}
+	return nil
+}
+
+func (x *ClusterUpgradeCheck) GetNodeVersionSkew() *NodeVersionSkewDetails {
+	if x != nil {
+		if x, ok := x.Details.(*ClusterUpgradeCheck_NodeVersionSkew); ok {
+			return x.NodeVersionSkew
+		}
+	}
+	return nil
+}
+
+type isClusterUpgradeCheck_Details interface {
+	isClusterUpgradeCheck_Details()
+}
+
+type ClusterUpgradeCheck_RemovedApiUsage struct {
+	// Findings of the removed API usage check.
+	RemovedApiUsage *RemovedAPIUsageDetails `protobuf:"bytes,4,opt,name=removed_api_usage,json=removedApiUsage,proto3,oneof"`
+}
+
+type ClusterUpgradeCheck_NodeVersionSkew struct {
+	// Findings of the node version skew check.
+	NodeVersionSkew *NodeVersionSkewDetails `protobuf:"bytes,5,opt,name=node_version_skew,json=nodeVersionSkew,proto3,oneof"`
+}
+
+func (*ClusterUpgradeCheck_RemovedApiUsage) isClusterUpgradeCheck_Details() {}
+
+func (*ClusterUpgradeCheck_NodeVersionSkew) isClusterUpgradeCheck_Details() {}
+
+type RemovedAPIUsageDetails struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Start of the observed period.
+	// The period covers 30 days and ends at the end of the last full UTC day, so it does not include the current day.
+	PeriodStart *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=period_start,json=periodStart,proto3" json:"period_start,omitempty"`
+	// End of the observed period.
+	PeriodEnd *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=period_end,json=periodEnd,proto3" json:"period_end,omitempty"`
+	// Removed APIs that clients called in the observed period.
+	Usages        []*RemovedAPIUsage `protobuf:"bytes,3,rep,name=usages,proto3" json:"usages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemovedAPIUsageDetails) Reset() {
+	*x = RemovedAPIUsageDetails{}
+	mi := &file_nebius_mk8s_v1_cluster_service_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemovedAPIUsageDetails) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemovedAPIUsageDetails) ProtoMessage() {}
+
+func (x *RemovedAPIUsageDetails) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_mk8s_v1_cluster_service_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemovedAPIUsageDetails.ProtoReflect.Descriptor instead.
+func (*RemovedAPIUsageDetails) Descriptor() ([]byte, []int) {
+	return file_nebius_mk8s_v1_cluster_service_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *RemovedAPIUsageDetails) GetPeriodStart() *timestamppb.Timestamp {
+	if x != nil {
+		return x.PeriodStart
+	}
+	return nil
+}
+
+func (x *RemovedAPIUsageDetails) GetPeriodEnd() *timestamppb.Timestamp {
+	if x != nil {
+		return x.PeriodEnd
+	}
+	return nil
+}
+
+func (x *RemovedAPIUsageDetails) GetUsages() []*RemovedAPIUsage {
+	if x != nil {
+		return x.Usages
+	}
+	return nil
+}
+
+type RemovedAPIUsage struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// API group. It is empty for the core group. Example: "flowcontrol.apiserver.k8s.io".
+	Group string `protobuf:"bytes,1,opt,name=group,proto3" json:"group,omitempty"`
+	// API version. Example: "v1beta3".
+	Version string `protobuf:"bytes,2,opt,name=version,proto3" json:"version,omitempty"`
+	// Plural name of the resource. Example: "flowschemas".
+	Resource string `protobuf:"bytes,3,opt,name=resource,proto3" json:"resource,omitempty"`
+	// Name of the subresource. It is empty for calls to the resource itself. Example: "status".
+	Subresource string `protobuf:"bytes,4,opt,name=subresource,proto3" json:"subresource,omitempty"`
+	// Kubernetes version that removes the API, in the MAJOR.MINOR format. Example: "1.32".
+	RemovedIn string `protobuf:"bytes,5,opt,name=removed_in,json=removedIn,proto3" json:"removed_in,omitempty"`
+	// Approximate time of the last observed call. The exact time of a call is not known.
+	LastObservedAt *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=last_observed_at,json=lastObservedAt,proto3" json:"last_observed_at,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *RemovedAPIUsage) Reset() {
+	*x = RemovedAPIUsage{}
+	mi := &file_nebius_mk8s_v1_cluster_service_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemovedAPIUsage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemovedAPIUsage) ProtoMessage() {}
+
+func (x *RemovedAPIUsage) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_mk8s_v1_cluster_service_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemovedAPIUsage.ProtoReflect.Descriptor instead.
+func (*RemovedAPIUsage) Descriptor() ([]byte, []int) {
+	return file_nebius_mk8s_v1_cluster_service_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *RemovedAPIUsage) GetGroup() string {
+	if x != nil {
+		return x.Group
+	}
+	return ""
+}
+
+func (x *RemovedAPIUsage) GetVersion() string {
+	if x != nil {
+		return x.Version
+	}
+	return ""
+}
+
+func (x *RemovedAPIUsage) GetResource() string {
+	if x != nil {
+		return x.Resource
+	}
+	return ""
+}
+
+func (x *RemovedAPIUsage) GetSubresource() string {
+	if x != nil {
+		return x.Subresource
+	}
+	return ""
+}
+
+func (x *RemovedAPIUsage) GetRemovedIn() string {
+	if x != nil {
+		return x.RemovedIn
+	}
+	return ""
+}
+
+func (x *RemovedAPIUsage) GetLastObservedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.LastObservedAt
+	}
+	return nil
+}
+
+type NodeVersionSkewDetails struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Node groups whose version is out of the version skew policy for the target version.
+	NodeGroups    []*NodeGroupVersionSkew `protobuf:"bytes,1,rep,name=node_groups,json=nodeGroups,proto3" json:"node_groups,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NodeVersionSkewDetails) Reset() {
+	*x = NodeVersionSkewDetails{}
+	mi := &file_nebius_mk8s_v1_cluster_service_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NodeVersionSkewDetails) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NodeVersionSkewDetails) ProtoMessage() {}
+
+func (x *NodeVersionSkewDetails) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_mk8s_v1_cluster_service_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NodeVersionSkewDetails.ProtoReflect.Descriptor instead.
+func (*NodeVersionSkewDetails) Descriptor() ([]byte, []int) {
+	return file_nebius_mk8s_v1_cluster_service_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *NodeVersionSkewDetails) GetNodeGroups() []*NodeGroupVersionSkew {
+	if x != nil {
+		return x.NodeGroups
+	}
+	return nil
+}
+
+type NodeGroupVersionSkew struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID of the node group.
+	NodeGroupId string `protobuf:"bytes,1,opt,name=node_group_id,json=nodeGroupId,proto3" json:"node_group_id,omitempty"`
+	// Current Kubernetes version of the node group, in the MAJOR.MINOR format. Example: "1.29".
+	Version string `protobuf:"bytes,2,opt,name=version,proto3" json:"version,omitempty"`
+	// Earliest node group version that the target control-plane version supports, in the MAJOR.MINOR format.
+	// Example: "1.30".
+	MinSupportedVersion string `protobuf:"bytes,3,opt,name=min_supported_version,json=minSupportedVersion,proto3" json:"min_supported_version,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *NodeGroupVersionSkew) Reset() {
+	*x = NodeGroupVersionSkew{}
+	mi := &file_nebius_mk8s_v1_cluster_service_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NodeGroupVersionSkew) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NodeGroupVersionSkew) ProtoMessage() {}
+
+func (x *NodeGroupVersionSkew) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_mk8s_v1_cluster_service_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NodeGroupVersionSkew.ProtoReflect.Descriptor instead.
+func (*NodeGroupVersionSkew) Descriptor() ([]byte, []int) {
+	return file_nebius_mk8s_v1_cluster_service_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *NodeGroupVersionSkew) GetNodeGroupId() string {
+	if x != nil {
+		return x.NodeGroupId
+	}
+	return ""
+}
+
+func (x *NodeGroupVersionSkew) GetVersion() string {
+	if x != nil {
+		return x.Version
+	}
+	return ""
+}
+
+func (x *NodeGroupVersionSkew) GetMinSupportedVersion() string {
+	if x != nil {
+		return x.MinSupportedVersion
+	}
+	return ""
+}
+
 var File_nebius_mk8s_v1_cluster_service_proto protoreflect.FileDescriptor
 
 const file_nebius_mk8s_v1_cluster_service_proto_rawDesc = "" +
@@ -541,7 +1148,52 @@ const file_nebius_mk8s_v1_cluster_service_proto_rawDesc = "" +
 	"\vend_of_life\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\tendOfLife\x12\x1e\n" +
 	"\n" +
 	"deprecated\x18\x04 \x01(\bR\n" +
-	"deprecated2\xee\x04\n" +
+	"deprecated\"H\n" +
+	"\x1eGetClusterUpgradeChecksRequest\x12&\n" +
+	"\x02id\x18\x01 \x01(\tB\x16\xbaH\x03\xc8\x01\x01\xe2J\r\n" +
+	"\vmk8sclusterR\x02id\"\xe2\x01\n" +
+	"\x14ClusterUpgradeChecks\x12'\n" +
+	"\x0fcurrent_version\x18\x01 \x01(\tR\x0ecurrentVersion\x12%\n" +
+	"\x0etarget_version\x18\x02 \x01(\tR\rtargetVersion\x12=\n" +
+	"\fevaluated_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\vevaluatedAt\x12;\n" +
+	"\x06checks\x18\x04 \x03(\v2#.nebius.mk8s.v1.ClusterUpgradeCheckR\x06checks\"\x8e\x04\n" +
+	"\x13ClusterUpgradeCheck\x12<\n" +
+	"\x04type\x18\x01 \x01(\x0e2(.nebius.mk8s.v1.ClusterUpgradeCheck.TypeR\x04type\x12B\n" +
+	"\x06result\x18\x02 \x01(\x0e2*.nebius.mk8s.v1.ClusterUpgradeCheck.ResultR\x06result\x12\x18\n" +
+	"\amessage\x18\x03 \x01(\tR\amessage\x12T\n" +
+	"\x11removed_api_usage\x18\x04 \x01(\v2&.nebius.mk8s.v1.RemovedAPIUsageDetailsH\x00R\x0fremovedApiUsage\x12T\n" +
+	"\x11node_version_skew\x18\x05 \x01(\v2&.nebius.mk8s.v1.NodeVersionSkewDetailsH\x00R\x0fnodeVersionSkew\"J\n" +
+	"\x04Type\x12\x14\n" +
+	"\x10TYPE_UNSPECIFIED\x10\x00\x12\x15\n" +
+	"\x11REMOVED_API_USAGE\x10\x01\x12\x15\n" +
+	"\x11NODE_VERSION_SKEW\x10\x02\"X\n" +
+	"\x06Result\x12\x16\n" +
+	"\x12RESULT_UNSPECIFIED\x10\x00\x12\x12\n" +
+	"\x0eISSUE_DETECTED\x10\x01\x12\x15\n" +
+	"\x11NO_ISSUE_DETECTED\x10\x02\x12\v\n" +
+	"\aUNKNOWN\x10\x03B\t\n" +
+	"\adetails\"\xcb\x01\n" +
+	"\x16RemovedAPIUsageDetails\x12=\n" +
+	"\fperiod_start\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\vperiodStart\x129\n" +
+	"\n" +
+	"period_end\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\tperiodEnd\x127\n" +
+	"\x06usages\x18\x03 \x03(\v2\x1f.nebius.mk8s.v1.RemovedAPIUsageR\x06usages\"\xe4\x01\n" +
+	"\x0fRemovedAPIUsage\x12\x14\n" +
+	"\x05group\x18\x01 \x01(\tR\x05group\x12\x18\n" +
+	"\aversion\x18\x02 \x01(\tR\aversion\x12\x1a\n" +
+	"\bresource\x18\x03 \x01(\tR\bresource\x12 \n" +
+	"\vsubresource\x18\x04 \x01(\tR\vsubresource\x12\x1d\n" +
+	"\n" +
+	"removed_in\x18\x05 \x01(\tR\tremovedIn\x12D\n" +
+	"\x10last_observed_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\x0elastObservedAt\"_\n" +
+	"\x16NodeVersionSkewDetails\x12E\n" +
+	"\vnode_groups\x18\x01 \x03(\v2$.nebius.mk8s.v1.NodeGroupVersionSkewR\n" +
+	"nodeGroups\"\x9c\x01\n" +
+	"\x14NodeGroupVersionSkew\x126\n" +
+	"\rnode_group_id\x18\x01 \x01(\tB\x12\xe2J\x0f\n" +
+	"\rmk8snodegroupR\vnodeGroupId\x12\x18\n" +
+	"\aversion\x18\x02 \x01(\tR\aversion\x122\n" +
+	"\x15min_supported_version\x18\x03 \x01(\tR\x13minSupportedVersion2\xd8\x05\n" +
 	"\x0eClusterService\x12A\n" +
 	"\x03Get\x12!.nebius.mk8s.v1.GetClusterRequest\x1a\x17.nebius.mk8s.v1.Cluster\x12H\n" +
 	"\tGetByName\x12\".nebius.common.v1.GetByNameRequest\x1a\x17.nebius.mk8s.v1.Cluster\x12Q\n" +
@@ -549,7 +1201,8 @@ const file_nebius_mk8s_v1_cluster_service_proto_rawDesc = "" +
 	"\x06Create\x12$.nebius.mk8s.v1.CreateClusterRequest\x1a\x1b.nebius.common.v1.Operation\x12K\n" +
 	"\x06Update\x12$.nebius.mk8s.v1.UpdateClusterRequest\x1a\x1b.nebius.common.v1.Operation\x12K\n" +
 	"\x06Delete\x12$.nebius.mk8s.v1.DeleteClusterRequest\x1a\x1b.nebius.common.v1.Operation\x12\x8b\x01\n" +
-	"\x18ListControlPlaneVersions\x126.nebius.mk8s.v1.ListClusterControlPlaneVersionsRequest\x1a7.nebius.mk8s.v1.ListClusterControlPlaneVersionsResponse\x1a\a\xbaJ\x04mk8sB\\\n" +
+	"\x18ListControlPlaneVersions\x126.nebius.mk8s.v1.ListClusterControlPlaneVersionsRequest\x1a7.nebius.mk8s.v1.ListClusterControlPlaneVersionsResponse\x12h\n" +
+	"\x10GetUpgradeChecks\x12..nebius.mk8s.v1.GetClusterUpgradeChecksRequest\x1a$.nebius.mk8s.v1.ClusterUpgradeChecks\x1a\a\xbaJ\x04mk8sB\\\n" +
 	"\x15ai.nebius.pub.mk8s.v1B\x13ClusterServiceProtoP\x01Z,github.com/nebius/gosdk/proto/nebius/mk8s/v1b\x06proto3"
 
 var (
@@ -564,51 +1217,74 @@ func file_nebius_mk8s_v1_cluster_service_proto_rawDescGZIP() []byte {
 	return file_nebius_mk8s_v1_cluster_service_proto_rawDescData
 }
 
-var file_nebius_mk8s_v1_cluster_service_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
+var file_nebius_mk8s_v1_cluster_service_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_nebius_mk8s_v1_cluster_service_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
 var file_nebius_mk8s_v1_cluster_service_proto_goTypes = []any{
-	(*CreateClusterRequest)(nil),                    // 0: nebius.mk8s.v1.CreateClusterRequest
-	(*GetClusterRequest)(nil),                       // 1: nebius.mk8s.v1.GetClusterRequest
-	(*ListClustersRequest)(nil),                     // 2: nebius.mk8s.v1.ListClustersRequest
-	(*ListClustersResponse)(nil),                    // 3: nebius.mk8s.v1.ListClustersResponse
-	(*UpdateClusterRequest)(nil),                    // 4: nebius.mk8s.v1.UpdateClusterRequest
-	(*DeleteClusterRequest)(nil),                    // 5: nebius.mk8s.v1.DeleteClusterRequest
-	(*ListClusterControlPlaneVersionsRequest)(nil),  // 6: nebius.mk8s.v1.ListClusterControlPlaneVersionsRequest
-	(*ListClusterControlPlaneVersionsResponse)(nil), // 7: nebius.mk8s.v1.ListClusterControlPlaneVersionsResponse
-	(*ClusterControlPlaneVersion)(nil),              // 8: nebius.mk8s.v1.ClusterControlPlaneVersion
-	(*v1.ResourceMetadata)(nil),                     // 9: nebius.common.v1.ResourceMetadata
-	(*ClusterSpec)(nil),                             // 10: nebius.mk8s.v1.ClusterSpec
-	(*Cluster)(nil),                                 // 11: nebius.mk8s.v1.Cluster
-	(*timestamppb.Timestamp)(nil),                   // 12: google.protobuf.Timestamp
-	(*v1.GetByNameRequest)(nil),                     // 13: nebius.common.v1.GetByNameRequest
-	(*v1.Operation)(nil),                            // 14: nebius.common.v1.Operation
+	(ClusterUpgradeCheck_Type)(0),                   // 0: nebius.mk8s.v1.ClusterUpgradeCheck.Type
+	(ClusterUpgradeCheck_Result)(0),                 // 1: nebius.mk8s.v1.ClusterUpgradeCheck.Result
+	(*CreateClusterRequest)(nil),                    // 2: nebius.mk8s.v1.CreateClusterRequest
+	(*GetClusterRequest)(nil),                       // 3: nebius.mk8s.v1.GetClusterRequest
+	(*ListClustersRequest)(nil),                     // 4: nebius.mk8s.v1.ListClustersRequest
+	(*ListClustersResponse)(nil),                    // 5: nebius.mk8s.v1.ListClustersResponse
+	(*UpdateClusterRequest)(nil),                    // 6: nebius.mk8s.v1.UpdateClusterRequest
+	(*DeleteClusterRequest)(nil),                    // 7: nebius.mk8s.v1.DeleteClusterRequest
+	(*ListClusterControlPlaneVersionsRequest)(nil),  // 8: nebius.mk8s.v1.ListClusterControlPlaneVersionsRequest
+	(*ListClusterControlPlaneVersionsResponse)(nil), // 9: nebius.mk8s.v1.ListClusterControlPlaneVersionsResponse
+	(*ClusterControlPlaneVersion)(nil),              // 10: nebius.mk8s.v1.ClusterControlPlaneVersion
+	(*GetClusterUpgradeChecksRequest)(nil),          // 11: nebius.mk8s.v1.GetClusterUpgradeChecksRequest
+	(*ClusterUpgradeChecks)(nil),                    // 12: nebius.mk8s.v1.ClusterUpgradeChecks
+	(*ClusterUpgradeCheck)(nil),                     // 13: nebius.mk8s.v1.ClusterUpgradeCheck
+	(*RemovedAPIUsageDetails)(nil),                  // 14: nebius.mk8s.v1.RemovedAPIUsageDetails
+	(*RemovedAPIUsage)(nil),                         // 15: nebius.mk8s.v1.RemovedAPIUsage
+	(*NodeVersionSkewDetails)(nil),                  // 16: nebius.mk8s.v1.NodeVersionSkewDetails
+	(*NodeGroupVersionSkew)(nil),                    // 17: nebius.mk8s.v1.NodeGroupVersionSkew
+	(*v1.ResourceMetadata)(nil),                     // 18: nebius.common.v1.ResourceMetadata
+	(*ClusterSpec)(nil),                             // 19: nebius.mk8s.v1.ClusterSpec
+	(*Cluster)(nil),                                 // 20: nebius.mk8s.v1.Cluster
+	(*timestamppb.Timestamp)(nil),                   // 21: google.protobuf.Timestamp
+	(*v1.GetByNameRequest)(nil),                     // 22: nebius.common.v1.GetByNameRequest
+	(*v1.Operation)(nil),                            // 23: nebius.common.v1.Operation
 }
 var file_nebius_mk8s_v1_cluster_service_proto_depIdxs = []int32{
-	9,  // 0: nebius.mk8s.v1.CreateClusterRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	10, // 1: nebius.mk8s.v1.CreateClusterRequest.spec:type_name -> nebius.mk8s.v1.ClusterSpec
-	11, // 2: nebius.mk8s.v1.ListClustersResponse.items:type_name -> nebius.mk8s.v1.Cluster
-	9,  // 3: nebius.mk8s.v1.UpdateClusterRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	10, // 4: nebius.mk8s.v1.UpdateClusterRequest.spec:type_name -> nebius.mk8s.v1.ClusterSpec
-	8,  // 5: nebius.mk8s.v1.ListClusterControlPlaneVersionsResponse.items:type_name -> nebius.mk8s.v1.ClusterControlPlaneVersion
-	12, // 6: nebius.mk8s.v1.ClusterControlPlaneVersion.end_of_life:type_name -> google.protobuf.Timestamp
-	1,  // 7: nebius.mk8s.v1.ClusterService.Get:input_type -> nebius.mk8s.v1.GetClusterRequest
-	13, // 8: nebius.mk8s.v1.ClusterService.GetByName:input_type -> nebius.common.v1.GetByNameRequest
-	2,  // 9: nebius.mk8s.v1.ClusterService.List:input_type -> nebius.mk8s.v1.ListClustersRequest
-	0,  // 10: nebius.mk8s.v1.ClusterService.Create:input_type -> nebius.mk8s.v1.CreateClusterRequest
-	4,  // 11: nebius.mk8s.v1.ClusterService.Update:input_type -> nebius.mk8s.v1.UpdateClusterRequest
-	5,  // 12: nebius.mk8s.v1.ClusterService.Delete:input_type -> nebius.mk8s.v1.DeleteClusterRequest
-	6,  // 13: nebius.mk8s.v1.ClusterService.ListControlPlaneVersions:input_type -> nebius.mk8s.v1.ListClusterControlPlaneVersionsRequest
-	11, // 14: nebius.mk8s.v1.ClusterService.Get:output_type -> nebius.mk8s.v1.Cluster
-	11, // 15: nebius.mk8s.v1.ClusterService.GetByName:output_type -> nebius.mk8s.v1.Cluster
-	3,  // 16: nebius.mk8s.v1.ClusterService.List:output_type -> nebius.mk8s.v1.ListClustersResponse
-	14, // 17: nebius.mk8s.v1.ClusterService.Create:output_type -> nebius.common.v1.Operation
-	14, // 18: nebius.mk8s.v1.ClusterService.Update:output_type -> nebius.common.v1.Operation
-	14, // 19: nebius.mk8s.v1.ClusterService.Delete:output_type -> nebius.common.v1.Operation
-	7,  // 20: nebius.mk8s.v1.ClusterService.ListControlPlaneVersions:output_type -> nebius.mk8s.v1.ListClusterControlPlaneVersionsResponse
-	14, // [14:21] is the sub-list for method output_type
-	7,  // [7:14] is the sub-list for method input_type
-	7,  // [7:7] is the sub-list for extension type_name
-	7,  // [7:7] is the sub-list for extension extendee
-	0,  // [0:7] is the sub-list for field type_name
+	18, // 0: nebius.mk8s.v1.CreateClusterRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	19, // 1: nebius.mk8s.v1.CreateClusterRequest.spec:type_name -> nebius.mk8s.v1.ClusterSpec
+	20, // 2: nebius.mk8s.v1.ListClustersResponse.items:type_name -> nebius.mk8s.v1.Cluster
+	18, // 3: nebius.mk8s.v1.UpdateClusterRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	19, // 4: nebius.mk8s.v1.UpdateClusterRequest.spec:type_name -> nebius.mk8s.v1.ClusterSpec
+	10, // 5: nebius.mk8s.v1.ListClusterControlPlaneVersionsResponse.items:type_name -> nebius.mk8s.v1.ClusterControlPlaneVersion
+	21, // 6: nebius.mk8s.v1.ClusterControlPlaneVersion.end_of_life:type_name -> google.protobuf.Timestamp
+	21, // 7: nebius.mk8s.v1.ClusterUpgradeChecks.evaluated_at:type_name -> google.protobuf.Timestamp
+	13, // 8: nebius.mk8s.v1.ClusterUpgradeChecks.checks:type_name -> nebius.mk8s.v1.ClusterUpgradeCheck
+	0,  // 9: nebius.mk8s.v1.ClusterUpgradeCheck.type:type_name -> nebius.mk8s.v1.ClusterUpgradeCheck.Type
+	1,  // 10: nebius.mk8s.v1.ClusterUpgradeCheck.result:type_name -> nebius.mk8s.v1.ClusterUpgradeCheck.Result
+	14, // 11: nebius.mk8s.v1.ClusterUpgradeCheck.removed_api_usage:type_name -> nebius.mk8s.v1.RemovedAPIUsageDetails
+	16, // 12: nebius.mk8s.v1.ClusterUpgradeCheck.node_version_skew:type_name -> nebius.mk8s.v1.NodeVersionSkewDetails
+	21, // 13: nebius.mk8s.v1.RemovedAPIUsageDetails.period_start:type_name -> google.protobuf.Timestamp
+	21, // 14: nebius.mk8s.v1.RemovedAPIUsageDetails.period_end:type_name -> google.protobuf.Timestamp
+	15, // 15: nebius.mk8s.v1.RemovedAPIUsageDetails.usages:type_name -> nebius.mk8s.v1.RemovedAPIUsage
+	21, // 16: nebius.mk8s.v1.RemovedAPIUsage.last_observed_at:type_name -> google.protobuf.Timestamp
+	17, // 17: nebius.mk8s.v1.NodeVersionSkewDetails.node_groups:type_name -> nebius.mk8s.v1.NodeGroupVersionSkew
+	3,  // 18: nebius.mk8s.v1.ClusterService.Get:input_type -> nebius.mk8s.v1.GetClusterRequest
+	22, // 19: nebius.mk8s.v1.ClusterService.GetByName:input_type -> nebius.common.v1.GetByNameRequest
+	4,  // 20: nebius.mk8s.v1.ClusterService.List:input_type -> nebius.mk8s.v1.ListClustersRequest
+	2,  // 21: nebius.mk8s.v1.ClusterService.Create:input_type -> nebius.mk8s.v1.CreateClusterRequest
+	6,  // 22: nebius.mk8s.v1.ClusterService.Update:input_type -> nebius.mk8s.v1.UpdateClusterRequest
+	7,  // 23: nebius.mk8s.v1.ClusterService.Delete:input_type -> nebius.mk8s.v1.DeleteClusterRequest
+	8,  // 24: nebius.mk8s.v1.ClusterService.ListControlPlaneVersions:input_type -> nebius.mk8s.v1.ListClusterControlPlaneVersionsRequest
+	11, // 25: nebius.mk8s.v1.ClusterService.GetUpgradeChecks:input_type -> nebius.mk8s.v1.GetClusterUpgradeChecksRequest
+	20, // 26: nebius.mk8s.v1.ClusterService.Get:output_type -> nebius.mk8s.v1.Cluster
+	20, // 27: nebius.mk8s.v1.ClusterService.GetByName:output_type -> nebius.mk8s.v1.Cluster
+	5,  // 28: nebius.mk8s.v1.ClusterService.List:output_type -> nebius.mk8s.v1.ListClustersResponse
+	23, // 29: nebius.mk8s.v1.ClusterService.Create:output_type -> nebius.common.v1.Operation
+	23, // 30: nebius.mk8s.v1.ClusterService.Update:output_type -> nebius.common.v1.Operation
+	23, // 31: nebius.mk8s.v1.ClusterService.Delete:output_type -> nebius.common.v1.Operation
+	9,  // 32: nebius.mk8s.v1.ClusterService.ListControlPlaneVersions:output_type -> nebius.mk8s.v1.ListClusterControlPlaneVersionsResponse
+	12, // 33: nebius.mk8s.v1.ClusterService.GetUpgradeChecks:output_type -> nebius.mk8s.v1.ClusterUpgradeChecks
+	26, // [26:34] is the sub-list for method output_type
+	18, // [18:26] is the sub-list for method input_type
+	18, // [18:18] is the sub-list for extension type_name
+	18, // [18:18] is the sub-list for extension extendee
+	0,  // [0:18] is the sub-list for field type_name
 }
 
 func init() { file_nebius_mk8s_v1_cluster_service_proto_init() }
@@ -617,18 +1293,23 @@ func file_nebius_mk8s_v1_cluster_service_proto_init() {
 		return
 	}
 	file_nebius_mk8s_v1_cluster_proto_init()
+	file_nebius_mk8s_v1_cluster_service_proto_msgTypes[11].OneofWrappers = []any{
+		(*ClusterUpgradeCheck_RemovedApiUsage)(nil),
+		(*ClusterUpgradeCheck_NodeVersionSkew)(nil),
+	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nebius_mk8s_v1_cluster_service_proto_rawDesc), len(file_nebius_mk8s_v1_cluster_service_proto_rawDesc)),
-			NumEnums:      0,
-			NumMessages:   9,
+			NumEnums:      2,
+			NumMessages:   16,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_nebius_mk8s_v1_cluster_service_proto_goTypes,
 		DependencyIndexes: file_nebius_mk8s_v1_cluster_service_proto_depIdxs,
+		EnumInfos:         file_nebius_mk8s_v1_cluster_service_proto_enumTypes,
 		MessageInfos:      file_nebius_mk8s_v1_cluster_service_proto_msgTypes,
 	}.Build()
 	File_nebius_mk8s_v1_cluster_service_proto = out.File
