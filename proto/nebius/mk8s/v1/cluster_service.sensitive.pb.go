@@ -85,3 +85,24 @@ func (w *wrapperListClustersResponse) ProtoReflect() protoreflect.Message {
 
 // func (x *ClusterControlPlaneVersion) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ClusterControlPlaneVersion) LogValue() slog.Value // is not generated as no sensitive fields found
+
+// func (x *GetClusterUpgradeChecksRequest) Sanitize()            // is not generated as no sensitive fields found
+// func (x *GetClusterUpgradeChecksRequest) LogValue() slog.Value // is not generated as no sensitive fields found
+
+// func (x *ClusterUpgradeChecks) Sanitize()            // is not generated as no sensitive fields found
+// func (x *ClusterUpgradeChecks) LogValue() slog.Value // is not generated as no sensitive fields found
+
+// func (x *ClusterUpgradeCheck) Sanitize()            // is not generated as no sensitive fields found
+// func (x *ClusterUpgradeCheck) LogValue() slog.Value // is not generated as no sensitive fields found
+
+// func (x *RemovedAPIUsageDetails) Sanitize()            // is not generated as no sensitive fields found
+// func (x *RemovedAPIUsageDetails) LogValue() slog.Value // is not generated as no sensitive fields found
+
+// func (x *RemovedAPIUsage) Sanitize()            // is not generated as no sensitive fields found
+// func (x *RemovedAPIUsage) LogValue() slog.Value // is not generated as no sensitive fields found
+
+// func (x *NodeVersionSkewDetails) Sanitize()            // is not generated as no sensitive fields found
+// func (x *NodeVersionSkewDetails) LogValue() slog.Value // is not generated as no sensitive fields found
+
+// func (x *NodeGroupVersionSkew) Sanitize()            // is not generated as no sensitive fields found
+// func (x *NodeGroupVersionSkew) LogValue() slog.Value // is not generated as no sensitive fields found

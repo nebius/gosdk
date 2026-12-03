@@ -10,6 +10,7 @@
     "auth/exchangable.go",
     "auth/federated_credentials.go",
     "auth/federation/callback.go",
+    "auth/federation/endpoint.go",
     "auth/federation/iam.go",
     "auth/federation/pkce.go",
     "auth/federation/well_known.go",

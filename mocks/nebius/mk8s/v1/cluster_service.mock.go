@@ -307,6 +307,50 @@ func (c *MockClusterServiceGetOperationCall) DoAndReturn(f func(context.Context,
 	return c
 }
 
+// GetUpgradeChecks mocks base method.
+func (m *MockClusterService) GetUpgradeChecks(arg0 context.Context, arg1 *v10.GetClusterUpgradeChecksRequest, arg2 ...grpc.CallOption) (*v10.ClusterUpgradeChecks, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{arg0, arg1}
+	for _, a := range arg2 {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "GetUpgradeChecks", varargs...)
+	ret0, _ := ret[0].(*v10.ClusterUpgradeChecks)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetUpgradeChecks indicates an expected call of GetUpgradeChecks.
+func (mr *MockClusterServiceMockRecorder) GetUpgradeChecks(arg0, arg1 any, arg2 ...any) *MockClusterServiceGetUpgradeChecksCall {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{arg0, arg1}, arg2...)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetUpgradeChecks", reflect.TypeOf((*MockClusterService)(nil).GetUpgradeChecks), varargs...)
+	return &MockClusterServiceGetUpgradeChecksCall{Call: call}
+}
+
+// MockClusterServiceGetUpgradeChecksCall wrap *gomock.Call
+type MockClusterServiceGetUpgradeChecksCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockClusterServiceGetUpgradeChecksCall) Return(arg0 *v10.ClusterUpgradeChecks, arg1 error) *MockClusterServiceGetUpgradeChecksCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockClusterServiceGetUpgradeChecksCall) Do(f func(context.Context, *v10.GetClusterUpgradeChecksRequest, ...grpc.CallOption) (*v10.ClusterUpgradeChecks, error)) *MockClusterServiceGetUpgradeChecksCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockClusterServiceGetUpgradeChecksCall) DoAndReturn(f func(context.Context, *v10.GetClusterUpgradeChecksRequest, ...grpc.CallOption) (*v10.ClusterUpgradeChecks, error)) *MockClusterServiceGetUpgradeChecksCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
 // List mocks base method.
 func (m *MockClusterService) List(arg0 context.Context, arg1 *v10.ListClustersRequest, arg2 ...grpc.CallOption) (*v10.ListClustersResponse, error) {
 	m.ctrl.T.Helper()

@@ -24,7 +24,7 @@ func getCode(
 	writer io.Writer,
 	noBrowserOpen bool,
 ) (_ string, _ string, retErr error) {
-	authURL, err := url.Parse(httpsURL(authEndpoint))
+	authURL, err := url.Parse(authEndpoint)
 	if err != nil {
 		return "", "", configerror.New(err)
 	}
@@ -167,6 +167,11 @@ func Authorize(
 	logger = logger.With(
 		slog.String("name", "federation_authorize"),
 	)
+	// Validate the endpoint before the interactive part of the flow starts.
+	federationURL, err := normalizeEndpoint(federationURL)
+	if err != nil {
+		return GetTokenResult{}, configerror.New(err)
+	}
 	tokenURL, err := url.Parse(federationURL + tokenEP)
 	if err != nil {
 		return GetTokenResult{}, configerror.New(err)
@@ -192,7 +197,7 @@ func Authorize(
 	token, err := getToken(
 		ctx,
 		clientID,
-		httpsURL(tokenURL.String()),
+		tokenURL.String(),
 		code, redirectURI,
 		pkceCode.Verifier(),
 	)
@@ -213,11 +218,4 @@ func openBrowser(ctx context.Context, logger *slog.Logger, cmd *exec.Cmd) <-chan
 	}()
 
 	return ch
-}
-
-func httpsURL(url string) string {
-	if !strings.HasPrefix(url, "https://") && !strings.HasPrefix(url, "http://") {
-		url = "https://" + url
-	}
-	return url
 }
