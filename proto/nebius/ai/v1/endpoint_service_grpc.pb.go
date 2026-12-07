@@ -41,7 +41,7 @@ type EndpointServiceClient interface {
 	//
 	// Deprecated: Use List with filter = 'metadata.name = "name"'.
 	GetByName(ctx context.Context, in *GetEndpointByNameRequest, opts ...grpc.CallOption) (*Endpoint, error)
-	// Retrieves a list of endpoints.
+	// Lists endpoints.
 	List(ctx context.Context, in *ListEndpointsRequest, opts ...grpc.CallOption) (*ListEndpointsResponse, error)
 	// Creates an endpoint.
 	Create(ctx context.Context, in *CreateEndpointRequest, opts ...grpc.CallOption) (*v1.Operation, error)
@@ -147,7 +147,7 @@ type EndpointServiceServer interface {
 	//
 	// Deprecated: Use List with filter = 'metadata.name = "name"'.
 	GetByName(context.Context, *GetEndpointByNameRequest) (*Endpoint, error)
-	// Retrieves a list of endpoints.
+	// Lists endpoints.
 	List(context.Context, *ListEndpointsRequest) (*ListEndpointsResponse, error)
 	// Creates an endpoint.
 	Create(context.Context, *CreateEndpointRequest) (*v1.Operation, error)

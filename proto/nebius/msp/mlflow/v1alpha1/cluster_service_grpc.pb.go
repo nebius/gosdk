@@ -37,7 +37,7 @@ type ClusterServiceClient interface {
 	Get(ctx context.Context, in *GetClusterRequest, opts ...grpc.CallOption) (*Cluster, error)
 	// Returns the specified cluster.
 	GetByName(ctx context.Context, in *GetClusterByNameRequest, opts ...grpc.CallOption) (*Cluster, error)
-	// Retrieves a list of clusters.
+	// Lists clusters.
 	List(ctx context.Context, in *ListClustersRequest, opts ...grpc.CallOption) (*ListClustersResponse, error)
 	// Creates a cluster.
 	Create(ctx context.Context, in *CreateClusterRequest, opts ...grpc.CallOption) (*v1alpha1.Operation, error)
@@ -128,7 +128,7 @@ type ClusterServiceServer interface {
 	Get(context.Context, *GetClusterRequest) (*Cluster, error)
 	// Returns the specified cluster.
 	GetByName(context.Context, *GetClusterByNameRequest) (*Cluster, error)
-	// Retrieves a list of clusters.
+	// Lists clusters.
 	List(context.Context, *ListClustersRequest) (*ListClustersResponse, error)
 	// Creates a cluster.
 	Create(context.Context, *CreateClusterRequest) (*v1alpha1.Operation, error)

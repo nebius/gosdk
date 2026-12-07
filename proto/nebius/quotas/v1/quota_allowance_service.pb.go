@@ -350,8 +350,7 @@ type GetByNameRequest struct {
 	// Name of the quota.
 	// Example: "compute.disk.size.network-ssd".
 	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	// Name of the region where the quota is allocated.
-	// Example: "eu-north1".
+	// Region in which the quota is allocated, such as `eu-north1` or `us-central1`.
 	Region        string `protobuf:"bytes,3,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

@@ -35,7 +35,7 @@ type LogExportServiceClient interface {
 	ExportLogs(ctx context.Context, in *ExportLogsRequest, opts ...grpc.CallOption) (*v1.Operation, error)
 	// Get the status of a single export operation by its ID.
 	GetExportInfo(ctx context.Context, in *GetExportInfoRequest, opts ...grpc.CallOption) (*ExportStatus, error)
-	// List export operations in the container given by `--parent-id`.
+	// Lists export operations within the specified parent.
 	ListExports(ctx context.Context, in *ListExportsRequest, opts ...grpc.CallOption) (*ListExportsResponse, error)
 	// Cancel an in-progress export operation by its ID. Has no effect on exports that have already finished or failed.
 	CancelExportLogs(ctx context.Context, in *CancelExportLogsRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
@@ -93,7 +93,7 @@ type LogExportServiceServer interface {
 	ExportLogs(context.Context, *ExportLogsRequest) (*v1.Operation, error)
 	// Get the status of a single export operation by its ID.
 	GetExportInfo(context.Context, *GetExportInfoRequest) (*ExportStatus, error)
-	// List export operations in the container given by `--parent-id`.
+	// Lists export operations within the specified parent.
 	ListExports(context.Context, *ListExportsRequest) (*ListExportsResponse, error)
 	// Cancel an in-progress export operation by its ID. Has no effect on exports that have already finished or failed.
 	CancelExportLogs(context.Context, *CancelExportLogsRequest) (*emptypb.Empty, error)

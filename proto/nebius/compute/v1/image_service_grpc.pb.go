@@ -42,7 +42,7 @@ type ImageServiceClient interface {
 	// Retrieves the most recent image from a specified family.
 	// Image families are used to organize related images and ensure easy access to the latest version.
 	GetLatestByFamily(ctx context.Context, in *GetImageLatestByFamilyRequest, opts ...grpc.CallOption) (*Image, error)
-	// Lists all images in a specific parent resource.
+	// Lists all images within the specified parent.
 	List(ctx context.Context, in *ListImagesRequest, opts ...grpc.CallOption) (*ListImagesResponse, error)
 	// Creates a new image resource.
 	Create(ctx context.Context, in *CreateImageRequest, opts ...grpc.CallOption) (*v1.Operation, error)
@@ -159,7 +159,7 @@ type ImageServiceServer interface {
 	// Retrieves the most recent image from a specified family.
 	// Image families are used to organize related images and ensure easy access to the latest version.
 	GetLatestByFamily(context.Context, *GetImageLatestByFamilyRequest) (*Image, error)
-	// Lists all images in a specific parent resource.
+	// Lists all images within the specified parent.
 	List(context.Context, *ListImagesRequest) (*ListImagesResponse, error)
 	// Creates a new image resource.
 	Create(context.Context, *CreateImageRequest) (*v1.Operation, error)

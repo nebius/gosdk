@@ -37,11 +37,11 @@ const (
 type AllocationServiceClient interface {
 	// Retrieves an allocation by its ID.
 	Get(ctx context.Context, in *GetAllocationRequest, opts ...grpc.CallOption) (*Allocation, error)
-	// Retrieves an allocation by its name within a specified parent.
+	// Retrieves an allocation by its name within the specified parent.
 	GetByName(ctx context.Context, in *GetAllocationByNameRequest, opts ...grpc.CallOption) (*Allocation, error)
-	// Lists allocations within a specified parent.
+	// Lists allocations within the specified parent.
 	List(ctx context.Context, in *ListAllocationsRequest, opts ...grpc.CallOption) (*ListAllocationsResponse, error)
-	// Lists allocations across regions for the specified parent.
+	// Lists allocations within the specified parent across available regions.
 	ListAggregated(ctx context.Context, in *ListAggregatedAllocationsRequest, opts ...grpc.CallOption) (*ListAllocationsResponse, error)
 	// Lists allocations from a specified pool.
 	ListByPool(ctx context.Context, in *ListAllocationsByPoolRequest, opts ...grpc.CallOption) (*ListAllocationsResponse, error)
@@ -150,11 +150,11 @@ func (c *allocationServiceClient) Delete(ctx context.Context, in *DeleteAllocati
 type AllocationServiceServer interface {
 	// Retrieves an allocation by its ID.
 	Get(context.Context, *GetAllocationRequest) (*Allocation, error)
-	// Retrieves an allocation by its name within a specified parent.
+	// Retrieves an allocation by its name within the specified parent.
 	GetByName(context.Context, *GetAllocationByNameRequest) (*Allocation, error)
-	// Lists allocations within a specified parent.
+	// Lists allocations within the specified parent.
 	List(context.Context, *ListAllocationsRequest) (*ListAllocationsResponse, error)
-	// Lists allocations across regions for the specified parent.
+	// Lists allocations within the specified parent across available regions.
 	ListAggregated(context.Context, *ListAggregatedAllocationsRequest) (*ListAllocationsResponse, error)
 	// Lists allocations from a specified pool.
 	ListByPool(context.Context, *ListAllocationsByPoolRequest) (*ListAllocationsResponse, error)

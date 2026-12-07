@@ -40,7 +40,7 @@ type JobServiceClient interface {
 	//
 	// Deprecated: Use List with filter = 'metadata.name = "name"'.
 	GetByName(ctx context.Context, in *GetJobByNameRequest, opts ...grpc.CallOption) (*Job, error)
-	// Retrieves a list of jobs.
+	// Lists jobs.
 	List(ctx context.Context, in *ListJobsRequest, opts ...grpc.CallOption) (*ListJobsResponse, error)
 	// Creates a job.
 	Create(ctx context.Context, in *CreateJobRequest, opts ...grpc.CallOption) (*v1.Operation, error)
@@ -135,7 +135,7 @@ type JobServiceServer interface {
 	//
 	// Deprecated: Use List with filter = 'metadata.name = "name"'.
 	GetByName(context.Context, *GetJobByNameRequest) (*Job, error)
-	// Retrieves a list of jobs.
+	// Lists jobs.
 	List(context.Context, *ListJobsRequest) (*ListJobsResponse, error)
 	// Creates a job.
 	Create(context.Context, *CreateJobRequest) (*v1.Operation, error)

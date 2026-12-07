@@ -69,13 +69,12 @@ func (x *GetCapacityBlockGroupRequest) GetId() string {
 	return ""
 }
 
-// Get a Capacity Block Group in a Tenant by its Resource Affinity.
+// Get a Capacity Block Group in a tenant by its resource affinity.
 type GetCapacityBlockGroupByResourceAffinityRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Tenant ID of the Capacity Block Group.
 	ParentId string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
-	// Name of the region where the Capacity Block Group is allocated.
-	// Example: "eu-north1".
+	// Region in which the Capacity Block Group is allocated, such as `eu-north1` or `us-central1`.
 	Region string `protobuf:"bytes,2,opt,name=region,proto3" json:"region,omitempty"`
 	// Specifications of the Capacity Block Group.
 	ResourceAffinity *ResourceAffinity `protobuf:"bytes,3,opt,name=resource_affinity,json=resourceAffinity,proto3" json:"resource_affinity,omitempty"`
@@ -134,7 +133,7 @@ func (x *GetCapacityBlockGroupByResourceAffinityRequest) GetResourceAffinity() *
 	return nil
 }
 
-// List Capacity Block Groups by a Tenant ID.
+// List Capacity Block Groups by a tenant ID.
 type ListCapacityBlockGroupsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Tenant ID of the Capacity Block Group.
@@ -199,7 +198,7 @@ func (x *ListCapacityBlockGroupsRequest) GetPageToken() string {
 	return ""
 }
 
-// All existing Capacity Block Groups in a Tenant.
+// All existing Capacity Block Groups in a tenant.
 type ListCapacityBlockGroupsResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// List of Capacity Block Groups on this result page.
@@ -254,7 +253,7 @@ func (x *ListCapacityBlockGroupsResponse) GetNextPageToken() string {
 	return ""
 }
 
-// List reservations instances in a Capacity Block Group by its ID.
+// List the IDs of the virtual machine instances that occupy a Capacity Block Group.
 type ListCapacityBlockGroupResourcesRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID of a Capacity Block Group.

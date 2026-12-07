@@ -38,7 +38,7 @@ type NVLInstanceGroupServiceClient interface {
 	Get(ctx context.Context, in *GetNVLInstanceGroupRequest, opts ...grpc.CallOption) (*NVLInstanceGroup, error)
 	// GetByName retrieves the specified NVL InstanceGroup by its parent and name.
 	GetByName(ctx context.Context, in *v1.GetByNameRequest, opts ...grpc.CallOption) (*NVLInstanceGroup, error)
-	// List lists all NVL InstanceGroups in the specified parent.
+	// Lists all NVL InstanceGroups within the specified parent.
 	List(ctx context.Context, in *ListNVLInstanceGroupsRequest, opts ...grpc.CallOption) (*ListNVLInstanceGroupsResponse, error)
 	// Update modifies the specified NVL InstanceGroup by its ID.
 	Update(ctx context.Context, in *UpdateNVLInstanceGroupRequest, opts ...grpc.CallOption) (*v1.Operation, error)
@@ -118,7 +118,7 @@ type NVLInstanceGroupServiceServer interface {
 	Get(context.Context, *GetNVLInstanceGroupRequest) (*NVLInstanceGroup, error)
 	// GetByName retrieves the specified NVL InstanceGroup by its parent and name.
 	GetByName(context.Context, *v1.GetByNameRequest) (*NVLInstanceGroup, error)
-	// List lists all NVL InstanceGroups in the specified parent.
+	// Lists all NVL InstanceGroups within the specified parent.
 	List(context.Context, *ListNVLInstanceGroupsRequest) (*ListNVLInstanceGroupsResponse, error)
 	// Update modifies the specified NVL InstanceGroup by its ID.
 	Update(context.Context, *UpdateNVLInstanceGroupRequest) (*v1.Operation, error)

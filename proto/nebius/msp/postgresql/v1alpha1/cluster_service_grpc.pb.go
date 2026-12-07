@@ -45,8 +45,7 @@ type ClusterServiceClient interface {
 	// Returns the specified PostgreSQL Cluster resource for backup.
 	// It should be used as a hint of cluster configuration in case of backup restoration.
 	GetForBackup(ctx context.Context, in *GetClusterForBackupRequest, opts ...grpc.CallOption) (*Cluster, error)
-	// Retrieves the list of PostgreSQL Cluster resources that belong
-	// to the specified folder.
+	// Lists PostgreSQL clusters within the specified parent.
 	List(ctx context.Context, in *ListClustersRequest, opts ...grpc.CallOption) (*ListClustersResponse, error)
 	// Creates a PostgreSQL cluster in the specified folder.
 	Create(ctx context.Context, in *CreateClusterRequest, opts ...grpc.CallOption) (*v1alpha1.Operation, error)
@@ -172,8 +171,7 @@ type ClusterServiceServer interface {
 	// Returns the specified PostgreSQL Cluster resource for backup.
 	// It should be used as a hint of cluster configuration in case of backup restoration.
 	GetForBackup(context.Context, *GetClusterForBackupRequest) (*Cluster, error)
-	// Retrieves the list of PostgreSQL Cluster resources that belong
-	// to the specified folder.
+	// Lists PostgreSQL clusters within the specified parent.
 	List(context.Context, *ListClustersRequest) (*ListClustersResponse, error)
 	// Creates a PostgreSQL cluster in the specified folder.
 	Create(context.Context, *CreateClusterRequest) (*v1alpha1.Operation, error)

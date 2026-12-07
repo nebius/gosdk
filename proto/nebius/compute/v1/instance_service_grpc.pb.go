@@ -44,7 +44,7 @@ type InstanceServiceClient interface {
 	// Retrieves detailed information about specific VMs by their IDs.
 	// If instance cannot be retrieved (e.g. not found) error is returned in place of instance instead.
 	BatchGet(ctx context.Context, in *BatchGetRequest, opts ...grpc.CallOption) (*BatchGetResponse, error)
-	// Lists all VM instances within a specified parent.
+	// Lists all VM instances within the specified parent.
 	List(ctx context.Context, in *ListInstancesRequest, opts ...grpc.CallOption) (*ListInstancesResponse, error)
 	// Lists all VM instances that belong to the specified NVL instance group.
 	ListInstancesByNVLInstanceGroup(ctx context.Context, in *ListInstancesByNVLInstanceGroupRequest, opts ...grpc.CallOption) (*ListInstancesResponse, error)
@@ -182,7 +182,7 @@ type InstanceServiceServer interface {
 	// Retrieves detailed information about specific VMs by their IDs.
 	// If instance cannot be retrieved (e.g. not found) error is returned in place of instance instead.
 	BatchGet(context.Context, *BatchGetRequest) (*BatchGetResponse, error)
-	// Lists all VM instances within a specified parent.
+	// Lists all VM instances within the specified parent.
 	List(context.Context, *ListInstancesRequest) (*ListInstancesResponse, error)
 	// Lists all VM instances that belong to the specified NVL instance group.
 	ListInstancesByNVLInstanceGroup(context.Context, *ListInstancesByNVLInstanceGroupRequest) (*ListInstancesResponse, error)

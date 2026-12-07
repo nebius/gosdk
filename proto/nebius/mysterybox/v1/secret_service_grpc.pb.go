@@ -41,7 +41,7 @@ type SecretServiceClient interface {
 	Get(ctx context.Context, in *GetSecretRequest, opts ...grpc.CallOption) (*Secret, error)
 	// Returns the specified secret by name, without its Payload.
 	GetByName(ctx context.Context, in *GetSecretByNameRequest, opts ...grpc.CallOption) (*Secret, error)
-	// Returns the list of secrets in a specified container, without its Payload.
+	// Lists secrets in the specified parent. Excludes secret payloads.
 	List(ctx context.Context, in *ListSecretsRequest, opts ...grpc.CallOption) (*ListSecretsResponse, error)
 	// Soft delete secret
 	Delete(ctx context.Context, in *DeleteSecretRequest, opts ...grpc.CallOption) (*v1.Operation, error)
@@ -132,7 +132,7 @@ type SecretServiceServer interface {
 	Get(context.Context, *GetSecretRequest) (*Secret, error)
 	// Returns the specified secret by name, without its Payload.
 	GetByName(context.Context, *GetSecretByNameRequest) (*Secret, error)
-	// Returns the list of secrets in a specified container, without its Payload.
+	// Lists secrets in the specified parent. Excludes secret payloads.
 	List(context.Context, *ListSecretsRequest) (*ListSecretsResponse, error)
 	// Soft delete secret
 	Delete(context.Context, *DeleteSecretRequest) (*v1.Operation, error)

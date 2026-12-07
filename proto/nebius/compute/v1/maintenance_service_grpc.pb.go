@@ -29,7 +29,7 @@ const (
 type MaintenanceServiceClient interface {
 	// Returns only active maintenance event for the instance
 	GetByInstance(ctx context.Context, in *GetMaintenanceEventByInstanceRequest, opts ...grpc.CallOption) (*MaintenanceEvent, error)
-	// Returns all unfinished maintenance events for the parent
+	// Lists all unfinished maintenance events within the specified parent.
 	ListActive(ctx context.Context, in *ListMaintenanceEventsRequest, opts ...grpc.CallOption) (*ListMaintenanceEventsResponse, error)
 }
 
@@ -65,7 +65,7 @@ func (c *maintenanceServiceClient) ListActive(ctx context.Context, in *ListMaint
 type MaintenanceServiceServer interface {
 	// Returns only active maintenance event for the instance
 	GetByInstance(context.Context, *GetMaintenanceEventByInstanceRequest) (*MaintenanceEvent, error)
-	// Returns all unfinished maintenance events for the parent
+	// Lists all unfinished maintenance events within the specified parent.
 	ListActive(context.Context, *ListMaintenanceEventsRequest) (*ListMaintenanceEventsResponse, error)
 }
 

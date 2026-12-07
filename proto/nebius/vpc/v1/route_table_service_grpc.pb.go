@@ -36,11 +36,11 @@ const (
 type RouteTableServiceClient interface {
 	// Retrieves a route table by its ID.
 	Get(ctx context.Context, in *GetRouteTableRequest, opts ...grpc.CallOption) (*RouteTable, error)
-	// Retrieves a route table by its name within a specified parent.
+	// Retrieves a route table by its name within the specified parent.
 	GetByName(ctx context.Context, in *GetRouteTableByNameRequest, opts ...grpc.CallOption) (*RouteTable, error)
-	// Lists route tables within a specified parent.
+	// Lists route tables within the specified parent.
 	List(ctx context.Context, in *ListRouteTablesRequest, opts ...grpc.CallOption) (*ListRouteTablesResponse, error)
-	// Lists route tables across regions for the specified parent.
+	// Lists route tables within the specified parent across available regions.
 	ListAggregated(ctx context.Context, in *ListAggregatedRouteTablesRequest, opts ...grpc.CallOption) (*ListRouteTablesResponse, error)
 	// Lists route tables that belong to a specified network.
 	ListByNetwork(ctx context.Context, in *ListRouteTablesByNetworkRequest, opts ...grpc.CallOption) (*ListRouteTablesResponse, error)
@@ -138,11 +138,11 @@ func (c *routeTableServiceClient) Delete(ctx context.Context, in *DeleteRouteTab
 type RouteTableServiceServer interface {
 	// Retrieves a route table by its ID.
 	Get(context.Context, *GetRouteTableRequest) (*RouteTable, error)
-	// Retrieves a route table by its name within a specified parent.
+	// Retrieves a route table by its name within the specified parent.
 	GetByName(context.Context, *GetRouteTableByNameRequest) (*RouteTable, error)
-	// Lists route tables within a specified parent.
+	// Lists route tables within the specified parent.
 	List(context.Context, *ListRouteTablesRequest) (*ListRouteTablesResponse, error)
-	// Lists route tables across regions for the specified parent.
+	// Lists route tables within the specified parent across available regions.
 	ListAggregated(context.Context, *ListAggregatedRouteTablesRequest) (*ListRouteTablesResponse, error)
 	// Lists route tables that belong to a specified network.
 	ListByNetwork(context.Context, *ListRouteTablesByNetworkRequest) (*ListRouteTablesResponse, error)

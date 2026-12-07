@@ -393,8 +393,8 @@ func (x *ListImagesResponse) GetNextPageToken() string {
 
 type ListPublicRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Region name (eu-north2, us-central1, eu-west1, etc.)
-	// For details, see https://docs.nebius.com/overview/regions
+	// Region in which to list public images, such as `eu-north1` or `us-central1`.
+	// Learn more: https://docs.nebius.com/overview/regions
 	Region        string `protobuf:"bytes,1,opt,name=region,proto3" json:"region,omitempty"`
 	PageSize      int64  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	PageToken     string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`

@@ -37,7 +37,7 @@ type DiskSnapshotServiceClient interface {
 	Get(ctx context.Context, in *GetDiskSnapshotRequest, opts ...grpc.CallOption) (*DiskSnapshot, error)
 	// Retrieves information about a snapshot by its parent and name.
 	GetByName(ctx context.Context, in *v1.GetByNameRequest, opts ...grpc.CallOption) (*DiskSnapshot, error)
-	// Lists all snapshots in a specific parent resource.
+	// Lists all snapshots within the specified parent.
 	List(ctx context.Context, in *ListDiskSnapshotsRequest, opts ...grpc.CallOption) (*ListDiskSnapshotsResponse, error)
 	// Lists all snapshots with a specific source disk.
 	ListByDisk(ctx context.Context, in *ListDiskSnapshotsByDiskRequest, opts ...grpc.CallOption) (*ListDiskSnapshotsByDiskResponse, error)
@@ -128,7 +128,7 @@ type DiskSnapshotServiceServer interface {
 	Get(context.Context, *GetDiskSnapshotRequest) (*DiskSnapshot, error)
 	// Retrieves information about a snapshot by its parent and name.
 	GetByName(context.Context, *v1.GetByNameRequest) (*DiskSnapshot, error)
-	// Lists all snapshots in a specific parent resource.
+	// Lists all snapshots within the specified parent.
 	List(context.Context, *ListDiskSnapshotsRequest) (*ListDiskSnapshotsResponse, error)
 	// Lists all snapshots with a specific source disk.
 	ListByDisk(context.Context, *ListDiskSnapshotsByDiskRequest) (*ListDiskSnapshotsByDiskResponse, error)

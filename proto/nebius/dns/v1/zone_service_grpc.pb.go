@@ -37,7 +37,7 @@ type ZoneServiceClient interface {
 	Get(ctx context.Context, in *GetZoneRequest, opts ...grpc.CallOption) (*Zone, error)
 	// Gets the DNS zone by its parent IAM container (`metadata.parent_id`) and `metadata.name`
 	GetByName(ctx context.Context, in *v1.GetByNameRequest, opts ...grpc.CallOption) (*Zone, error)
-	// Lists DNS zones in the specified parent IAM container
+	// Lists DNS zones within the specified parent.
 	List(ctx context.Context, in *ListZonesRequest, opts ...grpc.CallOption) (*ListZonesResponse, error)
 	// Lists DNS zones in the specified virtual network
 	ListByNetwork(ctx context.Context, in *ListZonesByNetworkRequest, opts ...grpc.CallOption) (*ListZonesResponse, error)
@@ -128,7 +128,7 @@ type ZoneServiceServer interface {
 	Get(context.Context, *GetZoneRequest) (*Zone, error)
 	// Gets the DNS zone by its parent IAM container (`metadata.parent_id`) and `metadata.name`
 	GetByName(context.Context, *v1.GetByNameRequest) (*Zone, error)
-	// Lists DNS zones in the specified parent IAM container
+	// Lists DNS zones within the specified parent.
 	List(context.Context, *ListZonesRequest) (*ListZonesResponse, error)
 	// Lists DNS zones in the specified virtual network
 	ListByNetwork(context.Context, *ListZonesByNetworkRequest) (*ListZonesResponse, error)

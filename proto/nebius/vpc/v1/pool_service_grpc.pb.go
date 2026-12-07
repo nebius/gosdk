@@ -36,11 +36,11 @@ const (
 type PoolServiceClient interface {
 	// Retrieves a pool by its ID.
 	Get(ctx context.Context, in *GetPoolRequest, opts ...grpc.CallOption) (*Pool, error)
-	// Retrieves a pool by its name within a specified parent.
+	// Retrieves a pool by its name within the specified parent.
 	GetByName(ctx context.Context, in *GetPoolByNameRequest, opts ...grpc.CallOption) (*Pool, error)
-	// Lists pools within a specified parent.
+	// Lists pools within the specified parent.
 	List(ctx context.Context, in *ListPoolsRequest, opts ...grpc.CallOption) (*ListPoolsResponse, error)
-	// Lists pools across regions for the specified parent.
+	// Lists pools within the specified parent across available regions.
 	ListAggregated(ctx context.Context, in *ListAggregatedPoolsRequest, opts ...grpc.CallOption) (*ListPoolsResponse, error)
 	// Lists pools that use a specified pool as their source.
 	ListBySourcePool(ctx context.Context, in *ListPoolsBySourcePoolRequest, opts ...grpc.CallOption) (*ListPoolsResponse, error)
@@ -138,11 +138,11 @@ func (c *poolServiceClient) Delete(ctx context.Context, in *DeletePoolRequest, o
 type PoolServiceServer interface {
 	// Retrieves a pool by its ID.
 	Get(context.Context, *GetPoolRequest) (*Pool, error)
-	// Retrieves a pool by its name within a specified parent.
+	// Retrieves a pool by its name within the specified parent.
 	GetByName(context.Context, *GetPoolByNameRequest) (*Pool, error)
-	// Lists pools within a specified parent.
+	// Lists pools within the specified parent.
 	List(context.Context, *ListPoolsRequest) (*ListPoolsResponse, error)
-	// Lists pools across regions for the specified parent.
+	// Lists pools within the specified parent across available regions.
 	ListAggregated(context.Context, *ListAggregatedPoolsRequest) (*ListPoolsResponse, error)
 	// Lists pools that use a specified pool as their source.
 	ListBySourcePool(context.Context, *ListPoolsBySourcePoolRequest) (*ListPoolsResponse, error)

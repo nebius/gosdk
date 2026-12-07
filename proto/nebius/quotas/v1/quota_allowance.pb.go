@@ -147,8 +147,7 @@ type QuotaAllowanceSpec struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Total amount of resources allocated.
 	Limit *uint64 `protobuf:"varint,1,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
-	// Name of the region where the quota is allocated.
-	// Example: "eu-north1".
+	// Region in which the quota is allocated, such as `eu-north1` or `us-central1`.
 	Region        string `protobuf:"bytes,2,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

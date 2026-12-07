@@ -36,11 +36,11 @@ const (
 type SubnetServiceClient interface {
 	// Retrieves a subnet by its ID.
 	Get(ctx context.Context, in *GetSubnetRequest, opts ...grpc.CallOption) (*Subnet, error)
-	// Retrieves a subnet by its name within a specified parent.
+	// Retrieves a subnet by its name within the specified parent.
 	GetByName(ctx context.Context, in *GetSubnetByNameRequest, opts ...grpc.CallOption) (*Subnet, error)
-	// Lists subnets within a specified parent.
+	// Lists subnets within the specified parent.
 	List(ctx context.Context, in *ListSubnetsRequest, opts ...grpc.CallOption) (*ListSubnetsResponse, error)
-	// Lists subnets across regions for the specified parent.
+	// Lists subnets within the specified parent across available regions.
 	ListAggregated(ctx context.Context, in *ListAggregatedSubnetsRequest, opts ...grpc.CallOption) (*ListSubnetsResponse, error)
 	// Lists subnets that belong to a specified network.
 	ListByNetwork(ctx context.Context, in *ListSubnetsByNetworkRequest, opts ...grpc.CallOption) (*ListSubnetsResponse, error)
@@ -138,11 +138,11 @@ func (c *subnetServiceClient) Delete(ctx context.Context, in *DeleteSubnetReques
 type SubnetServiceServer interface {
 	// Retrieves a subnet by its ID.
 	Get(context.Context, *GetSubnetRequest) (*Subnet, error)
-	// Retrieves a subnet by its name within a specified parent.
+	// Retrieves a subnet by its name within the specified parent.
 	GetByName(context.Context, *GetSubnetByNameRequest) (*Subnet, error)
-	// Lists subnets within a specified parent.
+	// Lists subnets within the specified parent.
 	List(context.Context, *ListSubnetsRequest) (*ListSubnetsResponse, error)
-	// Lists subnets across regions for the specified parent.
+	// Lists subnets within the specified parent across available regions.
 	ListAggregated(context.Context, *ListAggregatedSubnetsRequest) (*ListSubnetsResponse, error)
 	// Lists subnets that belong to a specified network.
 	ListByNetwork(context.Context, *ListSubnetsByNetworkRequest) (*ListSubnetsResponse, error)
