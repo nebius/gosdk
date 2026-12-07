@@ -30,7 +30,7 @@ type StartRequest struct {
 	Metadata *v1.ResourceMetadata `protobuf:"bytes,1,opt,name=metadata,proto3" json:"metadata,omitempty"`
 	// Specification for the new export.
 	Spec *AuditEventExportSpec `protobuf:"bytes,2,opt,name=spec,proto3" json:"spec,omitempty"`
-	// Region to retrieve audit logs (e.g. eu-north2, us-central1, eu-west1)
+	// Region to retrieve audit logs, such as `eu-north1` or `us-central1`.
 	// See https://docs.nebius.com/overview/regions
 	Region        string `protobuf:"bytes,3,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -186,8 +186,8 @@ type ListRequest struct {
 	PageSize int64 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	// Token for pagination, allowing the retrieval of the next set of results.
 	PageToken string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
-	// Region to retrieve audit exports (e.g. eu-north2, us-central1, eu-west1)
-	// See https://docs.nebius.com/overview/regions
+	// Region in which to list audit exports, such as `eu-north1` or `us-central1`.
+	// Learn more: https://docs.nebius.com/overview/regions
 	Region        string `protobuf:"bytes,4,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

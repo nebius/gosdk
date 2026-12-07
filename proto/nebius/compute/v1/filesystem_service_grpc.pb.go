@@ -37,7 +37,7 @@ type FilesystemServiceClient interface {
 	Get(ctx context.Context, in *GetFilesystemRequest, opts ...grpc.CallOption) (*Filesystem, error)
 	// Retrieves information about a filesystem by its parent and name.
 	GetByName(ctx context.Context, in *v1.GetByNameRequest, opts ...grpc.CallOption) (*Filesystem, error)
-	// Lists all filesystems within a specified parent.
+	// Lists all filesystems within the specified parent.
 	List(ctx context.Context, in *ListFilesystemsRequest, opts ...grpc.CallOption) (*ListFilesystemsResponse, error)
 	// Creates a new filesystem with the specified configuration.
 	// For details, see https://docs.nebius.com/compute/storage/manage
@@ -130,7 +130,7 @@ type FilesystemServiceServer interface {
 	Get(context.Context, *GetFilesystemRequest) (*Filesystem, error)
 	// Retrieves information about a filesystem by its parent and name.
 	GetByName(context.Context, *v1.GetByNameRequest) (*Filesystem, error)
-	// Lists all filesystems within a specified parent.
+	// Lists all filesystems within the specified parent.
 	List(context.Context, *ListFilesystemsRequest) (*ListFilesystemsResponse, error)
 	// Creates a new filesystem with the specified configuration.
 	// For details, see https://docs.nebius.com/compute/storage/manage

@@ -85,8 +85,9 @@ type ListHardwareRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The customer project used to discover eligible offers.
 	ParentId string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
-	// Discovery region. Use the region selected by existing workload creation routing.
-	// This field does not change the routing of subsequent workload creation requests.
+	// Region in which to list eligible hardware.
+	// Must match the region selected for workload creation.
+	// Does not change the routing of subsequent workload creation requests.
 	Region        string `protobuf:"bytes,2,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

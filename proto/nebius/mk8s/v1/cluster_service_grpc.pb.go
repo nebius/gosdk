@@ -38,7 +38,7 @@ type ClusterServiceClient interface {
 	Get(ctx context.Context, in *GetClusterRequest, opts ...grpc.CallOption) (*Cluster, error)
 	// Returns a specific mk8s cluster by its unique name.
 	GetByName(ctx context.Context, in *v1.GetByNameRequest, opts ...grpc.CallOption) (*Cluster, error)
-	// Returns a list of all mk8s clusters in the specified project.
+	// Lists all mk8s clusters within the specified parent.
 	List(ctx context.Context, in *ListClustersRequest, opts ...grpc.CallOption) (*ListClustersResponse, error)
 	// Creates a new mk8s cluster.
 	Create(ctx context.Context, in *CreateClusterRequest, opts ...grpc.CallOption) (*v1.Operation, error)
@@ -141,7 +141,7 @@ type ClusterServiceServer interface {
 	Get(context.Context, *GetClusterRequest) (*Cluster, error)
 	// Returns a specific mk8s cluster by its unique name.
 	GetByName(context.Context, *v1.GetByNameRequest) (*Cluster, error)
-	// Returns a list of all mk8s clusters in the specified project.
+	// Lists all mk8s clusters within the specified parent.
 	List(context.Context, *ListClustersRequest) (*ListClustersResponse, error)
 	// Creates a new mk8s cluster.
 	Create(context.Context, *CreateClusterRequest) (*v1.Operation, error)

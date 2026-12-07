@@ -111,8 +111,8 @@ type ListAuditEventRequest struct {
 	Filter string `protobuf:"bytes,6,opt,name=filter,proto3" json:"filter,omitempty"`
 	// Type of audit event to filter by.
 	EventType EventType `protobuf:"varint,7,opt,name=event_type,json=eventType,proto3,enum=nebius.audit.v2.EventType" json:"event_type,omitempty"`
-	// Region to retrieve audit logs (e.g. eu-north2, us-central1, eu-west1)
-	// See https://docs.nebius.com/overview/regions
+	// Region in which to list audit events, such as `eu-north1` or `us-central1`.
+	// Learn more: https://docs.nebius.com/overview/regions
 	Region        string `protobuf:"bytes,8,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

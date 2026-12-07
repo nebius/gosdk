@@ -46,7 +46,7 @@ type SymmetricKeyServiceClient interface {
 	Get(ctx context.Context, in *GetSymmetricKeyRequest, opts ...grpc.CallOption) (*SymmetricKey, error)
 	// Returns the specified symmetric KMS key by name.
 	GetByName(ctx context.Context, in *GetSymmetricKeyByNameRequest, opts ...grpc.CallOption) (*SymmetricKey, error)
-	// Returns the list of symmetric KMS keys in the specified container.
+	// Lists symmetric KMS keys within the specified parent.
 	List(ctx context.Context, in *ListSymmetricKeysRequest, opts ...grpc.CallOption) (*ListSymmetricKeysResponse, error)
 	// Schedules a symmetric KMS key for deletion.
 	Delete(ctx context.Context, in *DeleteSymmetricKeyRequest, opts ...grpc.CallOption) (*v1.Operation, error)
@@ -160,7 +160,7 @@ type SymmetricKeyServiceServer interface {
 	Get(context.Context, *GetSymmetricKeyRequest) (*SymmetricKey, error)
 	// Returns the specified symmetric KMS key by name.
 	GetByName(context.Context, *GetSymmetricKeyByNameRequest) (*SymmetricKey, error)
-	// Returns the list of symmetric KMS keys in the specified container.
+	// Lists symmetric KMS keys within the specified parent.
 	List(context.Context, *ListSymmetricKeysRequest) (*ListSymmetricKeysResponse, error)
 	// Schedules a symmetric KMS key for deletion.
 	Delete(context.Context, *DeleteSymmetricKeyRequest) (*v1.Operation, error)

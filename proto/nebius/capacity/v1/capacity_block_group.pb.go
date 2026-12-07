@@ -321,8 +321,7 @@ func (x *CurrentContinuousInterval) GetState() CurrentContinuousInterval_State {
 // Capacity Block Group status.
 type CapacityBlockGroupStatus struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Name of the region where the Capacity Block Group is allocated.
-	// Example: "eu-north1".
+	// Region in which the Capacity Block Group is allocated, such as `eu-north1` or `us-central1`.
 	Region string `protobuf:"bytes,1,opt,name=region,proto3" json:"region,omitempty"`
 	// Specification of the Capacity Block Group.
 	ResourceAffinity *ResourceAffinity `protobuf:"bytes,2,opt,name=resource_affinity,json=resourceAffinity,proto3" json:"resource_affinity,omitempty"`

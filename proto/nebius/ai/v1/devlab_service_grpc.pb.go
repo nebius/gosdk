@@ -40,7 +40,7 @@ type DevlabServiceClient interface {
 	//
 	// Deprecated: Use List with filter = 'metadata.name = "name"'.
 	GetByName(ctx context.Context, in *v1.GetByNameRequest, opts ...grpc.CallOption) (*Devlab, error)
-	// Retrieves a list of Devlabs.
+	// Lists Devlabs.
 	List(ctx context.Context, in *ListDevlabsRequest, opts ...grpc.CallOption) (*ListDevlabsResponse, error)
 	// Creates a Devlab.
 	Create(ctx context.Context, in *CreateDevlabRequest, opts ...grpc.CallOption) (*v1.Operation, error)
@@ -135,7 +135,7 @@ type DevlabServiceServer interface {
 	//
 	// Deprecated: Use List with filter = 'metadata.name = "name"'.
 	GetByName(context.Context, *v1.GetByNameRequest) (*Devlab, error)
-	// Retrieves a list of Devlabs.
+	// Lists Devlabs.
 	List(context.Context, *ListDevlabsRequest) (*ListDevlabsResponse, error)
 	// Creates a Devlab.
 	Create(context.Context, *CreateDevlabRequest) (*v1.Operation, error)

@@ -41,9 +41,9 @@ type NetworkServiceClient interface {
 	GetByName(ctx context.Context, in *GetNetworkByNameRequest, opts ...grpc.CallOption) (*Network, error)
 	// Retrieves the default network and its default subnet for a specified project.
 	GetDefault(ctx context.Context, in *GetDefaultNetworkRequest, opts ...grpc.CallOption) (*GetDefaultNetworkResponse, error)
-	// Lists networks within a specified parent.
+	// Lists networks within the specified parent.
 	List(ctx context.Context, in *ListNetworksRequest, opts ...grpc.CallOption) (*ListNetworksResponse, error)
-	// Lists networks across regions for the specified parent.
+	// Lists networks within the specified parent across available regions.
 	ListAggregated(ctx context.Context, in *ListAggregatedNetworksRequest, opts ...grpc.CallOption) (*ListNetworksResponse, error)
 	// Creates a new network with the specified configuration.
 	Create(ctx context.Context, in *CreateNetworkRequest, opts ...grpc.CallOption) (*v1.Operation, error)
@@ -155,9 +155,9 @@ type NetworkServiceServer interface {
 	GetByName(context.Context, *GetNetworkByNameRequest) (*Network, error)
 	// Retrieves the default network and its default subnet for a specified project.
 	GetDefault(context.Context, *GetDefaultNetworkRequest) (*GetDefaultNetworkResponse, error)
-	// Lists networks within a specified parent.
+	// Lists networks within the specified parent.
 	List(context.Context, *ListNetworksRequest) (*ListNetworksResponse, error)
-	// Lists networks across regions for the specified parent.
+	// Lists networks within the specified parent across available regions.
 	ListAggregated(context.Context, *ListAggregatedNetworksRequest) (*ListNetworksResponse, error)
 	// Creates a new network with the specified configuration.
 	Create(context.Context, *CreateNetworkRequest) (*v1.Operation, error)

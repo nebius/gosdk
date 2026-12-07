@@ -42,7 +42,7 @@ type AsymmetricKeyServiceClient interface {
 	Get(ctx context.Context, in *GetAsymmetricKeyRequest, opts ...grpc.CallOption) (*AsymmetricKey, error)
 	// Returns the specified asymmetric KMS key by name.
 	GetByName(ctx context.Context, in *GetAsymmetricKeyByNameRequest, opts ...grpc.CallOption) (*AsymmetricKey, error)
-	// Returns the list of asymmetric KMS keys in the specified container.
+	// Lists asymmetric KMS keys within the specified parent.
 	List(ctx context.Context, in *ListAsymmetricKeysRequest, opts ...grpc.CallOption) (*ListAsymmetricKeysResponse, error)
 	// Schedules an asymmetric KMS key for deletion.
 	Delete(ctx context.Context, in *DeleteAsymmetricKeyRequest, opts ...grpc.CallOption) (*v1.Operation, error)
@@ -144,7 +144,7 @@ type AsymmetricKeyServiceServer interface {
 	Get(context.Context, *GetAsymmetricKeyRequest) (*AsymmetricKey, error)
 	// Returns the specified asymmetric KMS key by name.
 	GetByName(context.Context, *GetAsymmetricKeyByNameRequest) (*AsymmetricKey, error)
-	// Returns the list of asymmetric KMS keys in the specified container.
+	// Lists asymmetric KMS keys within the specified parent.
 	List(context.Context, *ListAsymmetricKeysRequest) (*ListAsymmetricKeysResponse, error)
 	// Schedules an asymmetric KMS key for deletion.
 	Delete(context.Context, *DeleteAsymmetricKeyRequest) (*v1.Operation, error)

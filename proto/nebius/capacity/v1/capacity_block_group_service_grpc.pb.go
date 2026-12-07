@@ -33,7 +33,7 @@ type CapacityBlockGroupServiceClient interface {
 	Get(ctx context.Context, in *GetCapacityBlockGroupRequest, opts ...grpc.CallOption) (*CapacityBlockGroup, error)
 	// Get Capacity Block Group by its specification.
 	GetByResourceAffinity(ctx context.Context, in *GetCapacityBlockGroupByResourceAffinityRequest, opts ...grpc.CallOption) (*CapacityBlockGroup, error)
-	// List all Capacity Block Groups for the specified Tenant.
+	// List all Capacity Block Groups for the specified tenant.
 	List(ctx context.Context, in *ListCapacityBlockGroupsRequest, opts ...grpc.CallOption) (*ListCapacityBlockGroupsResponse, error)
 	// List virtual machines instances' IDs that occupy a Capacity Block Group by its ID.
 	ListResources(ctx context.Context, in *ListCapacityBlockGroupResourcesRequest, opts ...grpc.CallOption) (*ListCapacityBlockGroupResourcesResponse, error)
@@ -91,7 +91,7 @@ type CapacityBlockGroupServiceServer interface {
 	Get(context.Context, *GetCapacityBlockGroupRequest) (*CapacityBlockGroup, error)
 	// Get Capacity Block Group by its specification.
 	GetByResourceAffinity(context.Context, *GetCapacityBlockGroupByResourceAffinityRequest) (*CapacityBlockGroup, error)
-	// List all Capacity Block Groups for the specified Tenant.
+	// List all Capacity Block Groups for the specified tenant.
 	List(context.Context, *ListCapacityBlockGroupsRequest) (*ListCapacityBlockGroupsResponse, error)
 	// List virtual machines instances' IDs that occupy a Capacity Block Group by its ID.
 	ListResources(context.Context, *ListCapacityBlockGroupResourcesRequest) (*ListCapacityBlockGroupResourcesResponse, error)

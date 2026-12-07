@@ -595,7 +595,7 @@ type BackupSpec struct {
 	// The list cannot contain the region of the cluster.
 	ReplicationRegions []string `protobuf:"bytes,3,rep,name=replication_regions,json=replicationRegions,proto3" json:"replication_regions,omitempty"`
 	// Time between two replication iterations.
-	// The minimum value is 1 minute. The default value is 15 minutes.
+	// The minimum value is 1 minute. The default value is 1 minute.
 	ReplicationInterval *durationpb.Duration `protobuf:"bytes,4,opt,name=replication_interval,json=replicationInterval,proto3" json:"replication_interval,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache

@@ -36,11 +36,11 @@ const (
 type SecurityGroupServiceClient interface {
 	// Retrieves a security group by its ID.
 	Get(ctx context.Context, in *GetSecurityGroupRequest, opts ...grpc.CallOption) (*SecurityGroup, error)
-	// Retrieves a security group by its name within a specified parent.
+	// Retrieves a security group by its name within the specified parent.
 	GetByName(ctx context.Context, in *GetSecurityGroupByNameRequest, opts ...grpc.CallOption) (*SecurityGroup, error)
-	// Lists security groups within a specified parent.
+	// Lists security groups within the specified parent.
 	List(ctx context.Context, in *ListSecurityGroupsRequest, opts ...grpc.CallOption) (*ListSecurityGroupsResponse, error)
-	// Lists security groups across regions for the specified parent.
+	// Lists security groups within the specified parent across available regions.
 	ListAggregated(ctx context.Context, in *ListAggregatedSecurityGroupsRequest, opts ...grpc.CallOption) (*ListSecurityGroupsResponse, error)
 	// Lists security groups in a specified network.
 	ListByNetwork(ctx context.Context, in *ListSecurityGroupsByNetworkRequest, opts ...grpc.CallOption) (*ListSecurityGroupsResponse, error)
@@ -138,11 +138,11 @@ func (c *securityGroupServiceClient) Delete(ctx context.Context, in *DeleteSecur
 type SecurityGroupServiceServer interface {
 	// Retrieves a security group by its ID.
 	Get(context.Context, *GetSecurityGroupRequest) (*SecurityGroup, error)
-	// Retrieves a security group by its name within a specified parent.
+	// Retrieves a security group by its name within the specified parent.
 	GetByName(context.Context, *GetSecurityGroupByNameRequest) (*SecurityGroup, error)
-	// Lists security groups within a specified parent.
+	// Lists security groups within the specified parent.
 	List(context.Context, *ListSecurityGroupsRequest) (*ListSecurityGroupsResponse, error)
-	// Lists security groups across regions for the specified parent.
+	// Lists security groups within the specified parent across available regions.
 	ListAggregated(context.Context, *ListAggregatedSecurityGroupsRequest) (*ListSecurityGroupsResponse, error)
 	// Lists security groups in a specified network.
 	ListByNetwork(context.Context, *ListSecurityGroupsByNetworkRequest) (*ListSecurityGroupsResponse, error)

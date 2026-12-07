@@ -37,7 +37,7 @@ type DiskServiceClient interface {
 	Get(ctx context.Context, in *GetDiskRequest, opts ...grpc.CallOption) (*Disk, error)
 	// Retrieves information about a disk by its parent and name.
 	GetByName(ctx context.Context, in *v1.GetByNameRequest, opts ...grpc.CallOption) (*Disk, error)
-	// Lists all disks within a specified parent.
+	// Lists all disks within the specified parent.
 	List(ctx context.Context, in *ListDisksRequest, opts ...grpc.CallOption) (*ListDisksResponse, error)
 	// Creates a new disk with the specified configuration.
 	// For details, see https://docs.nebius.com/compute/storage/manage
@@ -130,7 +130,7 @@ type DiskServiceServer interface {
 	Get(context.Context, *GetDiskRequest) (*Disk, error)
 	// Retrieves information about a disk by its parent and name.
 	GetByName(context.Context, *v1.GetByNameRequest) (*Disk, error)
-	// Lists all disks within a specified parent.
+	// Lists all disks within the specified parent.
 	List(context.Context, *ListDisksRequest) (*ListDisksResponse, error)
 	// Creates a new disk with the specified configuration.
 	// For details, see https://docs.nebius.com/compute/storage/manage
