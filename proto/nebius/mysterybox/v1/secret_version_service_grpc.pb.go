@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-grpc v1.3.0
 // - protoc             v6.33.6
-// source: nebius/mysterybox/v1/secret_version_service.proto
+// nebius/mysterybox/v1/secret_version_service.proto is a deprecated file.
 
 package v1
 
@@ -30,6 +30,8 @@ const (
 // SecretVersionServiceClient is the client API for SecretVersionService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+//
+// Deprecated: Do not use.
 type SecretVersionServiceClient interface {
 	// Creates a new secret version in the specified container.
 	Create(ctx context.Context, in *CreateSecretVersionRequest, opts ...grpc.CallOption) (*v1.Operation, error)
@@ -47,6 +49,7 @@ type secretVersionServiceClient struct {
 	cc grpc.ClientConnInterface
 }
 
+// Deprecated: Do not use.
 func NewSecretVersionServiceClient(cc grpc.ClientConnInterface) SecretVersionServiceClient {
 	return &secretVersionServiceClient{cc}
 }
@@ -99,6 +102,8 @@ func (c *secretVersionServiceClient) Undelete(ctx context.Context, in *UndeleteS
 // SecretVersionServiceServer is the server API for SecretVersionService service.
 // All implementations should embed UnimplementedSecretVersionServiceServer
 // for forward compatibility
+//
+// Deprecated: Do not use.
 type SecretVersionServiceServer interface {
 	// Creates a new secret version in the specified container.
 	Create(context.Context, *CreateSecretVersionRequest) (*v1.Operation, error)
@@ -139,6 +144,7 @@ type UnsafeSecretVersionServiceServer interface {
 	mustEmbedUnimplementedSecretVersionServiceServer()
 }
 
+// Deprecated: Do not use.
 func RegisterSecretVersionServiceServer(s grpc.ServiceRegistrar, srv SecretVersionServiceServer) {
 	s.RegisterService(&SecretVersionService_ServiceDesc, srv)
 }

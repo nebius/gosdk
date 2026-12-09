@@ -20,14 +20,17 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	AsymmetricKeyService_Create_FullMethodName              = "/nebius.kms.v1.AsymmetricKeyService/Create"
-	AsymmetricKeyService_Update_FullMethodName              = "/nebius.kms.v1.AsymmetricKeyService/Update"
-	AsymmetricKeyService_Get_FullMethodName                 = "/nebius.kms.v1.AsymmetricKeyService/Get"
-	AsymmetricKeyService_GetByName_FullMethodName           = "/nebius.kms.v1.AsymmetricKeyService/GetByName"
-	AsymmetricKeyService_List_FullMethodName                = "/nebius.kms.v1.AsymmetricKeyService/List"
-	AsymmetricKeyService_Delete_FullMethodName              = "/nebius.kms.v1.AsymmetricKeyService/Delete"
-	AsymmetricKeyService_UpdateDeletionDelay_FullMethodName = "/nebius.kms.v1.AsymmetricKeyService/UpdateDeletionDelay"
-	AsymmetricKeyService_Undelete_FullMethodName            = "/nebius.kms.v1.AsymmetricKeyService/Undelete"
+	AsymmetricKeyService_Create_FullMethodName                     = "/nebius.kms.v1.AsymmetricKeyService/Create"
+	AsymmetricKeyService_Update_FullMethodName                     = "/nebius.kms.v1.AsymmetricKeyService/Update"
+	AsymmetricKeyService_IssueImportParameters_FullMethodName      = "/nebius.kms.v1.AsymmetricKeyService/IssueImportParameters"
+	AsymmetricKeyService_ImportKeyMaterial_FullMethodName          = "/nebius.kms.v1.AsymmetricKeyService/ImportKeyMaterial"
+	AsymmetricKeyService_DestroyImportedKeyMaterial_FullMethodName = "/nebius.kms.v1.AsymmetricKeyService/DestroyImportedKeyMaterial"
+	AsymmetricKeyService_Get_FullMethodName                        = "/nebius.kms.v1.AsymmetricKeyService/Get"
+	AsymmetricKeyService_GetByName_FullMethodName                  = "/nebius.kms.v1.AsymmetricKeyService/GetByName"
+	AsymmetricKeyService_List_FullMethodName                       = "/nebius.kms.v1.AsymmetricKeyService/List"
+	AsymmetricKeyService_Delete_FullMethodName                     = "/nebius.kms.v1.AsymmetricKeyService/Delete"
+	AsymmetricKeyService_UpdateDeletionDelay_FullMethodName        = "/nebius.kms.v1.AsymmetricKeyService/UpdateDeletionDelay"
+	AsymmetricKeyService_Undelete_FullMethodName                   = "/nebius.kms.v1.AsymmetricKeyService/Undelete"
 )
 
 // AsymmetricKeyServiceClient is the client API for AsymmetricKeyService service.
@@ -38,6 +41,17 @@ type AsymmetricKeyServiceClient interface {
 	Create(ctx context.Context, in *CreateAsymmetricKeyRequest, opts ...grpc.CallOption) (*v1.Operation, error)
 	// Updates an asymmetric KMS key.
 	Update(ctx context.Context, in *UpdateAsymmetricKeyRequest, opts ...grpc.CallOption) (*v1.Operation, error)
+	// Issues fresh wrapping parameters for an imported asymmetric key.
+	// Every call creates a new parameter set, even with the same X-Idempotency-Key.
+	IssueImportParameters(ctx context.Context, in *IssueAsymmetricKeyImportParametersRequest, opts ...grpc.CallOption) (*IssueImportParametersResponse, error)
+	// Imports the private material into a pending asymmetric key and activates it.
+	// After destruction, only the same key pair can be restored. Returns a completed Operation.
+	// Exact retries with the same X-Idempotency-Key return the original Operation.
+	ImportKeyMaterial(ctx context.Context, in *ImportAsymmetricKeyKeyMaterialRequest, opts ...grpc.CallOption) (*v1.Operation, error)
+	// Makes the imported key pair unavailable for cryptographic operations, including GetPublicKey.
+	// Only the same key pair can be restored.
+	// Cryptographic operations admitted before destruction may finish.
+	DestroyImportedKeyMaterial(ctx context.Context, in *DestroyAsymmetricKeyImportedKeyMaterialRequest, opts ...grpc.CallOption) (*v1.Operation, error)
 	// Returns the specified asymmetric KMS key by id.
 	Get(ctx context.Context, in *GetAsymmetricKeyRequest, opts ...grpc.CallOption) (*AsymmetricKey, error)
 	// Returns the specified asymmetric KMS key by name.
@@ -45,6 +59,7 @@ type AsymmetricKeyServiceClient interface {
 	// Lists asymmetric KMS keys within the specified parent.
 	List(ctx context.Context, in *ListAsymmetricKeysRequest, opts ...grpc.CallOption) (*ListAsymmetricKeysResponse, error)
 	// Schedules an asymmetric KMS key for deletion.
+	// If an imported key has never held material, KMS deletes it immediately and permanently.
 	Delete(ctx context.Context, in *DeleteAsymmetricKeyRequest, opts ...grpc.CallOption) (*v1.Operation, error)
 	// Update deletion delay for an asymmetric KMS key scheduled for deletion.
 	UpdateDeletionDelay(ctx context.Context, in *UpdateAsymmetricKeyDeletionDelayRequest, opts ...grpc.CallOption) (*v1.Operation, error)
@@ -72,6 +87,33 @@ func (c *asymmetricKeyServiceClient) Create(ctx context.Context, in *CreateAsymm
 func (c *asymmetricKeyServiceClient) Update(ctx context.Context, in *UpdateAsymmetricKeyRequest, opts ...grpc.CallOption) (*v1.Operation, error) {
 	out := new(v1.Operation)
 	err := c.cc.Invoke(ctx, AsymmetricKeyService_Update_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *asymmetricKeyServiceClient) IssueImportParameters(ctx context.Context, in *IssueAsymmetricKeyImportParametersRequest, opts ...grpc.CallOption) (*IssueImportParametersResponse, error) {
+	out := new(IssueImportParametersResponse)
+	err := c.cc.Invoke(ctx, AsymmetricKeyService_IssueImportParameters_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *asymmetricKeyServiceClient) ImportKeyMaterial(ctx context.Context, in *ImportAsymmetricKeyKeyMaterialRequest, opts ...grpc.CallOption) (*v1.Operation, error) {
+	out := new(v1.Operation)
+	err := c.cc.Invoke(ctx, AsymmetricKeyService_ImportKeyMaterial_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *asymmetricKeyServiceClient) DestroyImportedKeyMaterial(ctx context.Context, in *DestroyAsymmetricKeyImportedKeyMaterialRequest, opts ...grpc.CallOption) (*v1.Operation, error) {
+	out := new(v1.Operation)
+	err := c.cc.Invoke(ctx, AsymmetricKeyService_DestroyImportedKeyMaterial_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -140,6 +182,17 @@ type AsymmetricKeyServiceServer interface {
 	Create(context.Context, *CreateAsymmetricKeyRequest) (*v1.Operation, error)
 	// Updates an asymmetric KMS key.
 	Update(context.Context, *UpdateAsymmetricKeyRequest) (*v1.Operation, error)
+	// Issues fresh wrapping parameters for an imported asymmetric key.
+	// Every call creates a new parameter set, even with the same X-Idempotency-Key.
+	IssueImportParameters(context.Context, *IssueAsymmetricKeyImportParametersRequest) (*IssueImportParametersResponse, error)
+	// Imports the private material into a pending asymmetric key and activates it.
+	// After destruction, only the same key pair can be restored. Returns a completed Operation.
+	// Exact retries with the same X-Idempotency-Key return the original Operation.
+	ImportKeyMaterial(context.Context, *ImportAsymmetricKeyKeyMaterialRequest) (*v1.Operation, error)
+	// Makes the imported key pair unavailable for cryptographic operations, including GetPublicKey.
+	// Only the same key pair can be restored.
+	// Cryptographic operations admitted before destruction may finish.
+	DestroyImportedKeyMaterial(context.Context, *DestroyAsymmetricKeyImportedKeyMaterialRequest) (*v1.Operation, error)
 	// Returns the specified asymmetric KMS key by id.
 	Get(context.Context, *GetAsymmetricKeyRequest) (*AsymmetricKey, error)
 	// Returns the specified asymmetric KMS key by name.
@@ -147,6 +200,7 @@ type AsymmetricKeyServiceServer interface {
 	// Lists asymmetric KMS keys within the specified parent.
 	List(context.Context, *ListAsymmetricKeysRequest) (*ListAsymmetricKeysResponse, error)
 	// Schedules an asymmetric KMS key for deletion.
+	// If an imported key has never held material, KMS deletes it immediately and permanently.
 	Delete(context.Context, *DeleteAsymmetricKeyRequest) (*v1.Operation, error)
 	// Update deletion delay for an asymmetric KMS key scheduled for deletion.
 	UpdateDeletionDelay(context.Context, *UpdateAsymmetricKeyDeletionDelayRequest) (*v1.Operation, error)
@@ -163,6 +217,15 @@ func (UnimplementedAsymmetricKeyServiceServer) Create(context.Context, *CreateAs
 }
 func (UnimplementedAsymmetricKeyServiceServer) Update(context.Context, *UpdateAsymmetricKeyRequest) (*v1.Operation, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Update not implemented")
+}
+func (UnimplementedAsymmetricKeyServiceServer) IssueImportParameters(context.Context, *IssueAsymmetricKeyImportParametersRequest) (*IssueImportParametersResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method IssueImportParameters not implemented")
+}
+func (UnimplementedAsymmetricKeyServiceServer) ImportKeyMaterial(context.Context, *ImportAsymmetricKeyKeyMaterialRequest) (*v1.Operation, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ImportKeyMaterial not implemented")
+}
+func (UnimplementedAsymmetricKeyServiceServer) DestroyImportedKeyMaterial(context.Context, *DestroyAsymmetricKeyImportedKeyMaterialRequest) (*v1.Operation, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DestroyImportedKeyMaterial not implemented")
 }
 func (UnimplementedAsymmetricKeyServiceServer) Get(context.Context, *GetAsymmetricKeyRequest) (*AsymmetricKey, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Get not implemented")
@@ -226,6 +289,60 @@ func _AsymmetricKeyService_Update_Handler(srv interface{}, ctx context.Context, 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(AsymmetricKeyServiceServer).Update(ctx, req.(*UpdateAsymmetricKeyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AsymmetricKeyService_IssueImportParameters_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IssueAsymmetricKeyImportParametersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AsymmetricKeyServiceServer).IssueImportParameters(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AsymmetricKeyService_IssueImportParameters_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AsymmetricKeyServiceServer).IssueImportParameters(ctx, req.(*IssueAsymmetricKeyImportParametersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AsymmetricKeyService_ImportKeyMaterial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ImportAsymmetricKeyKeyMaterialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AsymmetricKeyServiceServer).ImportKeyMaterial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AsymmetricKeyService_ImportKeyMaterial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AsymmetricKeyServiceServer).ImportKeyMaterial(ctx, req.(*ImportAsymmetricKeyKeyMaterialRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AsymmetricKeyService_DestroyImportedKeyMaterial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DestroyAsymmetricKeyImportedKeyMaterialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AsymmetricKeyServiceServer).DestroyImportedKeyMaterial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AsymmetricKeyService_DestroyImportedKeyMaterial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AsymmetricKeyServiceServer).DestroyImportedKeyMaterial(ctx, req.(*DestroyAsymmetricKeyImportedKeyMaterialRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -352,6 +469,18 @@ var AsymmetricKeyService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Update",
 			Handler:    _AsymmetricKeyService_Update_Handler,
+		},
+		{
+			MethodName: "IssueImportParameters",
+			Handler:    _AsymmetricKeyService_IssueImportParameters_Handler,
+		},
+		{
+			MethodName: "ImportKeyMaterial",
+			Handler:    _AsymmetricKeyService_ImportKeyMaterial_Handler,
+		},
+		{
+			MethodName: "DestroyImportedKeyMaterial",
+			Handler:    _AsymmetricKeyService_DestroyImportedKeyMaterial_Handler,
 		},
 		{
 			MethodName: "Get",

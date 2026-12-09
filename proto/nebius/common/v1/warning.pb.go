@@ -104,6 +104,8 @@ const (
 	Warning_CODE_LIST_AGGREGATED_PARTIAL Warning_Code = 10
 	// The service ignored a filter value in the request.
 	Warning_CODE_IGNORED_FILTER_VALUE_REQUEST Warning_Code = 11
+	// The client tool version is outdated. The client can continue to use it.
+	Warning_CODE_OUTDATED_TOOL_VERSION Warning_Code = 12
 )
 
 // Enum value maps for Warning_Code.
@@ -121,6 +123,7 @@ var (
 		9:  "CODE_INVALID_NEBIUS_ID_FORMAT_REQUEST",
 		10: "CODE_LIST_AGGREGATED_PARTIAL",
 		11: "CODE_IGNORED_FILTER_VALUE_REQUEST",
+		12: "CODE_OUTDATED_TOOL_VERSION",
 	}
 	Warning_Code_value = map[string]int32{
 		"CODE_UNSPECIFIED":                        0,
@@ -135,6 +138,7 @@ var (
 		"CODE_INVALID_NEBIUS_ID_FORMAT_REQUEST":   9,
 		"CODE_LIST_AGGREGATED_PARTIAL":            10,
 		"CODE_IGNORED_FILTER_VALUE_REQUEST":       11,
+		"CODE_OUTDATED_TOOL_VERSION":              12,
 	}
 )
 
@@ -327,7 +331,7 @@ const file_nebius_common_v1_warning_proto_rawDesc = "" +
 	"\n" +
 	"\x1enebius/common/v1/warning.proto\x12\x10nebius.common.v1\"A\n" +
 	"\bWarnings\x125\n" +
-	"\bwarnings\x18\x01 \x03(\v2\x19.nebius.common.v1.WarningR\bwarnings\"\x9c\x06\n" +
+	"\bwarnings\x18\x01 \x03(\v2\x19.nebius.common.v1.WarningR\bwarnings\"\xbc\x06\n" +
 	"\aWarning\x128\n" +
 	"\x06target\x18\x01 \x01(\x0e2 .nebius.common.v1.Warning.TargetR\x06target\x122\n" +
 	"\x04code\x18\x02 \x01(\x0e2\x1e.nebius.common.v1.Warning.CodeR\x04code\x12\x18\n" +
@@ -341,7 +345,7 @@ const file_nebius_common_v1_warning_proto_rawDesc = "" +
 	"\n" +
 	"TARGET_CLI\x10\x01\x12\r\n" +
 	"\tTARGET_TF\x10\x02\x12\x12\n" +
-	"\x0eTARGET_CONSOLE\x10\x03\"\xaf\x03\n" +
+	"\x0eTARGET_CONSOLE\x10\x03\"\xcf\x03\n" +
 	"\x04Code\x12\x14\n" +
 	"\x10CODE_UNSPECIFIED\x10\x00\x12 \n" +
 	"\x1cCODE_REGION_ROUTING_FAILOVER\x10\x01\x12 \n" +
@@ -355,7 +359,8 @@ const file_nebius_common_v1_warning_proto_rawDesc = "" +
 	"%CODE_INVALID_NEBIUS_ID_FORMAT_REQUEST\x10\t\x12 \n" +
 	"\x1cCODE_LIST_AGGREGATED_PARTIAL\x10\n" +
 	"\x12%\n" +
-	"!CODE_IGNORED_FILTER_VALUE_REQUEST\x10\vBY\n" +
+	"!CODE_IGNORED_FILTER_VALUE_REQUEST\x10\v\x12\x1e\n" +
+	"\x1aCODE_OUTDATED_TOOL_VERSION\x10\fBY\n" +
 	"\x17ai.nebius.pub.common.v1B\fWarningProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3"
 
 var (

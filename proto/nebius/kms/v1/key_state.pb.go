@@ -30,7 +30,8 @@ const (
 	KeyState_ACTIVE KeyState = 1
 	// Key is scheduled for deletion.
 	KeyState_SCHEDULED_FOR_DELETION KeyState = 2
-	KeyState_PENDING_IMPORT         KeyState = 3
+	// The key has no material. Import material before using the key for cryptographic operations.
+	KeyState_PENDING_IMPORT KeyState = 3
 )
 
 // Enum value maps for KeyState.

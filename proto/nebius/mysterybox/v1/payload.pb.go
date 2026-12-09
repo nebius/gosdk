@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v6.33.6
-// source: nebius/mysterybox/v1/payload.proto
+// nebius/mysterybox/v1/payload.proto is a deprecated file.
 
 package v1
 
@@ -24,9 +24,13 @@ const (
 )
 
 // Represents the secret's content as key-value pair.
+//
+// Deprecated: The entire proto file nebius/mysterybox/v1/payload.proto is marked as deprecated.
 type Payload struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Non-confidential key of the payload entry.
+	//
+	// Deprecated: The entire proto file nebius/mysterybox/v1/payload.proto is marked as deprecated.
 	Key string `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
 	// Types that are valid to be assigned to Payload:
 	//
@@ -67,6 +71,7 @@ func (*Payload) Descriptor() ([]byte, []int) {
 	return file_nebius_mysterybox_v1_payload_proto_rawDescGZIP(), []int{0}
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/payload.proto is marked as deprecated.
 func (x *Payload) GetKey() string {
 	if x != nil {
 		return x.Key
@@ -81,6 +86,7 @@ func (x *Payload) GetPayload() isPayload_Payload {
 	return nil
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/payload.proto is marked as deprecated.
 func (x *Payload) GetStringValue() string {
 	if x != nil {
 		if x, ok := x.Payload.(*Payload_StringValue); ok {
@@ -90,6 +96,7 @@ func (x *Payload) GetStringValue() string {
 	return ""
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/payload.proto is marked as deprecated.
 func (x *Payload) GetBinaryValue() []byte {
 	if x != nil {
 		if x, ok := x.Payload.(*Payload_BinaryValue); ok {
@@ -105,11 +112,15 @@ type isPayload_Payload interface {
 
 type Payload_StringValue struct {
 	// The text data to encrypt and store in the version of the secret.
+	//
+	// Deprecated: The entire proto file nebius/mysterybox/v1/payload.proto is marked as deprecated.
 	StringValue string `protobuf:"bytes,12,opt,name=string_value,json=stringValue,proto3,oneof"`
 }
 
 type Payload_BinaryValue struct {
 	// The binary data to encrypt and store in the version of the secret.
+	//
+	// Deprecated: The entire proto file nebius/mysterybox/v1/payload.proto is marked as deprecated.
 	BinaryValue []byte `protobuf:"bytes,13,opt,name=binary_value,json=binaryValue,proto3,oneof"`
 }
 
@@ -121,13 +132,13 @@ var File_nebius_mysterybox_v1_payload_proto protoreflect.FileDescriptor
 
 const file_nebius_mysterybox_v1_payload_proto_rawDesc = "" +
 	"\n" +
-	"\"nebius/mysterybox/v1/payload.proto\x12\x14nebius.mysterybox.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\"\xa2\x01\n" +
+	"\"nebius/mysterybox/v1/payload.proto\x12\x14nebius.mysterybox.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\"\xd1\x02\n" +
 	"\aPayload\x12\x1b\n" +
 	"\x03key\x18\x01 \x01(\tB\t\xbaH\x03\xc8\x01\x01\xc0J\x01R\x03key\x123\n" +
 	"\fstring_value\x18\f \x01(\tB\x0e\xbaH\br\x06\x10\x01\x18\x80\x80\x04\xc0J\x01H\x00R\vstringValue\x123\n" +
-	"\fbinary_value\x18\r \x01(\fB\x0e\xbaH\bz\x06\x10\x01\x18\x80\x80\x04\xc0J\x01H\x00R\vbinaryValueB\x10\n" +
-	"\apayload\x12\x05\xbaH\x02\b\x01Ba\n" +
-	"\x1bai.nebius.pub.mysterybox.v1B\fPayloadProtoP\x01Z2github.com/nebius/gosdk/proto/nebius/mysterybox/v1b\x06proto3"
+	"\fbinary_value\x18\r \x01(\fB\x0e\xbaH\bz\x06\x10\x01\x18\x80\x80\x04\xc0J\x01H\x00R\vbinaryValue:\xac\x01\xd2J\xa6\x01\x12`The MysteryBox v1 API is deprecated. Use the SecretStash v1 API to access your existing secrets.\x1aBUse the 'secretstash v1' commands to access your existing secrets.\x18\x01B\x10\n" +
+	"\apayload\x12\x05\xbaH\x02\b\x01B\x8e\x02\xd2J\xa6\x01\x12`The MysteryBox v1 API is deprecated. Use the SecretStash v1 API to access your existing secrets.\x1aBUse the 'secretstash v1' commands to access your existing secrets.\n" +
+	"\x1bai.nebius.pub.mysterybox.v1B\fPayloadProtoP\x01Z2github.com/nebius/gosdk/proto/nebius/mysterybox/v1\xb8\x01\x01b\x06proto3"
 
 var (
 	file_nebius_mysterybox_v1_payload_proto_rawDescOnce sync.Once

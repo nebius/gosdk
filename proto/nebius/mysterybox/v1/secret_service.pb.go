@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v6.33.6
-// source: nebius/mysterybox/v1/secret_service.proto
+// nebius/mysterybox/v1/secret_service.proto is a deprecated file.
 
 package v1
 
@@ -24,10 +24,13 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 type CreateSecretRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Metadata      *v1.ResourceMetadata   `protobuf:"bytes,1,opt,name=metadata,proto3" json:"metadata,omitempty"`
-	Spec          *SecretSpec            `protobuf:"bytes,2,opt,name=spec,proto3" json:"spec,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
+	Metadata *v1.ResourceMetadata `protobuf:"bytes,1,opt,name=metadata,proto3" json:"metadata,omitempty"`
+	// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
+	Spec          *SecretSpec `protobuf:"bytes,2,opt,name=spec,proto3" json:"spec,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -62,6 +65,7 @@ func (*CreateSecretRequest) Descriptor() ([]byte, []int) {
 	return file_nebius_mysterybox_v1_secret_service_proto_rawDescGZIP(), []int{0}
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 func (x *CreateSecretRequest) GetMetadata() *v1.ResourceMetadata {
 	if x != nil {
 		return x.Metadata
@@ -69,6 +73,7 @@ func (x *CreateSecretRequest) GetMetadata() *v1.ResourceMetadata {
 	return nil
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 func (x *CreateSecretRequest) GetSpec() *SecretSpec {
 	if x != nil {
 		return x.Spec
@@ -76,10 +81,13 @@ func (x *CreateSecretRequest) GetSpec() *SecretSpec {
 	return nil
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 type UpdateSecretRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Metadata      *v1.ResourceMetadata   `protobuf:"bytes,1,opt,name=metadata,proto3" json:"metadata,omitempty"`
-	Spec          *SecretSpec            `protobuf:"bytes,2,opt,name=spec,proto3" json:"spec,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
+	Metadata *v1.ResourceMetadata `protobuf:"bytes,1,opt,name=metadata,proto3" json:"metadata,omitempty"`
+	// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
+	Spec          *SecretSpec `protobuf:"bytes,2,opt,name=spec,proto3" json:"spec,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -114,6 +122,7 @@ func (*UpdateSecretRequest) Descriptor() ([]byte, []int) {
 	return file_nebius_mysterybox_v1_secret_service_proto_rawDescGZIP(), []int{1}
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 func (x *UpdateSecretRequest) GetMetadata() *v1.ResourceMetadata {
 	if x != nil {
 		return x.Metadata
@@ -121,6 +130,7 @@ func (x *UpdateSecretRequest) GetMetadata() *v1.ResourceMetadata {
 	return nil
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 func (x *UpdateSecretRequest) GetSpec() *SecretSpec {
 	if x != nil {
 		return x.Spec
@@ -128,13 +138,18 @@ func (x *UpdateSecretRequest) GetSpec() *SecretSpec {
 	return nil
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 type GetSecretRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID of secret to return.
+	//
+	// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// By default, Get doesn't return resource if it is scheduled for deletion.
 	// If show_scheduled_for_deletion = true, the Get operation returns the resource even if it is scheduled for deletion.
 	// If show_scheduled_for_deletion = false, the Get method returns the NOT_FOUND gRPC status code.
+	//
+	// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 	ShowScheduledForDeletion bool `protobuf:"varint,2,opt,name=show_scheduled_for_deletion,json=showScheduledForDeletion,proto3" json:"show_scheduled_for_deletion,omitempty"`
 	unknownFields            protoimpl.UnknownFields
 	sizeCache                protoimpl.SizeCache
@@ -170,6 +185,7 @@ func (*GetSecretRequest) Descriptor() ([]byte, []int) {
 	return file_nebius_mysterybox_v1_secret_service_proto_rawDescGZIP(), []int{2}
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 func (x *GetSecretRequest) GetId() string {
 	if x != nil {
 		return x.Id
@@ -177,6 +193,7 @@ func (x *GetSecretRequest) GetId() string {
 	return ""
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 func (x *GetSecretRequest) GetShowScheduledForDeletion() bool {
 	if x != nil {
 		return x.ShowScheduledForDeletion
@@ -184,10 +201,14 @@ func (x *GetSecretRequest) GetShowScheduledForDeletion() bool {
 	return false
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 type GetSecretByNameRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ParentId and name of the secret to return.
-	ParentId      string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	//
+	// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
+	ParentId string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 	Name          string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -223,6 +244,7 @@ func (*GetSecretByNameRequest) Descriptor() ([]byte, []int) {
 	return file_nebius_mysterybox_v1_secret_service_proto_rawDescGZIP(), []int{3}
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 func (x *GetSecretByNameRequest) GetParentId() string {
 	if x != nil {
 		return x.ParentId
@@ -230,6 +252,7 @@ func (x *GetSecretByNameRequest) GetParentId() string {
 	return ""
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 func (x *GetSecretByNameRequest) GetName() string {
 	if x != nil {
 		return x.Name
@@ -237,20 +260,29 @@ func (x *GetSecretByNameRequest) GetName() string {
 	return ""
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 type ListSecretsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ParentId of the secret to return.
+	//
+	// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 	ParentId string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
 	// The maximum number of results per page to return. If the number of available
 	// results is larger than [page_size], the service returns a [ListSecretsResponse.next_page_token]
 	// that can be used to get the next page of results in subsequent list requests.
 	// Default value: 100.
+	//
+	// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 	PageSize int64 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	// Page token. To get the next page of results, set [page_token] to the
 	// [ListSecretsResponse.next_page_token] returned by a previous list request.
+	//
+	// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 	PageToken string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	// By default, List operation doesn't include resources that are scheduled for deletion.
 	// If show_scheduled_for_deletion = true, the listing includes resources that are scheduled for deletion.
+	//
+	// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 	ShowScheduledForDeletion bool `protobuf:"varint,4,opt,name=show_scheduled_for_deletion,json=showScheduledForDeletion,proto3" json:"show_scheduled_for_deletion,omitempty"`
 	unknownFields            protoimpl.UnknownFields
 	sizeCache                protoimpl.SizeCache
@@ -286,6 +318,7 @@ func (*ListSecretsRequest) Descriptor() ([]byte, []int) {
 	return file_nebius_mysterybox_v1_secret_service_proto_rawDescGZIP(), []int{4}
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 func (x *ListSecretsRequest) GetParentId() string {
 	if x != nil {
 		return x.ParentId
@@ -293,6 +326,7 @@ func (x *ListSecretsRequest) GetParentId() string {
 	return ""
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 func (x *ListSecretsRequest) GetPageSize() int64 {
 	if x != nil {
 		return x.PageSize
@@ -300,6 +334,7 @@ func (x *ListSecretsRequest) GetPageSize() int64 {
 	return 0
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 func (x *ListSecretsRequest) GetPageToken() string {
 	if x != nil {
 		return x.PageToken
@@ -307,6 +342,7 @@ func (x *ListSecretsRequest) GetPageToken() string {
 	return ""
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 func (x *ListSecretsRequest) GetShowScheduledForDeletion() bool {
 	if x != nil {
 		return x.ShowScheduledForDeletion
@@ -314,6 +350,7 @@ func (x *ListSecretsRequest) GetShowScheduledForDeletion() bool {
 	return false
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 type ListSecretsResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// This token allows you to get the next page of results for list requests. If the number
@@ -321,8 +358,12 @@ type ListSecretsResponse struct {
 	// the [next_page_token] as the value for the [ListSecretsRequest.page_token] query parameter
 	// in the next list request. Each subsequent list request will have its own
 	// [next_page_token] to continue paging through the results.
+	//
+	// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 	NextPageToken string `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
 	// List of secrets in the specified container, without its Payload.
+	//
+	// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 	Items         []*Secret `protobuf:"bytes,3,rep,name=items,proto3" json:"items,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -358,6 +399,7 @@ func (*ListSecretsResponse) Descriptor() ([]byte, []int) {
 	return file_nebius_mysterybox_v1_secret_service_proto_rawDescGZIP(), []int{5}
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 func (x *ListSecretsResponse) GetNextPageToken() string {
 	if x != nil {
 		return x.NextPageToken
@@ -365,6 +407,7 @@ func (x *ListSecretsResponse) GetNextPageToken() string {
 	return ""
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 func (x *ListSecretsResponse) GetItems() []*Secret {
 	if x != nil {
 		return x.Items
@@ -372,9 +415,12 @@ func (x *ListSecretsResponse) GetItems() []*Secret {
 	return nil
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 type DeleteSecretRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID of the secret to soft-delete.
+	//
+	// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -410,6 +456,7 @@ func (*DeleteSecretRequest) Descriptor() ([]byte, []int) {
 	return file_nebius_mysterybox_v1_secret_service_proto_rawDescGZIP(), []int{6}
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 func (x *DeleteSecretRequest) GetId() string {
 	if x != nil {
 		return x.Id
@@ -417,13 +464,18 @@ func (x *DeleteSecretRequest) GetId() string {
 	return ""
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 type UndeleteSecretRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID of the secret version to soft-delete.
+	//
+	// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// A new Secret name in case the current one is already in use.
 	// Empty value in name field means "use original name for undeleted Secret".
 	// Undelete will fail if a Secret with the same name already exists.
+	//
+	// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 	Name          string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -459,6 +511,7 @@ func (*UndeleteSecretRequest) Descriptor() ([]byte, []int) {
 	return file_nebius_mysterybox_v1_secret_service_proto_rawDescGZIP(), []int{7}
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 func (x *UndeleteSecretRequest) GetId() string {
 	if x != nil {
 		return x.Id
@@ -466,6 +519,7 @@ func (x *UndeleteSecretRequest) GetId() string {
 	return ""
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 func (x *UndeleteSecretRequest) GetName() string {
 	if x != nil {
 		return x.Name
@@ -509,7 +563,7 @@ const file_nebius_mysterybox_v1_secret_service_proto_rawDesc = "" +
 	"\x15UndeleteSecretRequest\x12 \n" +
 	"\x02id\x18\x01 \x01(\tB\x10\xbaH\x03\xc8\x01\x01\xe2J\a\n" +
 	"\x05mbsecR\x02id\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name2\xf1\x04\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name2\x9f\x06\n" +
 	"\rSecretService\x12P\n" +
 	"\x06Create\x12).nebius.mysterybox.v1.CreateSecretRequest\x1a\x1b.nebius.common.v1.Operation\x12P\n" +
 	"\x06Update\x12).nebius.mysterybox.v1.UpdateSecretRequest\x1a\x1b.nebius.common.v1.Operation\x12K\n" +
@@ -517,8 +571,8 @@ const file_nebius_mysterybox_v1_secret_service_proto_rawDesc = "" +
 	"\tGetByName\x12,.nebius.mysterybox.v1.GetSecretByNameRequest\x1a\x1c.nebius.mysterybox.v1.Secret\x12[\n" +
 	"\x04List\x12(.nebius.mysterybox.v1.ListSecretsRequest\x1a).nebius.mysterybox.v1.ListSecretsResponse\x12P\n" +
 	"\x06Delete\x12).nebius.mysterybox.v1.DeleteSecretRequest\x1a\x1b.nebius.common.v1.Operation\x12T\n" +
-	"\bUndelete\x12+.nebius.mysterybox.v1.UndeleteSecretRequest\x1a\x1b.nebius.common.v1.Operation\x1a\x11\xbaJ\x0ecpl.mysteryboxBg\n" +
-	"\x1bai.nebius.pub.mysterybox.v1B\x12SecretServiceProtoP\x01Z2github.com/nebius/gosdk/proto/nebius/mysterybox/v1b\x06proto3"
+	"\bUndelete\x12+.nebius.mysterybox.v1.UndeleteSecretRequest\x1a\x1b.nebius.common.v1.Operation\x1a\xbe\x01\xbaJ\x0ecpl.mysterybox\xd2J\xa6\x01\x12`The MysteryBox v1 API is deprecated. Use the SecretStash v1 API to access your existing secrets.\x1aBUse the 'secretstash v1' commands to access your existing secrets.\x88\x02\x01B\x94\x02\xd2J\xa6\x01\x12`The MysteryBox v1 API is deprecated. Use the SecretStash v1 API to access your existing secrets.\x1aBUse the 'secretstash v1' commands to access your existing secrets.\n" +
+	"\x1bai.nebius.pub.mysterybox.v1B\x12SecretServiceProtoP\x01Z2github.com/nebius/gosdk/proto/nebius/mysterybox/v1\xb8\x01\x01b\x06proto3"
 
 var (
 	file_nebius_mysterybox_v1_secret_service_proto_rawDescOnce sync.Once

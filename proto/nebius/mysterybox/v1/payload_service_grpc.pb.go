@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-grpc v1.3.0
 // - protoc             v6.33.6
-// source: nebius/mysterybox/v1/payload_service.proto
+// nebius/mysterybox/v1/payload_service.proto is a deprecated file.
 
 package v1
 
@@ -26,6 +26,8 @@ const (
 // PayloadServiceClient is the client API for PayloadService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+//
+// Deprecated: Do not use.
 type PayloadServiceClient interface {
 	// Returns the secret's payload in its decrypted format.
 	Get(ctx context.Context, in *GetPayloadRequest, opts ...grpc.CallOption) (*SecretPayload, error)
@@ -37,6 +39,7 @@ type payloadServiceClient struct {
 	cc grpc.ClientConnInterface
 }
 
+// Deprecated: Do not use.
 func NewPayloadServiceClient(cc grpc.ClientConnInterface) PayloadServiceClient {
 	return &payloadServiceClient{cc}
 }
@@ -62,6 +65,8 @@ func (c *payloadServiceClient) GetByKey(ctx context.Context, in *GetPayloadByKey
 // PayloadServiceServer is the server API for PayloadService service.
 // All implementations should embed UnimplementedPayloadServiceServer
 // for forward compatibility
+//
+// Deprecated: Do not use.
 type PayloadServiceServer interface {
 	// Returns the secret's payload in its decrypted format.
 	Get(context.Context, *GetPayloadRequest) (*SecretPayload, error)
@@ -87,6 +92,7 @@ type UnsafePayloadServiceServer interface {
 	mustEmbedUnimplementedPayloadServiceServer()
 }
 
+// Deprecated: Do not use.
 func RegisterPayloadServiceServer(s grpc.ServiceRegistrar, srv PayloadServiceServer) {
 	s.RegisterService(&PayloadService_ServiceDesc, srv)
 }

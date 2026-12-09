@@ -30,6 +30,9 @@ type SymmetricKeyService interface {
 	Create(context.Context, *v1.CreateSymmetricKeyRequest, ...grpc.CallOption) (operations.Operation, error)
 	Update(context.Context, *v1.UpdateSymmetricKeyRequest, ...grpc.CallOption) (operations.Operation, error)
 	Rotate(context.Context, *v1.RotateSymmetricKeyRequest, ...grpc.CallOption) (operations.Operation, error)
+	IssueImportParameters(context.Context, *v1.IssueSymmetricKeyImportParametersRequest, ...grpc.CallOption) (*v1.IssueImportParametersResponse, error)
+	ImportKeyMaterial(context.Context, *v1.ImportSymmetricKeyKeyMaterialRequest, ...grpc.CallOption) (operations.Operation, error)
+	DestroyImportedKeyMaterial(context.Context, *v1.DestroySymmetricKeyImportedKeyMaterialRequest, ...grpc.CallOption) (operations.Operation, error)
 	Get(context.Context, *v1.GetSymmetricKeyRequest, ...grpc.CallOption) (*v1.SymmetricKey, error)
 	GetByName(context.Context, *v1.GetSymmetricKeyByNameRequest, ...grpc.CallOption) (*v1.SymmetricKey, error)
 	List(context.Context, *v1.ListSymmetricKeysRequest, ...grpc.CallOption) (*v1.ListSymmetricKeysResponse, error)
@@ -128,6 +131,59 @@ func (s symmetricKeyService) Rotate(ctx context.Context, request *v1.RotateSymme
 		return nil, err
 	}
 	op, err := v1.NewSymmetricKeyServiceClient(con).Rotate(ctx, request, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return operations.New(op, v11.NewOperationServiceClient(con))
+}
+
+func (s symmetricKeyService) IssueImportParameters(ctx context.Context, request *v1.IssueSymmetricKeyImportParametersRequest, opts ...grpc.CallOption) (
+	*v1.IssueImportParametersResponse,
+	error,
+) {
+	address, err := s.sdk.Resolve(ctx, SymmetricKeyServiceID)
+	if err != nil {
+		return nil, err
+	}
+	con, err := s.sdk.Dial(ctx, address)
+	if err != nil {
+		return nil, err
+	}
+	return v1.NewSymmetricKeyServiceClient(con).IssueImportParameters(ctx, request, opts...)
+}
+
+func (s symmetricKeyService) ImportKeyMaterial(ctx context.Context, request *v1.ImportSymmetricKeyKeyMaterialRequest, opts ...grpc.CallOption) (
+	operations.Operation,
+	error,
+) {
+	address, err := s.sdk.Resolve(ctx, SymmetricKeyServiceID)
+	if err != nil {
+		return nil, err
+	}
+	con, err := s.sdk.Dial(ctx, address)
+	if err != nil {
+		return nil, err
+	}
+	op, err := v1.NewSymmetricKeyServiceClient(con).ImportKeyMaterial(ctx, request, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return operations.New(op, v11.NewOperationServiceClient(con))
+}
+
+func (s symmetricKeyService) DestroyImportedKeyMaterial(ctx context.Context, request *v1.DestroySymmetricKeyImportedKeyMaterialRequest, opts ...grpc.CallOption) (
+	operations.Operation,
+	error,
+) {
+	address, err := s.sdk.Resolve(ctx, SymmetricKeyServiceID)
+	if err != nil {
+		return nil, err
+	}
+	con, err := s.sdk.Dial(ctx, address)
+	if err != nil {
+		return nil, err
+	}
+	op, err := v1.NewSymmetricKeyServiceClient(con).DestroyImportedKeyMaterial(ctx, request, opts...)
 	if err != nil {
 		return nil, err
 	}

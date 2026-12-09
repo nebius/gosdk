@@ -132,6 +132,50 @@ func (c *MockSymmetricKeyServiceDeleteCall) DoAndReturn(f func(context.Context, 
 	return c
 }
 
+// DestroyImportedKeyMaterial mocks base method.
+func (m *MockSymmetricKeyService) DestroyImportedKeyMaterial(arg0 context.Context, arg1 *v10.DestroySymmetricKeyImportedKeyMaterialRequest, arg2 ...grpc.CallOption) (operations.Operation, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{arg0, arg1}
+	for _, a := range arg2 {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "DestroyImportedKeyMaterial", varargs...)
+	ret0, _ := ret[0].(operations.Operation)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// DestroyImportedKeyMaterial indicates an expected call of DestroyImportedKeyMaterial.
+func (mr *MockSymmetricKeyServiceMockRecorder) DestroyImportedKeyMaterial(arg0, arg1 any, arg2 ...any) *MockSymmetricKeyServiceDestroyImportedKeyMaterialCall {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{arg0, arg1}, arg2...)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DestroyImportedKeyMaterial", reflect.TypeOf((*MockSymmetricKeyService)(nil).DestroyImportedKeyMaterial), varargs...)
+	return &MockSymmetricKeyServiceDestroyImportedKeyMaterialCall{Call: call}
+}
+
+// MockSymmetricKeyServiceDestroyImportedKeyMaterialCall wrap *gomock.Call
+type MockSymmetricKeyServiceDestroyImportedKeyMaterialCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockSymmetricKeyServiceDestroyImportedKeyMaterialCall) Return(arg0 operations.Operation, arg1 error) *MockSymmetricKeyServiceDestroyImportedKeyMaterialCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockSymmetricKeyServiceDestroyImportedKeyMaterialCall) Do(f func(context.Context, *v10.DestroySymmetricKeyImportedKeyMaterialRequest, ...grpc.CallOption) (operations.Operation, error)) *MockSymmetricKeyServiceDestroyImportedKeyMaterialCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockSymmetricKeyServiceDestroyImportedKeyMaterialCall) DoAndReturn(f func(context.Context, *v10.DestroySymmetricKeyImportedKeyMaterialRequest, ...grpc.CallOption) (operations.Operation, error)) *MockSymmetricKeyServiceDestroyImportedKeyMaterialCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
 // Filter mocks base method.
 func (m *MockSymmetricKeyService) Filter(arg0 context.Context, arg1 *v10.ListSymmetricKeysRequest, arg2 ...grpc.CallOption) iter.Seq2[*v10.SymmetricKey, error] {
 	m.ctrl.T.Helper()
@@ -303,6 +347,94 @@ func (c *MockSymmetricKeyServiceGetOperationCall) Do(f func(context.Context, *v1
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
 func (c *MockSymmetricKeyServiceGetOperationCall) DoAndReturn(f func(context.Context, *v1.GetOperationRequest, ...grpc.CallOption) (operations.Operation, error)) *MockSymmetricKeyServiceGetOperationCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// ImportKeyMaterial mocks base method.
+func (m *MockSymmetricKeyService) ImportKeyMaterial(arg0 context.Context, arg1 *v10.ImportSymmetricKeyKeyMaterialRequest, arg2 ...grpc.CallOption) (operations.Operation, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{arg0, arg1}
+	for _, a := range arg2 {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "ImportKeyMaterial", varargs...)
+	ret0, _ := ret[0].(operations.Operation)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ImportKeyMaterial indicates an expected call of ImportKeyMaterial.
+func (mr *MockSymmetricKeyServiceMockRecorder) ImportKeyMaterial(arg0, arg1 any, arg2 ...any) *MockSymmetricKeyServiceImportKeyMaterialCall {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{arg0, arg1}, arg2...)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ImportKeyMaterial", reflect.TypeOf((*MockSymmetricKeyService)(nil).ImportKeyMaterial), varargs...)
+	return &MockSymmetricKeyServiceImportKeyMaterialCall{Call: call}
+}
+
+// MockSymmetricKeyServiceImportKeyMaterialCall wrap *gomock.Call
+type MockSymmetricKeyServiceImportKeyMaterialCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockSymmetricKeyServiceImportKeyMaterialCall) Return(arg0 operations.Operation, arg1 error) *MockSymmetricKeyServiceImportKeyMaterialCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockSymmetricKeyServiceImportKeyMaterialCall) Do(f func(context.Context, *v10.ImportSymmetricKeyKeyMaterialRequest, ...grpc.CallOption) (operations.Operation, error)) *MockSymmetricKeyServiceImportKeyMaterialCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockSymmetricKeyServiceImportKeyMaterialCall) DoAndReturn(f func(context.Context, *v10.ImportSymmetricKeyKeyMaterialRequest, ...grpc.CallOption) (operations.Operation, error)) *MockSymmetricKeyServiceImportKeyMaterialCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// IssueImportParameters mocks base method.
+func (m *MockSymmetricKeyService) IssueImportParameters(arg0 context.Context, arg1 *v10.IssueSymmetricKeyImportParametersRequest, arg2 ...grpc.CallOption) (*v10.IssueImportParametersResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{arg0, arg1}
+	for _, a := range arg2 {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "IssueImportParameters", varargs...)
+	ret0, _ := ret[0].(*v10.IssueImportParametersResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// IssueImportParameters indicates an expected call of IssueImportParameters.
+func (mr *MockSymmetricKeyServiceMockRecorder) IssueImportParameters(arg0, arg1 any, arg2 ...any) *MockSymmetricKeyServiceIssueImportParametersCall {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{arg0, arg1}, arg2...)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "IssueImportParameters", reflect.TypeOf((*MockSymmetricKeyService)(nil).IssueImportParameters), varargs...)
+	return &MockSymmetricKeyServiceIssueImportParametersCall{Call: call}
+}
+
+// MockSymmetricKeyServiceIssueImportParametersCall wrap *gomock.Call
+type MockSymmetricKeyServiceIssueImportParametersCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockSymmetricKeyServiceIssueImportParametersCall) Return(arg0 *v10.IssueImportParametersResponse, arg1 error) *MockSymmetricKeyServiceIssueImportParametersCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockSymmetricKeyServiceIssueImportParametersCall) Do(f func(context.Context, *v10.IssueSymmetricKeyImportParametersRequest, ...grpc.CallOption) (*v10.IssueImportParametersResponse, error)) *MockSymmetricKeyServiceIssueImportParametersCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockSymmetricKeyServiceIssueImportParametersCall) DoAndReturn(f func(context.Context, *v10.IssueSymmetricKeyImportParametersRequest, ...grpc.CallOption) (*v10.IssueImportParametersResponse, error)) *MockSymmetricKeyServiceIssueImportParametersCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

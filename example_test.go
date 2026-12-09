@@ -25,6 +25,7 @@ func ExampleSDK() {
 
 	sdk, err := gosdk.New(
 		ctx,
+		gosdk.WithUserAgentPrefix("example-application/1.0"),
 		gosdk.WithLogger(logger),
 		gosdk.WithCredentials(creds),
 	)
@@ -61,6 +62,7 @@ func ExampleSDK_Init() {
 
 	sdk, err := gosdk.New(
 		ctx,
+		gosdk.WithUserAgentPrefix("example-application/1.0"),
 		gosdk.WithLogger(logger),
 		gosdk.WithCredentials(creds),
 		gosdk.WithExplicitInit(true),
@@ -87,6 +89,7 @@ func ExampleCredentials_useIAMToken() {
 
 	sdk, err := gosdk.New(
 		ctx,
+		gosdk.WithUserAgentPrefix("example-application/1.0"),
 		gosdk.WithLogger(logger),
 		gosdk.WithCredentials(
 			gosdk.IAMToken(os.Getenv("MY_ENV")),
@@ -117,6 +120,7 @@ func ExampleCredentials_useServiceAccount() {
 
 	sdk, err := gosdk.New(
 		ctx,
+		gosdk.WithUserAgentPrefix("example-application/1.0"),
 		gosdk.WithLogger(logger),
 		gosdk.WithCredentials(
 			gosdk.ServiceAccountReader(serviceAccount),
