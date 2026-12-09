@@ -150,9 +150,13 @@ type AsymmetricKeySpec struct {
 	Description string `protobuf:"bytes,1,opt,name=description,proto3" json:"description,omitempty"`
 	// Cryptographic algorithm that should be used with the key.
 	// Must be specified only during create operations. Cannot be updated.
-	Algorithm     AsymmetricAlgorithm `protobuf:"varint,2,opt,name=algorithm,proto3,enum=nebius.kms.v1.AsymmetricAlgorithm" json:"algorithm,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Algorithm AsymmetricAlgorithm `protobuf:"varint,2,opt,name=algorithm,proto3,enum=nebius.kms.v1.AsymmetricAlgorithm" json:"algorithm,omitempty"`
+	// Source of the key material. Defaults to NEBIUS_GENERATED on creation.
+	// Imported keys start in PENDING_IMPORT. After destruction, only the same pair can be restored.
+	// Cannot be updated.
+	KeyMaterialProvisioning KeyMaterialProvisioning `protobuf:"varint,3,opt,name=key_material_provisioning,json=keyMaterialProvisioning,proto3,enum=nebius.kms.v1.KeyMaterialProvisioning" json:"key_material_provisioning,omitempty"`
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
 }
 
 func (x *AsymmetricKeySpec) Reset() {
@@ -199,16 +203,26 @@ func (x *AsymmetricKeySpec) GetAlgorithm() AsymmetricAlgorithm {
 	return AsymmetricAlgorithm_ASYMMETRIC_ALGORITHM_UNSPECIFIED
 }
 
+func (x *AsymmetricKeySpec) GetKeyMaterialProvisioning() KeyMaterialProvisioning {
+	if x != nil {
+		return x.KeyMaterialProvisioning
+	}
+	return KeyMaterialProvisioning_KEY_MATERIAL_PROVISIONING_UNSPECIFIED
+}
+
 type AsymmetricKeyStatus struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// State (ACTIVE, SCHEDULED_FOR_DELETION).
+	// Current state of the key (ACTIVE, SCHEDULED_FOR_DELETION, or PENDING_IMPORT).
 	State KeyState `protobuf:"varint,1,opt,name=state,proto3,enum=nebius.kms.v1.KeyState" json:"state,omitempty"`
 	// Time when the key was scheduled for deletion.
 	DeletedAt *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=deleted_at,json=deletedAt,proto3" json:"deleted_at,omitempty"`
 	// Time when the key will be permanently deleted.
-	PurgeAt       *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=purge_at,json=purgeAt,proto3" json:"purge_at,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	PurgeAt *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=purge_at,json=purgeAt,proto3" json:"purge_at,omitempty"`
+	// Generated keys report true from creation. Imported keys report true after the first successful import.
+	// The value stays true after material destruction.
+	HasEverHadMaterial bool `protobuf:"varint,4,opt,name=has_ever_had_material,json=hasEverHadMaterial,proto3" json:"has_ever_had_material,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *AsymmetricKeyStatus) Reset() {
@@ -262,23 +276,32 @@ func (x *AsymmetricKeyStatus) GetPurgeAt() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *AsymmetricKeyStatus) GetHasEverHadMaterial() bool {
+	if x != nil {
+		return x.HasEverHadMaterial
+	}
+	return false
+}
+
 var File_nebius_kms_v1_asymmetric_key_proto protoreflect.FileDescriptor
 
 const file_nebius_kms_v1_asymmetric_key_proto_rawDesc = "" +
 	"\n" +
-	"\"nebius/kms/v1/asymmetric_key.proto\x12\rnebius.kms.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a\x1dnebius/kms/v1/key_state.proto\"\xcf\x01\n" +
+	"\"nebius/kms/v1/asymmetric_key.proto\x12\rnebius.kms.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a\x1enebius/kms/v1/key_import.proto\x1a\x1dnebius/kms/v1/key_state.proto\"\xcf\x01\n" +
 	"\rAsymmetricKey\x12L\n" +
 	"\bmetadata\x18\x01 \x01(\v2\".nebius.common.v1.ResourceMetadataB\f\xe2J\t\x12\aprojectR\bmetadata\x124\n" +
 	"\x04spec\x18\x02 \x01(\v2 .nebius.kms.v1.AsymmetricKeySpecR\x04spec\x12:\n" +
-	"\x06status\x18\x03 \x01(\v2\".nebius.kms.v1.AsymmetricKeyStatusR\x06status\"\x92\x01\n" +
+	"\x06status\x18\x03 \x01(\v2\".nebius.kms.v1.AsymmetricKeyStatusR\x06status\"\x85\x02\n" +
 	"\x11AsymmetricKeySpec\x12*\n" +
 	"\vdescription\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\x80\bR\vdescription\x12Q\n" +
-	"\talgorithm\x18\x02 \x01(\x0e2\".nebius.kms.v1.AsymmetricAlgorithmB\x0f\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01\xbaJ\x01\x02R\talgorithm\"\xb6\x01\n" +
+	"\talgorithm\x18\x02 \x01(\x0e2\".nebius.kms.v1.AsymmetricAlgorithmB\x0f\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01\xbaJ\x01\x02R\talgorithm\x12q\n" +
+	"\x19key_material_provisioning\x18\x03 \x01(\x0e2&.nebius.kms.v1.KeyMaterialProvisioningB\r\xbaH\x05\x82\x01\x02\x10\x01\xbaJ\x02\x02\aR\x17keyMaterialProvisioning\"\xe9\x01\n" +
 	"\x13AsymmetricKeyStatus\x12-\n" +
 	"\x05state\x18\x01 \x01(\x0e2\x17.nebius.kms.v1.KeyStateR\x05state\x129\n" +
 	"\n" +
 	"deleted_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\tdeletedAt\x125\n" +
-	"\bpurge_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\apurgeAt*\x94\x01\n" +
+	"\bpurge_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\apurgeAt\x121\n" +
+	"\x15has_ever_had_material\x18\x04 \x01(\bR\x12hasEverHadMaterial*\x94\x01\n" +
 	"\x13AsymmetricAlgorithm\x12$\n" +
 	" ASYMMETRIC_ALGORITHM_UNSPECIFIED\x10\x00\x12\x1b\n" +
 	"\x17ECDSA_NIST_P256_SHA_256\x10\x01\x12\x1b\n" +
@@ -306,22 +329,24 @@ var file_nebius_kms_v1_asymmetric_key_proto_goTypes = []any{
 	(*AsymmetricKeySpec)(nil),     // 2: nebius.kms.v1.AsymmetricKeySpec
 	(*AsymmetricKeyStatus)(nil),   // 3: nebius.kms.v1.AsymmetricKeyStatus
 	(*v1.ResourceMetadata)(nil),   // 4: nebius.common.v1.ResourceMetadata
-	(KeyState)(0),                 // 5: nebius.kms.v1.KeyState
-	(*timestamppb.Timestamp)(nil), // 6: google.protobuf.Timestamp
+	(KeyMaterialProvisioning)(0),  // 5: nebius.kms.v1.KeyMaterialProvisioning
+	(KeyState)(0),                 // 6: nebius.kms.v1.KeyState
+	(*timestamppb.Timestamp)(nil), // 7: google.protobuf.Timestamp
 }
 var file_nebius_kms_v1_asymmetric_key_proto_depIdxs = []int32{
 	4, // 0: nebius.kms.v1.AsymmetricKey.metadata:type_name -> nebius.common.v1.ResourceMetadata
 	2, // 1: nebius.kms.v1.AsymmetricKey.spec:type_name -> nebius.kms.v1.AsymmetricKeySpec
 	3, // 2: nebius.kms.v1.AsymmetricKey.status:type_name -> nebius.kms.v1.AsymmetricKeyStatus
 	0, // 3: nebius.kms.v1.AsymmetricKeySpec.algorithm:type_name -> nebius.kms.v1.AsymmetricAlgorithm
-	5, // 4: nebius.kms.v1.AsymmetricKeyStatus.state:type_name -> nebius.kms.v1.KeyState
-	6, // 5: nebius.kms.v1.AsymmetricKeyStatus.deleted_at:type_name -> google.protobuf.Timestamp
-	6, // 6: nebius.kms.v1.AsymmetricKeyStatus.purge_at:type_name -> google.protobuf.Timestamp
-	7, // [7:7] is the sub-list for method output_type
-	7, // [7:7] is the sub-list for method input_type
-	7, // [7:7] is the sub-list for extension type_name
-	7, // [7:7] is the sub-list for extension extendee
-	0, // [0:7] is the sub-list for field type_name
+	5, // 4: nebius.kms.v1.AsymmetricKeySpec.key_material_provisioning:type_name -> nebius.kms.v1.KeyMaterialProvisioning
+	6, // 5: nebius.kms.v1.AsymmetricKeyStatus.state:type_name -> nebius.kms.v1.KeyState
+	7, // 6: nebius.kms.v1.AsymmetricKeyStatus.deleted_at:type_name -> google.protobuf.Timestamp
+	7, // 7: nebius.kms.v1.AsymmetricKeyStatus.purge_at:type_name -> google.protobuf.Timestamp
+	8, // [8:8] is the sub-list for method output_type
+	8, // [8:8] is the sub-list for method input_type
+	8, // [8:8] is the sub-list for extension type_name
+	8, // [8:8] is the sub-list for extension extendee
+	0, // [0:8] is the sub-list for field type_name
 }
 
 func init() { file_nebius_kms_v1_asymmetric_key_proto_init() }
@@ -329,6 +354,7 @@ func file_nebius_kms_v1_asymmetric_key_proto_init() {
 	if File_nebius_kms_v1_asymmetric_key_proto != nil {
 		return
 	}
+	file_nebius_kms_v1_key_import_proto_init()
 	file_nebius_kms_v1_key_state_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{

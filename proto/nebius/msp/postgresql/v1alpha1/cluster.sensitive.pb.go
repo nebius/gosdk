@@ -105,6 +105,9 @@ func (w *wrapperClusterSpec) ProtoReflect() protoreflect.Message {
 // func (x *Endpoints) Sanitize()            // is not generated as no sensitive fields found
 // func (x *Endpoints) LogValue() slog.Value // is not generated as no sensitive fields found
 
+// func (x *BackupReplication) Sanitize()            // is not generated as no sensitive fields found
+// func (x *BackupReplication) LogValue() slog.Value // is not generated as no sensitive fields found
+
 // func (x *ConfigSpec) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ConfigSpec) LogValue() slog.Value // is not generated as no sensitive fields found
 

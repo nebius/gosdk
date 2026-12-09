@@ -282,8 +282,10 @@ type ClusterStatus struct {
 	PresetDetails *resource.PresetDetails `protobuf:"bytes,4,opt,name=preset_details,json=presetDetails,proto3" json:"preset_details,omitempty"`
 	// Connection endpoints of the PostgreSQL cluster.
 	ConnectionEndpoints *Endpoints `protobuf:"bytes,5,opt,name=connection_endpoints,json=connectionEndpoints,proto3" json:"connection_endpoints,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	// Backup replication status of the PostgreSQL cluster.
+	BackupReplication *BackupReplication `protobuf:"bytes,6,opt,name=backup_replication,json=backupReplication,proto3" json:"backup_replication,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *ClusterStatus) Reset() {
@@ -340,6 +342,13 @@ func (x *ClusterStatus) GetPresetDetails() *resource.PresetDetails {
 func (x *ClusterStatus) GetConnectionEndpoints() *Endpoints {
 	if x != nil {
 		return x.ConnectionEndpoints
+	}
+	return nil
+}
+
+func (x *ClusterStatus) GetBackupReplication() *BackupReplication {
+	if x != nil {
+		return x.BackupReplication
 	}
 	return nil
 }
@@ -416,6 +425,54 @@ func (x *Endpoints) GetPublicReadOnly() string {
 	return ""
 }
 
+type BackupReplication struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Regions that receive copies of the backups of the cluster now.
+	// If the spec has replication regions, the service replicates the backups to these regions.
+	// If the spec has no replication regions, the service can replicate the backups
+	// to the default regions of the cluster region. The spec does not show the default regions.
+	Regions       []string `protobuf:"bytes,1,rep,name=regions,proto3" json:"regions,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BackupReplication) Reset() {
+	*x = BackupReplication{}
+	mi := &file_nebius_msp_postgresql_v1alpha1_cluster_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BackupReplication) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BackupReplication) ProtoMessage() {}
+
+func (x *BackupReplication) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_msp_postgresql_v1alpha1_cluster_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BackupReplication.ProtoReflect.Descriptor instead.
+func (*BackupReplication) Descriptor() ([]byte, []int) {
+	return file_nebius_msp_postgresql_v1alpha1_cluster_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *BackupReplication) GetRegions() []string {
+	if x != nil {
+		return x.Regions
+	}
+	return nil
+}
+
 type ConfigSpec struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Version of PostgreSQL used in the cluster.
@@ -439,7 +496,7 @@ type ConfigSpec struct {
 
 func (x *ConfigSpec) Reset() {
 	*x = ConfigSpec{}
-	mi := &file_nebius_msp_postgresql_v1alpha1_cluster_proto_msgTypes[5]
+	mi := &file_nebius_msp_postgresql_v1alpha1_cluster_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -451,7 +508,7 @@ func (x *ConfigSpec) String() string {
 func (*ConfigSpec) ProtoMessage() {}
 
 func (x *ConfigSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_msp_postgresql_v1alpha1_cluster_proto_msgTypes[5]
+	mi := &file_nebius_msp_postgresql_v1alpha1_cluster_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -464,7 +521,7 @@ func (x *ConfigSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfigSpec.ProtoReflect.Descriptor instead.
 func (*ConfigSpec) Descriptor() ([]byte, []int) {
-	return file_nebius_msp_postgresql_v1alpha1_cluster_proto_rawDescGZIP(), []int{5}
+	return file_nebius_msp_postgresql_v1alpha1_cluster_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ConfigSpec) GetVersion() string {
@@ -536,7 +593,7 @@ type BootstrapSpec struct {
 
 func (x *BootstrapSpec) Reset() {
 	*x = BootstrapSpec{}
-	mi := &file_nebius_msp_postgresql_v1alpha1_cluster_proto_msgTypes[6]
+	mi := &file_nebius_msp_postgresql_v1alpha1_cluster_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -548,7 +605,7 @@ func (x *BootstrapSpec) String() string {
 func (*BootstrapSpec) ProtoMessage() {}
 
 func (x *BootstrapSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_msp_postgresql_v1alpha1_cluster_proto_msgTypes[6]
+	mi := &file_nebius_msp_postgresql_v1alpha1_cluster_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -561,7 +618,7 @@ func (x *BootstrapSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BootstrapSpec.ProtoReflect.Descriptor instead.
 func (*BootstrapSpec) Descriptor() ([]byte, []int) {
-	return file_nebius_msp_postgresql_v1alpha1_cluster_proto_rawDescGZIP(), []int{6}
+	return file_nebius_msp_postgresql_v1alpha1_cluster_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *BootstrapSpec) GetUserName() string {
@@ -603,7 +660,7 @@ type BackupSpec struct {
 
 func (x *BackupSpec) Reset() {
 	*x = BackupSpec{}
-	mi := &file_nebius_msp_postgresql_v1alpha1_cluster_proto_msgTypes[7]
+	mi := &file_nebius_msp_postgresql_v1alpha1_cluster_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -615,7 +672,7 @@ func (x *BackupSpec) String() string {
 func (*BackupSpec) ProtoMessage() {}
 
 func (x *BackupSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_msp_postgresql_v1alpha1_cluster_proto_msgTypes[7]
+	mi := &file_nebius_msp_postgresql_v1alpha1_cluster_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -628,7 +685,7 @@ func (x *BackupSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BackupSpec.ProtoReflect.Descriptor instead.
 func (*BackupSpec) Descriptor() ([]byte, []int) {
-	return file_nebius_msp_postgresql_v1alpha1_cluster_proto_rawDescGZIP(), []int{7}
+	return file_nebius_msp_postgresql_v1alpha1_cluster_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *BackupSpec) GetBackupWindowStart() string {
@@ -683,17 +740,20 @@ const file_nebius_msp_postgresql_v1alpha1_cluster_proto_rawDesc = "" +
 	"network_id\x18\x06 \x01(\tB\x05\xbaJ\x02\x02\aR\tnetworkId\x12J\n" +
 	"\x06config\x18\x03 \x01(\v2*.nebius.msp.postgresql.v1alpha1.ConfigSpecB\x06\xbaH\x03\xc8\x01\x01R\x06config\x12S\n" +
 	"\tbootstrap\x18\x04 \x01(\v2-.nebius.msp.postgresql.v1alpha1.BootstrapSpecB\x06\xbaH\x03\xc8\x01\x01R\tbootstrap\x12B\n" +
-	"\x06backup\x18\x05 \x01(\v2*.nebius.msp.postgresql.v1alpha1.BackupSpecR\x06backup\"\xc1\x02\n" +
+	"\x06backup\x18\x05 \x01(\v2*.nebius.msp.postgresql.v1alpha1.BackupSpecR\x06backup\"\xa3\x03\n" +
 	"\rClusterStatus\x12>\n" +
 	"\x05phase\x18\x01 \x01(\x0e2(.nebius.msp.v1alpha1.ClusterStatus.PhaseR\x05phase\x12>\n" +
 	"\x05state\x18\x02 \x01(\x0e2(.nebius.msp.v1alpha1.ClusterStatus.StateR\x05state\x12R\n" +
 	"\x0epreset_details\x18\x04 \x01(\v2+.nebius.msp.v1alpha1.resource.PresetDetailsR\rpresetDetails\x12\\\n" +
-	"\x14connection_endpoints\x18\x05 \x01(\v2).nebius.msp.postgresql.v1alpha1.EndpointsR\x13connectionEndpoints\"\xd3\x01\n" +
+	"\x14connection_endpoints\x18\x05 \x01(\v2).nebius.msp.postgresql.v1alpha1.EndpointsR\x13connectionEndpoints\x12`\n" +
+	"\x12backup_replication\x18\x06 \x01(\v21.nebius.msp.postgresql.v1alpha1.BackupReplicationR\x11backupReplication\"\xd3\x01\n" +
 	"\tEndpoints\x122\n" +
 	"\x12private_read_write\x18\x01 \x01(\tB\x04\xbaJ\x01\x05R\x10privateReadWrite\x120\n" +
 	"\x11private_read_only\x18\x02 \x01(\tB\x04\xbaJ\x01\x05R\x0fprivateReadOnly\x120\n" +
 	"\x11public_read_write\x18\x03 \x01(\tB\x04\xbaJ\x01\x05R\x0fpublicReadWrite\x12.\n" +
-	"\x10public_read_only\x18\x04 \x01(\tB\x04\xbaJ\x01\x05R\x0epublicReadOnly\"\xff\x02\n" +
+	"\x10public_read_only\x18\x04 \x01(\tB\x04\xbaJ\x01\x05R\x0epublicReadOnly\"3\n" +
+	"\x11BackupReplication\x12\x1e\n" +
+	"\aregions\x18\x01 \x03(\tB\x04\xbaJ\x01\x05R\aregions\"\xff\x02\n" +
 	"\n" +
 	"ConfigSpec\x12$\n" +
 	"\aversion\x18\x01 \x01(\tB\n" +
@@ -735,7 +795,7 @@ func file_nebius_msp_postgresql_v1alpha1_cluster_proto_rawDescGZIP() []byte {
 }
 
 var file_nebius_msp_postgresql_v1alpha1_cluster_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_nebius_msp_postgresql_v1alpha1_cluster_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_nebius_msp_postgresql_v1alpha1_cluster_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_nebius_msp_postgresql_v1alpha1_cluster_proto_goTypes = []any{
 	(ConnectionPoolerConfig_PoolingMode)(0), // 0: nebius.msp.postgresql.v1alpha1.ConnectionPoolerConfig.PoolingMode
 	(*Cluster)(nil),                         // 1: nebius.msp.postgresql.v1alpha1.Cluster
@@ -743,38 +803,40 @@ var file_nebius_msp_postgresql_v1alpha1_cluster_proto_goTypes = []any{
 	(*ClusterSpec)(nil),                     // 3: nebius.msp.postgresql.v1alpha1.ClusterSpec
 	(*ClusterStatus)(nil),                   // 4: nebius.msp.postgresql.v1alpha1.ClusterStatus
 	(*Endpoints)(nil),                       // 5: nebius.msp.postgresql.v1alpha1.Endpoints
-	(*ConfigSpec)(nil),                      // 6: nebius.msp.postgresql.v1alpha1.ConfigSpec
-	(*BootstrapSpec)(nil),                   // 7: nebius.msp.postgresql.v1alpha1.BootstrapSpec
-	(*BackupSpec)(nil),                      // 8: nebius.msp.postgresql.v1alpha1.BackupSpec
-	(*v1.ResourceMetadata)(nil),             // 9: nebius.common.v1.ResourceMetadata
-	(v1alpha1.ClusterStatus_Phase)(0),       // 10: nebius.msp.v1alpha1.ClusterStatus.Phase
-	(v1alpha1.ClusterStatus_State)(0),       // 11: nebius.msp.v1alpha1.ClusterStatus.State
-	(*resource.PresetDetails)(nil),          // 12: nebius.msp.v1alpha1.resource.PresetDetails
-	(*config.PostgresqlConfig16)(nil),       // 13: nebius.msp.postgresql.v1alpha1.config.PostgresqlConfig16
-	(*TemplateSpec)(nil),                    // 14: nebius.msp.postgresql.v1alpha1.TemplateSpec
-	(*durationpb.Duration)(nil),             // 15: google.protobuf.Duration
+	(*BackupReplication)(nil),               // 6: nebius.msp.postgresql.v1alpha1.BackupReplication
+	(*ConfigSpec)(nil),                      // 7: nebius.msp.postgresql.v1alpha1.ConfigSpec
+	(*BootstrapSpec)(nil),                   // 8: nebius.msp.postgresql.v1alpha1.BootstrapSpec
+	(*BackupSpec)(nil),                      // 9: nebius.msp.postgresql.v1alpha1.BackupSpec
+	(*v1.ResourceMetadata)(nil),             // 10: nebius.common.v1.ResourceMetadata
+	(v1alpha1.ClusterStatus_Phase)(0),       // 11: nebius.msp.v1alpha1.ClusterStatus.Phase
+	(v1alpha1.ClusterStatus_State)(0),       // 12: nebius.msp.v1alpha1.ClusterStatus.State
+	(*resource.PresetDetails)(nil),          // 13: nebius.msp.v1alpha1.resource.PresetDetails
+	(*config.PostgresqlConfig16)(nil),       // 14: nebius.msp.postgresql.v1alpha1.config.PostgresqlConfig16
+	(*TemplateSpec)(nil),                    // 15: nebius.msp.postgresql.v1alpha1.TemplateSpec
+	(*durationpb.Duration)(nil),             // 16: google.protobuf.Duration
 }
 var file_nebius_msp_postgresql_v1alpha1_cluster_proto_depIdxs = []int32{
-	9,  // 0: nebius.msp.postgresql.v1alpha1.Cluster.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	10, // 0: nebius.msp.postgresql.v1alpha1.Cluster.metadata:type_name -> nebius.common.v1.ResourceMetadata
 	3,  // 1: nebius.msp.postgresql.v1alpha1.Cluster.spec:type_name -> nebius.msp.postgresql.v1alpha1.ClusterSpec
 	4,  // 2: nebius.msp.postgresql.v1alpha1.Cluster.status:type_name -> nebius.msp.postgresql.v1alpha1.ClusterStatus
 	0,  // 3: nebius.msp.postgresql.v1alpha1.ConnectionPoolerConfig.pooling_mode:type_name -> nebius.msp.postgresql.v1alpha1.ConnectionPoolerConfig.PoolingMode
-	6,  // 4: nebius.msp.postgresql.v1alpha1.ClusterSpec.config:type_name -> nebius.msp.postgresql.v1alpha1.ConfigSpec
-	7,  // 5: nebius.msp.postgresql.v1alpha1.ClusterSpec.bootstrap:type_name -> nebius.msp.postgresql.v1alpha1.BootstrapSpec
-	8,  // 6: nebius.msp.postgresql.v1alpha1.ClusterSpec.backup:type_name -> nebius.msp.postgresql.v1alpha1.BackupSpec
-	10, // 7: nebius.msp.postgresql.v1alpha1.ClusterStatus.phase:type_name -> nebius.msp.v1alpha1.ClusterStatus.Phase
-	11, // 8: nebius.msp.postgresql.v1alpha1.ClusterStatus.state:type_name -> nebius.msp.v1alpha1.ClusterStatus.State
-	12, // 9: nebius.msp.postgresql.v1alpha1.ClusterStatus.preset_details:type_name -> nebius.msp.v1alpha1.resource.PresetDetails
+	7,  // 4: nebius.msp.postgresql.v1alpha1.ClusterSpec.config:type_name -> nebius.msp.postgresql.v1alpha1.ConfigSpec
+	8,  // 5: nebius.msp.postgresql.v1alpha1.ClusterSpec.bootstrap:type_name -> nebius.msp.postgresql.v1alpha1.BootstrapSpec
+	9,  // 6: nebius.msp.postgresql.v1alpha1.ClusterSpec.backup:type_name -> nebius.msp.postgresql.v1alpha1.BackupSpec
+	11, // 7: nebius.msp.postgresql.v1alpha1.ClusterStatus.phase:type_name -> nebius.msp.v1alpha1.ClusterStatus.Phase
+	12, // 8: nebius.msp.postgresql.v1alpha1.ClusterStatus.state:type_name -> nebius.msp.v1alpha1.ClusterStatus.State
+	13, // 9: nebius.msp.postgresql.v1alpha1.ClusterStatus.preset_details:type_name -> nebius.msp.v1alpha1.resource.PresetDetails
 	5,  // 10: nebius.msp.postgresql.v1alpha1.ClusterStatus.connection_endpoints:type_name -> nebius.msp.postgresql.v1alpha1.Endpoints
-	2,  // 11: nebius.msp.postgresql.v1alpha1.ConfigSpec.pooler_config:type_name -> nebius.msp.postgresql.v1alpha1.ConnectionPoolerConfig
-	13, // 12: nebius.msp.postgresql.v1alpha1.ConfigSpec.postgresql_config_16:type_name -> nebius.msp.postgresql.v1alpha1.config.PostgresqlConfig16
-	14, // 13: nebius.msp.postgresql.v1alpha1.ConfigSpec.template:type_name -> nebius.msp.postgresql.v1alpha1.TemplateSpec
-	15, // 14: nebius.msp.postgresql.v1alpha1.BackupSpec.replication_interval:type_name -> google.protobuf.Duration
-	15, // [15:15] is the sub-list for method output_type
-	15, // [15:15] is the sub-list for method input_type
-	15, // [15:15] is the sub-list for extension type_name
-	15, // [15:15] is the sub-list for extension extendee
-	0,  // [0:15] is the sub-list for field type_name
+	6,  // 11: nebius.msp.postgresql.v1alpha1.ClusterStatus.backup_replication:type_name -> nebius.msp.postgresql.v1alpha1.BackupReplication
+	2,  // 12: nebius.msp.postgresql.v1alpha1.ConfigSpec.pooler_config:type_name -> nebius.msp.postgresql.v1alpha1.ConnectionPoolerConfig
+	14, // 13: nebius.msp.postgresql.v1alpha1.ConfigSpec.postgresql_config_16:type_name -> nebius.msp.postgresql.v1alpha1.config.PostgresqlConfig16
+	15, // 14: nebius.msp.postgresql.v1alpha1.ConfigSpec.template:type_name -> nebius.msp.postgresql.v1alpha1.TemplateSpec
+	16, // 15: nebius.msp.postgresql.v1alpha1.BackupSpec.replication_interval:type_name -> google.protobuf.Duration
+	16, // [16:16] is the sub-list for method output_type
+	16, // [16:16] is the sub-list for method input_type
+	16, // [16:16] is the sub-list for extension type_name
+	16, // [16:16] is the sub-list for extension extendee
+	0,  // [0:16] is the sub-list for field type_name
 }
 
 func init() { file_nebius_msp_postgresql_v1alpha1_cluster_proto_init() }
@@ -784,7 +846,7 @@ func file_nebius_msp_postgresql_v1alpha1_cluster_proto_init() {
 	}
 	file_nebius_msp_postgresql_v1alpha1_template_proto_init()
 	file_nebius_msp_postgresql_v1alpha1_cluster_proto_msgTypes[1].OneofWrappers = []any{}
-	file_nebius_msp_postgresql_v1alpha1_cluster_proto_msgTypes[5].OneofWrappers = []any{
+	file_nebius_msp_postgresql_v1alpha1_cluster_proto_msgTypes[6].OneofWrappers = []any{
 		(*ConfigSpec_PostgresqlConfig_16)(nil),
 	}
 	type x struct{}
@@ -793,7 +855,7 @@ func file_nebius_msp_postgresql_v1alpha1_cluster_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nebius_msp_postgresql_v1alpha1_cluster_proto_rawDesc), len(file_nebius_msp_postgresql_v1alpha1_cluster_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   8,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

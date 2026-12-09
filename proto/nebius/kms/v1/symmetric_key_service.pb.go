@@ -421,6 +421,181 @@ func (x *RotateSymmetricKeyRequest) GetId() string {
 	return ""
 }
 
+// Requests wrapping parameters for an imported symmetric KMS key.
+type IssueSymmetricKeyImportParametersRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID of the symmetric KMS key that will receive the material.
+	KeyId string `protobuf:"bytes,1,opt,name=key_id,json=keyId,proto3" json:"key_id,omitempty"`
+	// Wrapping method. This field is required and has no default.
+	WrappingMethod WrappingMethod `protobuf:"varint,2,opt,name=wrapping_method,json=wrappingMethod,proto3,enum=nebius.kms.v1.WrappingMethod" json:"wrapping_method,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *IssueSymmetricKeyImportParametersRequest) Reset() {
+	*x = IssueSymmetricKeyImportParametersRequest{}
+	mi := &file_nebius_kms_v1_symmetric_key_service_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IssueSymmetricKeyImportParametersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IssueSymmetricKeyImportParametersRequest) ProtoMessage() {}
+
+func (x *IssueSymmetricKeyImportParametersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_kms_v1_symmetric_key_service_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IssueSymmetricKeyImportParametersRequest.ProtoReflect.Descriptor instead.
+func (*IssueSymmetricKeyImportParametersRequest) Descriptor() ([]byte, []int) {
+	return file_nebius_kms_v1_symmetric_key_service_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *IssueSymmetricKeyImportParametersRequest) GetKeyId() string {
+	if x != nil {
+		return x.KeyId
+	}
+	return ""
+}
+
+func (x *IssueSymmetricKeyImportParametersRequest) GetWrappingMethod() WrappingMethod {
+	if x != nil {
+		return x.WrappingMethod
+	}
+	return WrappingMethod_WRAPPING_METHOD_UNSPECIFIED
+}
+
+// Imports or restores primary material in a symmetric KMS key.
+type ImportSymmetricKeyKeyMaterialRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID of the imported symmetric KMS key.
+	KeyId string `protobuf:"bytes,1,opt,name=key_id,json=keyId,proto3" json:"key_id,omitempty"`
+	// Token returned by IssueImportParameters for this key.
+	ImportToken []byte `protobuf:"bytes,2,opt,name=import_token,json=importToken,proto3" json:"import_token,omitempty"`
+	// 32 raw AES-256 bytes wrapped with the issued public key and wrapping method.
+	WrappedKeyMaterial []byte `protobuf:"bytes,3,opt,name=wrapped_key_material,json=wrappedKeyMaterial,proto3" json:"wrapped_key_material,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *ImportSymmetricKeyKeyMaterialRequest) Reset() {
+	*x = ImportSymmetricKeyKeyMaterialRequest{}
+	mi := &file_nebius_kms_v1_symmetric_key_service_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ImportSymmetricKeyKeyMaterialRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ImportSymmetricKeyKeyMaterialRequest) ProtoMessage() {}
+
+func (x *ImportSymmetricKeyKeyMaterialRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_kms_v1_symmetric_key_service_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ImportSymmetricKeyKeyMaterialRequest.ProtoReflect.Descriptor instead.
+func (*ImportSymmetricKeyKeyMaterialRequest) Descriptor() ([]byte, []int) {
+	return file_nebius_kms_v1_symmetric_key_service_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *ImportSymmetricKeyKeyMaterialRequest) GetKeyId() string {
+	if x != nil {
+		return x.KeyId
+	}
+	return ""
+}
+
+func (x *ImportSymmetricKeyKeyMaterialRequest) GetImportToken() []byte {
+	if x != nil {
+		return x.ImportToken
+	}
+	return nil
+}
+
+func (x *ImportSymmetricKeyKeyMaterialRequest) GetWrappedKeyMaterial() []byte {
+	if x != nil {
+		return x.WrappedKeyMaterial
+	}
+	return nil
+}
+
+type DestroySymmetricKeyImportedKeyMaterialRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID of the imported symmetric KMS key whose material becomes unavailable.
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// Required version from the key's metadata.resource_version.
+	// The operation fails with ABORTED if the key's current version differs.
+	// An exact idempotent retry returns the recorded result even if the key's current version has changed.
+	ResourceVersion int64 `protobuf:"varint,2,opt,name=resource_version,json=resourceVersion,proto3" json:"resource_version,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *DestroySymmetricKeyImportedKeyMaterialRequest) Reset() {
+	*x = DestroySymmetricKeyImportedKeyMaterialRequest{}
+	mi := &file_nebius_kms_v1_symmetric_key_service_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DestroySymmetricKeyImportedKeyMaterialRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DestroySymmetricKeyImportedKeyMaterialRequest) ProtoMessage() {}
+
+func (x *DestroySymmetricKeyImportedKeyMaterialRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_kms_v1_symmetric_key_service_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DestroySymmetricKeyImportedKeyMaterialRequest.ProtoReflect.Descriptor instead.
+func (*DestroySymmetricKeyImportedKeyMaterialRequest) Descriptor() ([]byte, []int) {
+	return file_nebius_kms_v1_symmetric_key_service_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *DestroySymmetricKeyImportedKeyMaterialRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *DestroySymmetricKeyImportedKeyMaterialRequest) GetResourceVersion() int64 {
+	if x != nil {
+		return x.ResourceVersion
+	}
+	return 0
+}
+
 type DeleteSymmetricKeyRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID of the symmetric KMS key to schedule for deletion.
@@ -432,7 +607,7 @@ type DeleteSymmetricKeyRequest struct {
 
 func (x *DeleteSymmetricKeyRequest) Reset() {
 	*x = DeleteSymmetricKeyRequest{}
-	mi := &file_nebius_kms_v1_symmetric_key_service_proto_msgTypes[7]
+	mi := &file_nebius_kms_v1_symmetric_key_service_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -444,7 +619,7 @@ func (x *DeleteSymmetricKeyRequest) String() string {
 func (*DeleteSymmetricKeyRequest) ProtoMessage() {}
 
 func (x *DeleteSymmetricKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_kms_v1_symmetric_key_service_proto_msgTypes[7]
+	mi := &file_nebius_kms_v1_symmetric_key_service_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -457,7 +632,7 @@ func (x *DeleteSymmetricKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteSymmetricKeyRequest.ProtoReflect.Descriptor instead.
 func (*DeleteSymmetricKeyRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_kms_v1_symmetric_key_service_proto_rawDescGZIP(), []int{7}
+	return file_nebius_kms_v1_symmetric_key_service_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *DeleteSymmetricKeyRequest) GetId() string {
@@ -480,7 +655,7 @@ type UpdateSymmetricKeyDeletionDelayRequest struct {
 
 func (x *UpdateSymmetricKeyDeletionDelayRequest) Reset() {
 	*x = UpdateSymmetricKeyDeletionDelayRequest{}
-	mi := &file_nebius_kms_v1_symmetric_key_service_proto_msgTypes[8]
+	mi := &file_nebius_kms_v1_symmetric_key_service_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -492,7 +667,7 @@ func (x *UpdateSymmetricKeyDeletionDelayRequest) String() string {
 func (*UpdateSymmetricKeyDeletionDelayRequest) ProtoMessage() {}
 
 func (x *UpdateSymmetricKeyDeletionDelayRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_kms_v1_symmetric_key_service_proto_msgTypes[8]
+	mi := &file_nebius_kms_v1_symmetric_key_service_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -505,7 +680,7 @@ func (x *UpdateSymmetricKeyDeletionDelayRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use UpdateSymmetricKeyDeletionDelayRequest.ProtoReflect.Descriptor instead.
 func (*UpdateSymmetricKeyDeletionDelayRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_kms_v1_symmetric_key_service_proto_rawDescGZIP(), []int{8}
+	return file_nebius_kms_v1_symmetric_key_service_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *UpdateSymmetricKeyDeletionDelayRequest) GetId() string {
@@ -534,7 +709,7 @@ type UndeleteSymmetricKeyRequest struct {
 
 func (x *UndeleteSymmetricKeyRequest) Reset() {
 	*x = UndeleteSymmetricKeyRequest{}
-	mi := &file_nebius_kms_v1_symmetric_key_service_proto_msgTypes[9]
+	mi := &file_nebius_kms_v1_symmetric_key_service_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -546,7 +721,7 @@ func (x *UndeleteSymmetricKeyRequest) String() string {
 func (*UndeleteSymmetricKeyRequest) ProtoMessage() {}
 
 func (x *UndeleteSymmetricKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_kms_v1_symmetric_key_service_proto_msgTypes[9]
+	mi := &file_nebius_kms_v1_symmetric_key_service_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -559,7 +734,7 @@ func (x *UndeleteSymmetricKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UndeleteSymmetricKeyRequest.ProtoReflect.Descriptor instead.
 func (*UndeleteSymmetricKeyRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_kms_v1_symmetric_key_service_proto_rawDescGZIP(), []int{9}
+	return file_nebius_kms_v1_symmetric_key_service_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *UndeleteSymmetricKeyRequest) GetId() string {
@@ -580,7 +755,7 @@ var File_nebius_kms_v1_symmetric_key_service_proto protoreflect.FileDescriptor
 
 const file_nebius_kms_v1_symmetric_key_service_proto_rawDesc = "" +
 	"\n" +
-	")nebius/kms/v1/symmetric_key_service.proto\x12\rnebius.kms.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a!nebius/kms/v1/symmetric_key.proto\"\xac\x01\n" +
+	")nebius/kms/v1/symmetric_key_service.proto\x12\rnebius.kms.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a\x1enebius/kms/v1/key_import.proto\x1a!nebius/kms/v1/symmetric_key.proto\"\xac\x01\n" +
 	"\x19CreateSymmetricKeyRequest\x12R\n" +
 	"\bmetadata\x18\x01 \x01(\v2\".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\aprojectR\bmetadata\x12;\n" +
 	"\x04spec\x18\x02 \x01(\v2\x1f.nebius.kms.v1.SymmetricKeySpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\"\xa4\x01\n" +
@@ -607,7 +782,23 @@ const file_nebius_kms_v1_symmetric_key_service_proto_rawDesc = "" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"A\n" +
 	"\x19RotateSymmetricKeyRequest\x12$\n" +
 	"\x02id\x18\x01 \x01(\tB\x14\xbaH\x03\xc8\x01\x01\xe2J\v\n" +
-	"\tkmssymkeyR\x02id\"A\n" +
+	"\tkmssymkeyR\x02id\"\xac\x01\n" +
+	"(IssueSymmetricKeyImportParametersRequest\x12+\n" +
+	"\x06key_id\x18\x01 \x01(\tB\x14\xbaH\x03\xc8\x01\x01\xe2J\v\n" +
+	"\tkmssymkeyR\x05keyId\x12S\n" +
+	"\x0fwrapping_method\x18\x02 \x01(\x0e2\x1d.nebius.kms.v1.WrappingMethodB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\x0ewrappingMethod\"\xcc\x01\n" +
+	"$ImportSymmetricKeyKeyMaterialRequest\x12+\n" +
+	"\x06key_id\x18\x01 \x01(\tB\x14\xbaH\x03\xc8\x01\x01\xe2J\v\n" +
+	"\tkmssymkeyR\x05keyId\x123\n" +
+	"\fimport_token\x18\x02 \x01(\fB\x10\xbaH\n" +
+	"\xc8\x01\x01z\x05\x10\x01\x18\x80@\xc0J\x01R\vimportToken\x12B\n" +
+	"\x14wrapped_key_material\x18\x03 \x01(\fB\x10\xbaH\n" +
+	"\xc8\x01\x01z\x05\x10\x01\x18\x80@\xc0J\x01R\x12wrappedKeyMaterial\"\x8c\x01\n" +
+	"-DestroySymmetricKeyImportedKeyMaterialRequest\x12$\n" +
+	"\x02id\x18\x01 \x01(\tB\x14\xbaH\x03\xc8\x01\x01\xe2J\v\n" +
+	"\tkmssymkeyR\x02id\x125\n" +
+	"\x10resource_version\x18\x02 \x01(\x03B\n" +
+	"\xbaH\a\xc8\x01\x01\"\x02 \x00R\x0fresourceVersion\"A\n" +
 	"\x19DeleteSymmetricKeyRequest\x12$\n" +
 	"\x02id\x18\x01 \x01(\tB\x14\xbaH\x03\xc8\x01\x01\xe2J\v\n" +
 	"\tkmssymkeyR\x02id\"\xa8\x01\n" +
@@ -618,11 +809,14 @@ const file_nebius_kms_v1_symmetric_key_service_proto_rawDesc = "" +
 	"\x1bUndeleteSymmetricKeyRequest\x12$\n" +
 	"\x02id\x18\x01 \x01(\tB\x14\xbaH\x03\xc8\x01\x01\xe2J\v\n" +
 	"\tkmssymkeyR\x02id\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name2\xa2\x06\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name2\x8e\t\n" +
 	"\x13SymmetricKeyService\x12O\n" +
 	"\x06Create\x12(.nebius.kms.v1.CreateSymmetricKeyRequest\x1a\x1b.nebius.common.v1.Operation\x12O\n" +
 	"\x06Update\x12(.nebius.kms.v1.UpdateSymmetricKeyRequest\x1a\x1b.nebius.common.v1.Operation\x12O\n" +
-	"\x06Rotate\x12(.nebius.kms.v1.RotateSymmetricKeyRequest\x1a\x1b.nebius.common.v1.Operation\x12I\n" +
+	"\x06Rotate\x12(.nebius.kms.v1.RotateSymmetricKeyRequest\x1a\x1b.nebius.common.v1.Operation\x12~\n" +
+	"\x15IssueImportParameters\x127.nebius.kms.v1.IssueSymmetricKeyImportParametersRequest\x1a,.nebius.kms.v1.IssueImportParametersResponse\x12k\n" +
+	"\x11ImportKeyMaterial\x123.nebius.kms.v1.ImportSymmetricKeyKeyMaterialRequest\x1a\x1b.nebius.common.v1.Operation\"\x04\xeaJ\x01\x04\x12}\n" +
+	"\x1aDestroyImportedKeyMaterial\x12<.nebius.kms.v1.DestroySymmetricKeyImportedKeyMaterialRequest\x1a\x1b.nebius.common.v1.Operation\"\x04\xeaJ\x01\x04\x12I\n" +
 	"\x03Get\x12%.nebius.kms.v1.GetSymmetricKeyRequest\x1a\x1b.nebius.kms.v1.SymmetricKey\x12U\n" +
 	"\tGetByName\x12+.nebius.kms.v1.GetSymmetricKeyByNameRequest\x1a\x1b.nebius.kms.v1.SymmetricKey\x12Y\n" +
 	"\x04List\x12'.nebius.kms.v1.ListSymmetricKeysRequest\x1a(.nebius.kms.v1.ListSymmetricKeysResponse\x12O\n" +
@@ -644,54 +838,66 @@ func file_nebius_kms_v1_symmetric_key_service_proto_rawDescGZIP() []byte {
 	return file_nebius_kms_v1_symmetric_key_service_proto_rawDescData
 }
 
-var file_nebius_kms_v1_symmetric_key_service_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
+var file_nebius_kms_v1_symmetric_key_service_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_nebius_kms_v1_symmetric_key_service_proto_goTypes = []any{
-	(*CreateSymmetricKeyRequest)(nil),              // 0: nebius.kms.v1.CreateSymmetricKeyRequest
-	(*UpdateSymmetricKeyRequest)(nil),              // 1: nebius.kms.v1.UpdateSymmetricKeyRequest
-	(*GetSymmetricKeyRequest)(nil),                 // 2: nebius.kms.v1.GetSymmetricKeyRequest
-	(*GetSymmetricKeyByNameRequest)(nil),           // 3: nebius.kms.v1.GetSymmetricKeyByNameRequest
-	(*ListSymmetricKeysRequest)(nil),               // 4: nebius.kms.v1.ListSymmetricKeysRequest
-	(*ListSymmetricKeysResponse)(nil),              // 5: nebius.kms.v1.ListSymmetricKeysResponse
-	(*RotateSymmetricKeyRequest)(nil),              // 6: nebius.kms.v1.RotateSymmetricKeyRequest
-	(*DeleteSymmetricKeyRequest)(nil),              // 7: nebius.kms.v1.DeleteSymmetricKeyRequest
-	(*UpdateSymmetricKeyDeletionDelayRequest)(nil), // 8: nebius.kms.v1.UpdateSymmetricKeyDeletionDelayRequest
-	(*UndeleteSymmetricKeyRequest)(nil),            // 9: nebius.kms.v1.UndeleteSymmetricKeyRequest
-	(*v1.ResourceMetadata)(nil),                    // 10: nebius.common.v1.ResourceMetadata
-	(*SymmetricKeySpec)(nil),                       // 11: nebius.kms.v1.SymmetricKeySpec
-	(*SymmetricKey)(nil),                           // 12: nebius.kms.v1.SymmetricKey
-	(*durationpb.Duration)(nil),                    // 13: google.protobuf.Duration
-	(*v1.Operation)(nil),                           // 14: nebius.common.v1.Operation
+	(*CreateSymmetricKeyRequest)(nil),                     // 0: nebius.kms.v1.CreateSymmetricKeyRequest
+	(*UpdateSymmetricKeyRequest)(nil),                     // 1: nebius.kms.v1.UpdateSymmetricKeyRequest
+	(*GetSymmetricKeyRequest)(nil),                        // 2: nebius.kms.v1.GetSymmetricKeyRequest
+	(*GetSymmetricKeyByNameRequest)(nil),                  // 3: nebius.kms.v1.GetSymmetricKeyByNameRequest
+	(*ListSymmetricKeysRequest)(nil),                      // 4: nebius.kms.v1.ListSymmetricKeysRequest
+	(*ListSymmetricKeysResponse)(nil),                     // 5: nebius.kms.v1.ListSymmetricKeysResponse
+	(*RotateSymmetricKeyRequest)(nil),                     // 6: nebius.kms.v1.RotateSymmetricKeyRequest
+	(*IssueSymmetricKeyImportParametersRequest)(nil),      // 7: nebius.kms.v1.IssueSymmetricKeyImportParametersRequest
+	(*ImportSymmetricKeyKeyMaterialRequest)(nil),          // 8: nebius.kms.v1.ImportSymmetricKeyKeyMaterialRequest
+	(*DestroySymmetricKeyImportedKeyMaterialRequest)(nil), // 9: nebius.kms.v1.DestroySymmetricKeyImportedKeyMaterialRequest
+	(*DeleteSymmetricKeyRequest)(nil),                     // 10: nebius.kms.v1.DeleteSymmetricKeyRequest
+	(*UpdateSymmetricKeyDeletionDelayRequest)(nil),        // 11: nebius.kms.v1.UpdateSymmetricKeyDeletionDelayRequest
+	(*UndeleteSymmetricKeyRequest)(nil),                   // 12: nebius.kms.v1.UndeleteSymmetricKeyRequest
+	(*v1.ResourceMetadata)(nil),                           // 13: nebius.common.v1.ResourceMetadata
+	(*SymmetricKeySpec)(nil),                              // 14: nebius.kms.v1.SymmetricKeySpec
+	(*SymmetricKey)(nil),                                  // 15: nebius.kms.v1.SymmetricKey
+	(WrappingMethod)(0),                                   // 16: nebius.kms.v1.WrappingMethod
+	(*durationpb.Duration)(nil),                           // 17: google.protobuf.Duration
+	(*v1.Operation)(nil),                                  // 18: nebius.common.v1.Operation
+	(*IssueImportParametersResponse)(nil),                 // 19: nebius.kms.v1.IssueImportParametersResponse
 }
 var file_nebius_kms_v1_symmetric_key_service_proto_depIdxs = []int32{
-	10, // 0: nebius.kms.v1.CreateSymmetricKeyRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	11, // 1: nebius.kms.v1.CreateSymmetricKeyRequest.spec:type_name -> nebius.kms.v1.SymmetricKeySpec
-	10, // 2: nebius.kms.v1.UpdateSymmetricKeyRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	11, // 3: nebius.kms.v1.UpdateSymmetricKeyRequest.spec:type_name -> nebius.kms.v1.SymmetricKeySpec
-	12, // 4: nebius.kms.v1.ListSymmetricKeysResponse.items:type_name -> nebius.kms.v1.SymmetricKey
-	13, // 5: nebius.kms.v1.UpdateSymmetricKeyDeletionDelayRequest.deletion_delay:type_name -> google.protobuf.Duration
-	0,  // 6: nebius.kms.v1.SymmetricKeyService.Create:input_type -> nebius.kms.v1.CreateSymmetricKeyRequest
-	1,  // 7: nebius.kms.v1.SymmetricKeyService.Update:input_type -> nebius.kms.v1.UpdateSymmetricKeyRequest
-	6,  // 8: nebius.kms.v1.SymmetricKeyService.Rotate:input_type -> nebius.kms.v1.RotateSymmetricKeyRequest
-	2,  // 9: nebius.kms.v1.SymmetricKeyService.Get:input_type -> nebius.kms.v1.GetSymmetricKeyRequest
-	3,  // 10: nebius.kms.v1.SymmetricKeyService.GetByName:input_type -> nebius.kms.v1.GetSymmetricKeyByNameRequest
-	4,  // 11: nebius.kms.v1.SymmetricKeyService.List:input_type -> nebius.kms.v1.ListSymmetricKeysRequest
-	7,  // 12: nebius.kms.v1.SymmetricKeyService.Delete:input_type -> nebius.kms.v1.DeleteSymmetricKeyRequest
-	8,  // 13: nebius.kms.v1.SymmetricKeyService.UpdateDeletionDelay:input_type -> nebius.kms.v1.UpdateSymmetricKeyDeletionDelayRequest
-	9,  // 14: nebius.kms.v1.SymmetricKeyService.Undelete:input_type -> nebius.kms.v1.UndeleteSymmetricKeyRequest
-	14, // 15: nebius.kms.v1.SymmetricKeyService.Create:output_type -> nebius.common.v1.Operation
-	14, // 16: nebius.kms.v1.SymmetricKeyService.Update:output_type -> nebius.common.v1.Operation
-	14, // 17: nebius.kms.v1.SymmetricKeyService.Rotate:output_type -> nebius.common.v1.Operation
-	12, // 18: nebius.kms.v1.SymmetricKeyService.Get:output_type -> nebius.kms.v1.SymmetricKey
-	12, // 19: nebius.kms.v1.SymmetricKeyService.GetByName:output_type -> nebius.kms.v1.SymmetricKey
-	5,  // 20: nebius.kms.v1.SymmetricKeyService.List:output_type -> nebius.kms.v1.ListSymmetricKeysResponse
-	14, // 21: nebius.kms.v1.SymmetricKeyService.Delete:output_type -> nebius.common.v1.Operation
-	14, // 22: nebius.kms.v1.SymmetricKeyService.UpdateDeletionDelay:output_type -> nebius.common.v1.Operation
-	14, // 23: nebius.kms.v1.SymmetricKeyService.Undelete:output_type -> nebius.common.v1.Operation
-	15, // [15:24] is the sub-list for method output_type
-	6,  // [6:15] is the sub-list for method input_type
-	6,  // [6:6] is the sub-list for extension type_name
-	6,  // [6:6] is the sub-list for extension extendee
-	0,  // [0:6] is the sub-list for field type_name
+	13, // 0: nebius.kms.v1.CreateSymmetricKeyRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	14, // 1: nebius.kms.v1.CreateSymmetricKeyRequest.spec:type_name -> nebius.kms.v1.SymmetricKeySpec
+	13, // 2: nebius.kms.v1.UpdateSymmetricKeyRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	14, // 3: nebius.kms.v1.UpdateSymmetricKeyRequest.spec:type_name -> nebius.kms.v1.SymmetricKeySpec
+	15, // 4: nebius.kms.v1.ListSymmetricKeysResponse.items:type_name -> nebius.kms.v1.SymmetricKey
+	16, // 5: nebius.kms.v1.IssueSymmetricKeyImportParametersRequest.wrapping_method:type_name -> nebius.kms.v1.WrappingMethod
+	17, // 6: nebius.kms.v1.UpdateSymmetricKeyDeletionDelayRequest.deletion_delay:type_name -> google.protobuf.Duration
+	0,  // 7: nebius.kms.v1.SymmetricKeyService.Create:input_type -> nebius.kms.v1.CreateSymmetricKeyRequest
+	1,  // 8: nebius.kms.v1.SymmetricKeyService.Update:input_type -> nebius.kms.v1.UpdateSymmetricKeyRequest
+	6,  // 9: nebius.kms.v1.SymmetricKeyService.Rotate:input_type -> nebius.kms.v1.RotateSymmetricKeyRequest
+	7,  // 10: nebius.kms.v1.SymmetricKeyService.IssueImportParameters:input_type -> nebius.kms.v1.IssueSymmetricKeyImportParametersRequest
+	8,  // 11: nebius.kms.v1.SymmetricKeyService.ImportKeyMaterial:input_type -> nebius.kms.v1.ImportSymmetricKeyKeyMaterialRequest
+	9,  // 12: nebius.kms.v1.SymmetricKeyService.DestroyImportedKeyMaterial:input_type -> nebius.kms.v1.DestroySymmetricKeyImportedKeyMaterialRequest
+	2,  // 13: nebius.kms.v1.SymmetricKeyService.Get:input_type -> nebius.kms.v1.GetSymmetricKeyRequest
+	3,  // 14: nebius.kms.v1.SymmetricKeyService.GetByName:input_type -> nebius.kms.v1.GetSymmetricKeyByNameRequest
+	4,  // 15: nebius.kms.v1.SymmetricKeyService.List:input_type -> nebius.kms.v1.ListSymmetricKeysRequest
+	10, // 16: nebius.kms.v1.SymmetricKeyService.Delete:input_type -> nebius.kms.v1.DeleteSymmetricKeyRequest
+	11, // 17: nebius.kms.v1.SymmetricKeyService.UpdateDeletionDelay:input_type -> nebius.kms.v1.UpdateSymmetricKeyDeletionDelayRequest
+	12, // 18: nebius.kms.v1.SymmetricKeyService.Undelete:input_type -> nebius.kms.v1.UndeleteSymmetricKeyRequest
+	18, // 19: nebius.kms.v1.SymmetricKeyService.Create:output_type -> nebius.common.v1.Operation
+	18, // 20: nebius.kms.v1.SymmetricKeyService.Update:output_type -> nebius.common.v1.Operation
+	18, // 21: nebius.kms.v1.SymmetricKeyService.Rotate:output_type -> nebius.common.v1.Operation
+	19, // 22: nebius.kms.v1.SymmetricKeyService.IssueImportParameters:output_type -> nebius.kms.v1.IssueImportParametersResponse
+	18, // 23: nebius.kms.v1.SymmetricKeyService.ImportKeyMaterial:output_type -> nebius.common.v1.Operation
+	18, // 24: nebius.kms.v1.SymmetricKeyService.DestroyImportedKeyMaterial:output_type -> nebius.common.v1.Operation
+	15, // 25: nebius.kms.v1.SymmetricKeyService.Get:output_type -> nebius.kms.v1.SymmetricKey
+	15, // 26: nebius.kms.v1.SymmetricKeyService.GetByName:output_type -> nebius.kms.v1.SymmetricKey
+	5,  // 27: nebius.kms.v1.SymmetricKeyService.List:output_type -> nebius.kms.v1.ListSymmetricKeysResponse
+	18, // 28: nebius.kms.v1.SymmetricKeyService.Delete:output_type -> nebius.common.v1.Operation
+	18, // 29: nebius.kms.v1.SymmetricKeyService.UpdateDeletionDelay:output_type -> nebius.common.v1.Operation
+	18, // 30: nebius.kms.v1.SymmetricKeyService.Undelete:output_type -> nebius.common.v1.Operation
+	19, // [19:31] is the sub-list for method output_type
+	7,  // [7:19] is the sub-list for method input_type
+	7,  // [7:7] is the sub-list for extension type_name
+	7,  // [7:7] is the sub-list for extension extendee
+	0,  // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_nebius_kms_v1_symmetric_key_service_proto_init() }
@@ -699,6 +905,7 @@ func file_nebius_kms_v1_symmetric_key_service_proto_init() {
 	if File_nebius_kms_v1_symmetric_key_service_proto != nil {
 		return
 	}
+	file_nebius_kms_v1_key_import_proto_init()
 	file_nebius_kms_v1_symmetric_key_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -706,7 +913,7 @@ func file_nebius_kms_v1_symmetric_key_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nebius_kms_v1_symmetric_key_service_proto_rawDesc), len(file_nebius_kms_v1_symmetric_key_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   10,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

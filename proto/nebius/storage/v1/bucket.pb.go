@@ -450,7 +450,9 @@ type BucketSpec struct {
 	// Specifies which requests are included in Last Access tracking, if Last Access tracking is enabled.
 	// It does not itself enable Last Access tracking.
 	// A non-empty `last_access` overrides `lifecycle_configuration.last_access_filter`.
-	LastAccess    *LastAccessConfiguration `protobuf:"bytes,15,opt,name=last_access,json=lastAccess,proto3" json:"last_access,omitempty"`
+	LastAccess *LastAccessConfiguration `protobuf:"bytes,15,opt,name=last_access,json=lastAccess,proto3" json:"last_access,omitempty"`
+	// Configuration to optimize buckets for high read load.
+	ReadOptimized *ReadOptimized `protobuf:"bytes,18,opt,name=read_optimized,json=readOptimized,proto3" json:"read_optimized,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -560,6 +562,13 @@ func (x *BucketSpec) GetFilesystemBucket() *BucketSpec_FilesystemBucketType {
 func (x *BucketSpec) GetLastAccess() *LastAccessConfiguration {
 	if x != nil {
 		return x.LastAccess
+	}
+	return nil
+}
+
+func (x *BucketSpec) GetReadOptimized() *ReadOptimized {
+	if x != nil {
+		return x.ReadOptimized
 	}
 	return nil
 }
@@ -917,12 +926,11 @@ var File_nebius_storage_v1_bucket_proto protoreflect.FileDescriptor
 
 const file_nebius_storage_v1_bucket_proto_rawDesc = "" +
 	"\n" +
-	"\x1enebius/storage/v1/bucket.proto\x12\x11nebius.storage.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a\x1cnebius/storage/v1/base.proto\x1a'nebius/storage/v1/bucket_counters.proto\x1a%nebius/storage/v1/bucket_policy.proto\x1a\x1cnebius/storage/v1/cors.proto\x1a)nebius/storage/v1/insecure_endpoint.proto\x1a!nebius/storage/v1/lifecycle.proto\"\xdc\x01\n" +
+	"\x1enebius/storage/v1/bucket.proto\x12\x11nebius.storage.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a\x1cnebius/storage/v1/base.proto\x1a'nebius/storage/v1/bucket_counters.proto\x1a%nebius/storage/v1/bucket_policy.proto\x1a\x1cnebius/storage/v1/cors.proto\x1a)nebius/storage/v1/insecure_endpoint.proto\x1a!nebius/storage/v1/lifecycle.proto\x1a&nebius/storage/v1/read_optimized.proto\"\xdc\x01\n" +
 	"\x06Bucket\x12R\n" +
 	"\bmetadata\x18\x01 \x01(\v2\".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\aprojectR\bmetadata\x129\n" +
 	"\x04spec\x18\x02 \x01(\v2\x1d.nebius.storage.v1.BucketSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12=\n" +
-	"\x06status\x18\x03 \x01(\v2\x1f.nebius.storage.v1.BucketStatusB\x04\xbaJ\x01\x05R\x06status:\x04\xbaJ\x01\x03\"\xcc\n" +
-	"\n" +
+	"\x06status\x18\x03 \x01(\v2\x1f.nebius.storage.v1.BucketStatusB\x04\xbaJ\x01\x05R\x06status:\x04\xbaJ\x01\x03\"\x95\v\n" +
 	"\n" +
 	"BucketSpec\x12V\n" +
 	"\x11versioning_policy\x18\x02 \x01(\x0e2#.nebius.storage.v1.VersioningPolicyB\x04\xbaJ\x01\aR\x10versioningPolicy\x12$\n" +
@@ -935,7 +943,8 @@ const file_nebius_storage_v1_bucket_proto_rawDesc = "" +
 	"\rbucket_policy\x18\r \x01(\v2\x1f.nebius.storage.v1.BucketPolicyR\fbucketPolicy\x12a\n" +
 	"\x11filesystem_bucket\x18\x1e \x01(\v22.nebius.storage.v1.BucketSpec.FilesystemBucketTypeH\x00R\x10filesystemBucket\x12K\n" +
 	"\vlast_access\x18\x0f \x01(\v2*.nebius.storage.v1.LastAccessConfigurationR\n" +
-	"lastAccess\x1a\xcd\x03\n" +
+	"lastAccess\x12G\n" +
+	"\x0eread_optimized\x18\x12 \x01(\v2 .nebius.storage.v1.ReadOptimizedR\rreadOptimized\x1a\xcd\x03\n" +
 	"\x14FilesystemBucketType\x12E\n" +
 	"\rfilesystem_id\x18\x01 \x01(\tB \xbaH\x03\xc8\x01\x01\xbaJ\x01\x02\xe2J\x13\n" +
 	"\x11computefilesystemR\ffilesystemId\x12\"\n" +
@@ -1043,9 +1052,10 @@ var file_nebius_storage_v1_bucket_proto_goTypes = []any{
 	(*CORSConfiguration)(nil),                     // 15: nebius.storage.v1.CORSConfiguration
 	(StorageClass)(0),                             // 16: nebius.storage.v1.StorageClass
 	(*BucketPolicy)(nil),                          // 17: nebius.storage.v1.BucketPolicy
-	(*BucketCounters)(nil),                        // 18: nebius.storage.v1.BucketCounters
-	(*timestamppb.Timestamp)(nil),                 // 19: google.protobuf.Timestamp
-	(*InsecureEndpoint)(nil),                      // 20: nebius.storage.v1.InsecureEndpoint
+	(*ReadOptimized)(nil),                         // 18: nebius.storage.v1.ReadOptimized
+	(*BucketCounters)(nil),                        // 19: nebius.storage.v1.BucketCounters
+	(*timestamppb.Timestamp)(nil),                 // 20: google.protobuf.Timestamp
+	(*InsecureEndpoint)(nil),                      // 21: nebius.storage.v1.InsecureEndpoint
 }
 var file_nebius_storage_v1_bucket_proto_depIdxs = []int32{
 	12, // 0: nebius.storage.v1.Bucket.metadata:type_name -> nebius.common.v1.ResourceMetadata
@@ -1059,21 +1069,22 @@ var file_nebius_storage_v1_bucket_proto_depIdxs = []int32{
 	17, // 8: nebius.storage.v1.BucketSpec.bucket_policy:type_name -> nebius.storage.v1.BucketPolicy
 	10, // 9: nebius.storage.v1.BucketSpec.filesystem_bucket:type_name -> nebius.storage.v1.BucketSpec.FilesystemBucketType
 	9,  // 10: nebius.storage.v1.BucketSpec.last_access:type_name -> nebius.storage.v1.LastAccessConfiguration
-	18, // 11: nebius.storage.v1.BucketStatus.counters:type_name -> nebius.storage.v1.BucketCounters
-	1,  // 12: nebius.storage.v1.BucketStatus.state:type_name -> nebius.storage.v1.BucketStatus.State
-	2,  // 13: nebius.storage.v1.BucketStatus.suspension_state:type_name -> nebius.storage.v1.BucketStatus.SuspensionState
-	19, // 14: nebius.storage.v1.BucketStatus.deleted_at:type_name -> google.protobuf.Timestamp
-	19, // 15: nebius.storage.v1.BucketStatus.purge_at:type_name -> google.protobuf.Timestamp
-	20, // 16: nebius.storage.v1.BucketStatus.insecure_endpoint:type_name -> nebius.storage.v1.InsecureEndpoint
-	3,  // 17: nebius.storage.v1.BucketStatus.bucket_type:type_name -> nebius.storage.v1.BucketStatus.BucketType
-	11, // 18: nebius.storage.v1.LastAccessConfiguration.conditions:type_name -> nebius.storage.v1.LastAccessConfiguration.Condition
-	4,  // 19: nebius.storage.v1.LastAccessConfiguration.Condition.type:type_name -> nebius.storage.v1.LastAccessConfiguration.Condition.Type
-	5,  // 20: nebius.storage.v1.LastAccessConfiguration.Condition.methods:type_name -> nebius.storage.v1.LastAccessConfiguration.Condition.Method
-	21, // [21:21] is the sub-list for method output_type
-	21, // [21:21] is the sub-list for method input_type
-	21, // [21:21] is the sub-list for extension type_name
-	21, // [21:21] is the sub-list for extension extendee
-	0,  // [0:21] is the sub-list for field type_name
+	18, // 11: nebius.storage.v1.BucketSpec.read_optimized:type_name -> nebius.storage.v1.ReadOptimized
+	19, // 12: nebius.storage.v1.BucketStatus.counters:type_name -> nebius.storage.v1.BucketCounters
+	1,  // 13: nebius.storage.v1.BucketStatus.state:type_name -> nebius.storage.v1.BucketStatus.State
+	2,  // 14: nebius.storage.v1.BucketStatus.suspension_state:type_name -> nebius.storage.v1.BucketStatus.SuspensionState
+	20, // 15: nebius.storage.v1.BucketStatus.deleted_at:type_name -> google.protobuf.Timestamp
+	20, // 16: nebius.storage.v1.BucketStatus.purge_at:type_name -> google.protobuf.Timestamp
+	21, // 17: nebius.storage.v1.BucketStatus.insecure_endpoint:type_name -> nebius.storage.v1.InsecureEndpoint
+	3,  // 18: nebius.storage.v1.BucketStatus.bucket_type:type_name -> nebius.storage.v1.BucketStatus.BucketType
+	11, // 19: nebius.storage.v1.LastAccessConfiguration.conditions:type_name -> nebius.storage.v1.LastAccessConfiguration.Condition
+	4,  // 20: nebius.storage.v1.LastAccessConfiguration.Condition.type:type_name -> nebius.storage.v1.LastAccessConfiguration.Condition.Type
+	5,  // 21: nebius.storage.v1.LastAccessConfiguration.Condition.methods:type_name -> nebius.storage.v1.LastAccessConfiguration.Condition.Method
+	22, // [22:22] is the sub-list for method output_type
+	22, // [22:22] is the sub-list for method input_type
+	22, // [22:22] is the sub-list for extension type_name
+	22, // [22:22] is the sub-list for extension extendee
+	0,  // [0:22] is the sub-list for field type_name
 }
 
 func init() { file_nebius_storage_v1_bucket_proto_init() }
@@ -1087,6 +1098,7 @@ func file_nebius_storage_v1_bucket_proto_init() {
 	file_nebius_storage_v1_cors_proto_init()
 	file_nebius_storage_v1_insecure_endpoint_proto_init()
 	file_nebius_storage_v1_lifecycle_proto_init()
+	file_nebius_storage_v1_read_optimized_proto_init()
 	file_nebius_storage_v1_bucket_proto_msgTypes[1].OneofWrappers = []any{
 		(*BucketSpec_FilesystemBucket)(nil),
 	}

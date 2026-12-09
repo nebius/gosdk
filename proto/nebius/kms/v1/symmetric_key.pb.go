@@ -150,9 +150,14 @@ type SymmetricKeySpec struct {
 	// Must be specified only during create operations. Cannot be updated.
 	Algorithm SymmetricAlgorithm `protobuf:"varint,2,opt,name=algorithm,proto3,enum=nebius.kms.v1.SymmetricAlgorithm" json:"algorithm,omitempty"`
 	// Key rotation period.
+	// Omit this field for imported keys.
 	RotationPeriod *durationpb.Duration `protobuf:"bytes,3,opt,name=rotation_period,json=rotationPeriod,proto3" json:"rotation_period,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// Source of the key material. Defaults to NEBIUS_GENERATED on creation.
+	// Imported keys start in PENDING_IMPORT and rotate only through material import.
+	// Cannot be updated.
+	KeyMaterialProvisioning KeyMaterialProvisioning `protobuf:"varint,4,opt,name=key_material_provisioning,json=keyMaterialProvisioning,proto3,enum=nebius.kms.v1.KeyMaterialProvisioning" json:"key_material_provisioning,omitempty"`
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
 }
 
 func (x *SymmetricKeySpec) Reset() {
@@ -206,16 +211,26 @@ func (x *SymmetricKeySpec) GetRotationPeriod() *durationpb.Duration {
 	return nil
 }
 
+func (x *SymmetricKeySpec) GetKeyMaterialProvisioning() KeyMaterialProvisioning {
+	if x != nil {
+		return x.KeyMaterialProvisioning
+	}
+	return KeyMaterialProvisioning_KEY_MATERIAL_PROVISIONING_UNSPECIFIED
+}
+
 type SymmetricKeyStatus struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// State (ACTIVE, SCHEDULED_FOR_DELETION).
+	// Current state of the key (ACTIVE, SCHEDULED_FOR_DELETION, or PENDING_IMPORT).
 	State KeyState `protobuf:"varint,1,opt,name=state,proto3,enum=nebius.kms.v1.KeyState" json:"state,omitempty"`
 	// Time when the key was scheduled for deletion.
 	DeletedAt *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=deleted_at,json=deletedAt,proto3" json:"deleted_at,omitempty"`
 	// Time when the key will be permanently deleted.
-	PurgeAt       *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=purge_at,json=purgeAt,proto3" json:"purge_at,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	PurgeAt *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=purge_at,json=purgeAt,proto3" json:"purge_at,omitempty"`
+	// Generated keys report true from creation. Imported keys report true after the first successful import.
+	// The value stays true after material destruction.
+	HasEverHadMaterial bool `protobuf:"varint,4,opt,name=has_ever_had_material,json=hasEverHadMaterial,proto3" json:"has_ever_had_material,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *SymmetricKeyStatus) Reset() {
@@ -269,24 +284,33 @@ func (x *SymmetricKeyStatus) GetPurgeAt() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *SymmetricKeyStatus) GetHasEverHadMaterial() bool {
+	if x != nil {
+		return x.HasEverHadMaterial
+	}
+	return false
+}
+
 var File_nebius_kms_v1_symmetric_key_proto protoreflect.FileDescriptor
 
 const file_nebius_kms_v1_symmetric_key_proto_rawDesc = "" +
 	"\n" +
-	"!nebius/kms/v1/symmetric_key.proto\x12\rnebius.kms.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a\x1dnebius/kms/v1/key_state.proto\"\xcc\x01\n" +
+	"!nebius/kms/v1/symmetric_key.proto\x12\rnebius.kms.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a\x1enebius/kms/v1/key_import.proto\x1a\x1dnebius/kms/v1/key_state.proto\"\xcc\x01\n" +
 	"\fSymmetricKey\x12L\n" +
 	"\bmetadata\x18\x01 \x01(\v2\".nebius.common.v1.ResourceMetadataB\f\xe2J\t\x12\aprojectR\bmetadata\x123\n" +
 	"\x04spec\x18\x02 \x01(\v2\x1f.nebius.kms.v1.SymmetricKeySpecR\x04spec\x129\n" +
-	"\x06status\x18\x03 \x01(\v2!.nebius.kms.v1.SymmetricKeyStatusR\x06status\"\xee\x01\n" +
+	"\x06status\x18\x03 \x01(\v2!.nebius.kms.v1.SymmetricKeyStatusR\x06status\"\xe1\x02\n" +
 	"\x10SymmetricKeySpec\x12*\n" +
 	"\vdescription\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\x80\bR\vdescription\x12P\n" +
 	"\talgorithm\x18\x02 \x01(\x0e2!.nebius.kms.v1.SymmetricAlgorithmB\x0f\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01\xbaJ\x01\x02R\talgorithm\x12\\\n" +
-	"\x0frotation_period\x18\x03 \x01(\v2\x19.google.protobuf.DurationB\x18\xbaH\x11\xaa\x01\x0e\"\x06\b\x80\x86\xb0\x96\x012\x04\b\x80\xa3\x05\xbaJ\x01\aR\x0erotationPeriod\"\xb5\x01\n" +
+	"\x0frotation_period\x18\x03 \x01(\v2\x19.google.protobuf.DurationB\x18\xbaH\x11\xaa\x01\x0e\"\x06\b\x80\x86\xb0\x96\x012\x04\b\x80\xa3\x05\xbaJ\x01\aR\x0erotationPeriod\x12q\n" +
+	"\x19key_material_provisioning\x18\x04 \x01(\x0e2&.nebius.kms.v1.KeyMaterialProvisioningB\r\xbaH\x05\x82\x01\x02\x10\x01\xbaJ\x02\x02\aR\x17keyMaterialProvisioning\"\xe8\x01\n" +
 	"\x12SymmetricKeyStatus\x12-\n" +
 	"\x05state\x18\x01 \x01(\x0e2\x17.nebius.kms.v1.KeyStateR\x05state\x129\n" +
 	"\n" +
 	"deleted_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\tdeletedAt\x125\n" +
-	"\bpurge_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\apurgeAt*S\n" +
+	"\bpurge_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\apurgeAt\x121\n" +
+	"\x15has_ever_had_material\x18\x04 \x01(\bR\x12hasEverHadMaterial*S\n" +
 	"\x12SymmetricAlgorithm\x12#\n" +
 	"\x1fSYMMETRIC_ALGORITHM_UNSPECIFIED\x10\x00\x12\v\n" +
 	"\aAES_128\x10\x01\x12\v\n" +
@@ -314,8 +338,9 @@ var file_nebius_kms_v1_symmetric_key_proto_goTypes = []any{
 	(*SymmetricKeyStatus)(nil),    // 3: nebius.kms.v1.SymmetricKeyStatus
 	(*v1.ResourceMetadata)(nil),   // 4: nebius.common.v1.ResourceMetadata
 	(*durationpb.Duration)(nil),   // 5: google.protobuf.Duration
-	(KeyState)(0),                 // 6: nebius.kms.v1.KeyState
-	(*timestamppb.Timestamp)(nil), // 7: google.protobuf.Timestamp
+	(KeyMaterialProvisioning)(0),  // 6: nebius.kms.v1.KeyMaterialProvisioning
+	(KeyState)(0),                 // 7: nebius.kms.v1.KeyState
+	(*timestamppb.Timestamp)(nil), // 8: google.protobuf.Timestamp
 }
 var file_nebius_kms_v1_symmetric_key_proto_depIdxs = []int32{
 	4, // 0: nebius.kms.v1.SymmetricKey.metadata:type_name -> nebius.common.v1.ResourceMetadata
@@ -323,14 +348,15 @@ var file_nebius_kms_v1_symmetric_key_proto_depIdxs = []int32{
 	3, // 2: nebius.kms.v1.SymmetricKey.status:type_name -> nebius.kms.v1.SymmetricKeyStatus
 	0, // 3: nebius.kms.v1.SymmetricKeySpec.algorithm:type_name -> nebius.kms.v1.SymmetricAlgorithm
 	5, // 4: nebius.kms.v1.SymmetricKeySpec.rotation_period:type_name -> google.protobuf.Duration
-	6, // 5: nebius.kms.v1.SymmetricKeyStatus.state:type_name -> nebius.kms.v1.KeyState
-	7, // 6: nebius.kms.v1.SymmetricKeyStatus.deleted_at:type_name -> google.protobuf.Timestamp
-	7, // 7: nebius.kms.v1.SymmetricKeyStatus.purge_at:type_name -> google.protobuf.Timestamp
-	8, // [8:8] is the sub-list for method output_type
-	8, // [8:8] is the sub-list for method input_type
-	8, // [8:8] is the sub-list for extension type_name
-	8, // [8:8] is the sub-list for extension extendee
-	0, // [0:8] is the sub-list for field type_name
+	6, // 5: nebius.kms.v1.SymmetricKeySpec.key_material_provisioning:type_name -> nebius.kms.v1.KeyMaterialProvisioning
+	7, // 6: nebius.kms.v1.SymmetricKeyStatus.state:type_name -> nebius.kms.v1.KeyState
+	8, // 7: nebius.kms.v1.SymmetricKeyStatus.deleted_at:type_name -> google.protobuf.Timestamp
+	8, // 8: nebius.kms.v1.SymmetricKeyStatus.purge_at:type_name -> google.protobuf.Timestamp
+	9, // [9:9] is the sub-list for method output_type
+	9, // [9:9] is the sub-list for method input_type
+	9, // [9:9] is the sub-list for extension type_name
+	9, // [9:9] is the sub-list for extension extendee
+	0, // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_nebius_kms_v1_symmetric_key_proto_init() }
@@ -338,6 +364,7 @@ func file_nebius_kms_v1_symmetric_key_proto_init() {
 	if File_nebius_kms_v1_symmetric_key_proto != nil {
 		return
 	}
+	file_nebius_kms_v1_key_import_proto_init()
 	file_nebius_kms_v1_key_state_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{

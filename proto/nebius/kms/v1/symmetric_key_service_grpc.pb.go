@@ -20,15 +20,18 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	SymmetricKeyService_Create_FullMethodName              = "/nebius.kms.v1.SymmetricKeyService/Create"
-	SymmetricKeyService_Update_FullMethodName              = "/nebius.kms.v1.SymmetricKeyService/Update"
-	SymmetricKeyService_Rotate_FullMethodName              = "/nebius.kms.v1.SymmetricKeyService/Rotate"
-	SymmetricKeyService_Get_FullMethodName                 = "/nebius.kms.v1.SymmetricKeyService/Get"
-	SymmetricKeyService_GetByName_FullMethodName           = "/nebius.kms.v1.SymmetricKeyService/GetByName"
-	SymmetricKeyService_List_FullMethodName                = "/nebius.kms.v1.SymmetricKeyService/List"
-	SymmetricKeyService_Delete_FullMethodName              = "/nebius.kms.v1.SymmetricKeyService/Delete"
-	SymmetricKeyService_UpdateDeletionDelay_FullMethodName = "/nebius.kms.v1.SymmetricKeyService/UpdateDeletionDelay"
-	SymmetricKeyService_Undelete_FullMethodName            = "/nebius.kms.v1.SymmetricKeyService/Undelete"
+	SymmetricKeyService_Create_FullMethodName                     = "/nebius.kms.v1.SymmetricKeyService/Create"
+	SymmetricKeyService_Update_FullMethodName                     = "/nebius.kms.v1.SymmetricKeyService/Update"
+	SymmetricKeyService_Rotate_FullMethodName                     = "/nebius.kms.v1.SymmetricKeyService/Rotate"
+	SymmetricKeyService_IssueImportParameters_FullMethodName      = "/nebius.kms.v1.SymmetricKeyService/IssueImportParameters"
+	SymmetricKeyService_ImportKeyMaterial_FullMethodName          = "/nebius.kms.v1.SymmetricKeyService/ImportKeyMaterial"
+	SymmetricKeyService_DestroyImportedKeyMaterial_FullMethodName = "/nebius.kms.v1.SymmetricKeyService/DestroyImportedKeyMaterial"
+	SymmetricKeyService_Get_FullMethodName                        = "/nebius.kms.v1.SymmetricKeyService/Get"
+	SymmetricKeyService_GetByName_FullMethodName                  = "/nebius.kms.v1.SymmetricKeyService/GetByName"
+	SymmetricKeyService_List_FullMethodName                       = "/nebius.kms.v1.SymmetricKeyService/List"
+	SymmetricKeyService_Delete_FullMethodName                     = "/nebius.kms.v1.SymmetricKeyService/Delete"
+	SymmetricKeyService_UpdateDeletionDelay_FullMethodName        = "/nebius.kms.v1.SymmetricKeyService/UpdateDeletionDelay"
+	SymmetricKeyService_Undelete_FullMethodName                   = "/nebius.kms.v1.SymmetricKeyService/Undelete"
 )
 
 // SymmetricKeyServiceClient is the client API for SymmetricKeyService service.
@@ -41,7 +44,19 @@ type SymmetricKeyServiceClient interface {
 	Update(ctx context.Context, in *UpdateSymmetricKeyRequest, opts ...grpc.CallOption) (*v1.Operation, error)
 	// Rotates the specified key: creates a new key version and makes it the primary version.
 	// The old version remains available for decryption of ciphertext encrypted with it.
+	// Use ImportKeyMaterial to rotate an imported key.
 	Rotate(ctx context.Context, in *RotateSymmetricKeyRequest, opts ...grpc.CallOption) (*v1.Operation, error)
+	// Issues fresh wrapping parameters for an imported symmetric key.
+	// Every call creates a new parameter set, even with the same X-Idempotency-Key.
+	IssueImportParameters(ctx context.Context, in *IssueSymmetricKeyImportParametersRequest, opts ...grpc.CallOption) (*IssueImportParametersResponse, error)
+	// Imports or restores wrapped AES-256 material and makes it primary.
+	// Other available material remains usable for decryption. Returns a completed Operation.
+	// Exact retries with the same X-Idempotency-Key return the original Operation.
+	ImportKeyMaterial(ctx context.Context, in *ImportSymmetricKeyKeyMaterialRequest, opts ...grpc.CallOption) (*v1.Operation, error)
+	// Makes all imported material unavailable for cryptographic operations.
+	// Reimport each original material to restore access to the ciphertext it protects.
+	// Cryptographic operations admitted before destruction may finish.
+	DestroyImportedKeyMaterial(ctx context.Context, in *DestroySymmetricKeyImportedKeyMaterialRequest, opts ...grpc.CallOption) (*v1.Operation, error)
 	// Returns the specified symmetric KMS key by id.
 	Get(ctx context.Context, in *GetSymmetricKeyRequest, opts ...grpc.CallOption) (*SymmetricKey, error)
 	// Returns the specified symmetric KMS key by name.
@@ -49,6 +64,7 @@ type SymmetricKeyServiceClient interface {
 	// Lists symmetric KMS keys within the specified parent.
 	List(ctx context.Context, in *ListSymmetricKeysRequest, opts ...grpc.CallOption) (*ListSymmetricKeysResponse, error)
 	// Schedules a symmetric KMS key for deletion.
+	// If an imported key has never held material, KMS deletes it immediately and permanently.
 	Delete(ctx context.Context, in *DeleteSymmetricKeyRequest, opts ...grpc.CallOption) (*v1.Operation, error)
 	// Update deletion delay for a symmetric KMS key scheduled for deletion.
 	UpdateDeletionDelay(ctx context.Context, in *UpdateSymmetricKeyDeletionDelayRequest, opts ...grpc.CallOption) (*v1.Operation, error)
@@ -85,6 +101,33 @@ func (c *symmetricKeyServiceClient) Update(ctx context.Context, in *UpdateSymmet
 func (c *symmetricKeyServiceClient) Rotate(ctx context.Context, in *RotateSymmetricKeyRequest, opts ...grpc.CallOption) (*v1.Operation, error) {
 	out := new(v1.Operation)
 	err := c.cc.Invoke(ctx, SymmetricKeyService_Rotate_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *symmetricKeyServiceClient) IssueImportParameters(ctx context.Context, in *IssueSymmetricKeyImportParametersRequest, opts ...grpc.CallOption) (*IssueImportParametersResponse, error) {
+	out := new(IssueImportParametersResponse)
+	err := c.cc.Invoke(ctx, SymmetricKeyService_IssueImportParameters_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *symmetricKeyServiceClient) ImportKeyMaterial(ctx context.Context, in *ImportSymmetricKeyKeyMaterialRequest, opts ...grpc.CallOption) (*v1.Operation, error) {
+	out := new(v1.Operation)
+	err := c.cc.Invoke(ctx, SymmetricKeyService_ImportKeyMaterial_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *symmetricKeyServiceClient) DestroyImportedKeyMaterial(ctx context.Context, in *DestroySymmetricKeyImportedKeyMaterialRequest, opts ...grpc.CallOption) (*v1.Operation, error) {
+	out := new(v1.Operation)
+	err := c.cc.Invoke(ctx, SymmetricKeyService_DestroyImportedKeyMaterial_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -155,7 +198,19 @@ type SymmetricKeyServiceServer interface {
 	Update(context.Context, *UpdateSymmetricKeyRequest) (*v1.Operation, error)
 	// Rotates the specified key: creates a new key version and makes it the primary version.
 	// The old version remains available for decryption of ciphertext encrypted with it.
+	// Use ImportKeyMaterial to rotate an imported key.
 	Rotate(context.Context, *RotateSymmetricKeyRequest) (*v1.Operation, error)
+	// Issues fresh wrapping parameters for an imported symmetric key.
+	// Every call creates a new parameter set, even with the same X-Idempotency-Key.
+	IssueImportParameters(context.Context, *IssueSymmetricKeyImportParametersRequest) (*IssueImportParametersResponse, error)
+	// Imports or restores wrapped AES-256 material and makes it primary.
+	// Other available material remains usable for decryption. Returns a completed Operation.
+	// Exact retries with the same X-Idempotency-Key return the original Operation.
+	ImportKeyMaterial(context.Context, *ImportSymmetricKeyKeyMaterialRequest) (*v1.Operation, error)
+	// Makes all imported material unavailable for cryptographic operations.
+	// Reimport each original material to restore access to the ciphertext it protects.
+	// Cryptographic operations admitted before destruction may finish.
+	DestroyImportedKeyMaterial(context.Context, *DestroySymmetricKeyImportedKeyMaterialRequest) (*v1.Operation, error)
 	// Returns the specified symmetric KMS key by id.
 	Get(context.Context, *GetSymmetricKeyRequest) (*SymmetricKey, error)
 	// Returns the specified symmetric KMS key by name.
@@ -163,6 +218,7 @@ type SymmetricKeyServiceServer interface {
 	// Lists symmetric KMS keys within the specified parent.
 	List(context.Context, *ListSymmetricKeysRequest) (*ListSymmetricKeysResponse, error)
 	// Schedules a symmetric KMS key for deletion.
+	// If an imported key has never held material, KMS deletes it immediately and permanently.
 	Delete(context.Context, *DeleteSymmetricKeyRequest) (*v1.Operation, error)
 	// Update deletion delay for a symmetric KMS key scheduled for deletion.
 	UpdateDeletionDelay(context.Context, *UpdateSymmetricKeyDeletionDelayRequest) (*v1.Operation, error)
@@ -182,6 +238,15 @@ func (UnimplementedSymmetricKeyServiceServer) Update(context.Context, *UpdateSym
 }
 func (UnimplementedSymmetricKeyServiceServer) Rotate(context.Context, *RotateSymmetricKeyRequest) (*v1.Operation, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Rotate not implemented")
+}
+func (UnimplementedSymmetricKeyServiceServer) IssueImportParameters(context.Context, *IssueSymmetricKeyImportParametersRequest) (*IssueImportParametersResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method IssueImportParameters not implemented")
+}
+func (UnimplementedSymmetricKeyServiceServer) ImportKeyMaterial(context.Context, *ImportSymmetricKeyKeyMaterialRequest) (*v1.Operation, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ImportKeyMaterial not implemented")
+}
+func (UnimplementedSymmetricKeyServiceServer) DestroyImportedKeyMaterial(context.Context, *DestroySymmetricKeyImportedKeyMaterialRequest) (*v1.Operation, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DestroyImportedKeyMaterial not implemented")
 }
 func (UnimplementedSymmetricKeyServiceServer) Get(context.Context, *GetSymmetricKeyRequest) (*SymmetricKey, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Get not implemented")
@@ -263,6 +328,60 @@ func _SymmetricKeyService_Rotate_Handler(srv interface{}, ctx context.Context, d
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SymmetricKeyServiceServer).Rotate(ctx, req.(*RotateSymmetricKeyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SymmetricKeyService_IssueImportParameters_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IssueSymmetricKeyImportParametersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SymmetricKeyServiceServer).IssueImportParameters(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SymmetricKeyService_IssueImportParameters_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SymmetricKeyServiceServer).IssueImportParameters(ctx, req.(*IssueSymmetricKeyImportParametersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SymmetricKeyService_ImportKeyMaterial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ImportSymmetricKeyKeyMaterialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SymmetricKeyServiceServer).ImportKeyMaterial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SymmetricKeyService_ImportKeyMaterial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SymmetricKeyServiceServer).ImportKeyMaterial(ctx, req.(*ImportSymmetricKeyKeyMaterialRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SymmetricKeyService_DestroyImportedKeyMaterial_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DestroySymmetricKeyImportedKeyMaterialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SymmetricKeyServiceServer).DestroyImportedKeyMaterial(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SymmetricKeyService_DestroyImportedKeyMaterial_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SymmetricKeyServiceServer).DestroyImportedKeyMaterial(ctx, req.(*DestroySymmetricKeyImportedKeyMaterialRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -393,6 +512,18 @@ var SymmetricKeyService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Rotate",
 			Handler:    _SymmetricKeyService_Rotate_Handler,
+		},
+		{
+			MethodName: "IssueImportParameters",
+			Handler:    _SymmetricKeyService_IssueImportParameters_Handler,
+		},
+		{
+			MethodName: "ImportKeyMaterial",
+			Handler:    _SymmetricKeyService_ImportKeyMaterial_Handler,
+		},
+		{
+			MethodName: "DestroyImportedKeyMaterial",
+			Handler:    _SymmetricKeyService_DestroyImportedKeyMaterial_Handler,
 		},
 		{
 			MethodName: "Get",

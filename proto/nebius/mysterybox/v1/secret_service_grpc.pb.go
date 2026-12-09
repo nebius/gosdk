@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-grpc v1.3.0
 // - protoc             v6.33.6
-// source: nebius/mysterybox/v1/secret_service.proto
+// nebius/mysterybox/v1/secret_service.proto is a deprecated file.
 
 package v1
 
@@ -32,6 +32,8 @@ const (
 // SecretServiceClient is the client API for SecretService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+//
+// Deprecated: Do not use.
 type SecretServiceClient interface {
 	// Creates a new secret in the specified container.
 	Create(ctx context.Context, in *CreateSecretRequest, opts ...grpc.CallOption) (*v1.Operation, error)
@@ -53,6 +55,7 @@ type secretServiceClient struct {
 	cc grpc.ClientConnInterface
 }
 
+// Deprecated: Do not use.
 func NewSecretServiceClient(cc grpc.ClientConnInterface) SecretServiceClient {
 	return &secretServiceClient{cc}
 }
@@ -123,6 +126,8 @@ func (c *secretServiceClient) Undelete(ctx context.Context, in *UndeleteSecretRe
 // SecretServiceServer is the server API for SecretService service.
 // All implementations should embed UnimplementedSecretServiceServer
 // for forward compatibility
+//
+// Deprecated: Do not use.
 type SecretServiceServer interface {
 	// Creates a new secret in the specified container.
 	Create(context.Context, *CreateSecretRequest) (*v1.Operation, error)
@@ -173,6 +178,7 @@ type UnsafeSecretServiceServer interface {
 	mustEmbedUnimplementedSecretServiceServer()
 }
 
+// Deprecated: Do not use.
 func RegisterSecretServiceServer(s grpc.ServiceRegistrar, srv SecretServiceServer) {
 	s.RegisterService(&SecretService_ServiceDesc, srv)
 }

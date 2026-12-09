@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v6.33.6
-// source: nebius/mysterybox/v1/payload_service.proto
+// nebius/mysterybox/v1/payload_service.proto is a deprecated file.
 
 package v1
 
@@ -23,10 +23,14 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/payload_service.proto is marked as deprecated.
 type GetPayloadRequest struct {
-	state    protoimpl.MessageState `protogen:"open.v1"`
-	SecretId string                 `protobuf:"bytes,1,opt,name=secret_id,json=secretId,proto3" json:"secret_id,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Deprecated: The entire proto file nebius/mysterybox/v1/payload_service.proto is marked as deprecated.
+	SecretId string `protobuf:"bytes,1,opt,name=secret_id,json=secretId,proto3" json:"secret_id,omitempty"`
 	// Desired version of the secret. If not provided, the primary version of the secret will be returned.
+	//
+	// Deprecated: The entire proto file nebius/mysterybox/v1/payload_service.proto is marked as deprecated.
 	VersionId     string `protobuf:"bytes,2,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -62,6 +66,7 @@ func (*GetPayloadRequest) Descriptor() ([]byte, []int) {
 	return file_nebius_mysterybox_v1_payload_service_proto_rawDescGZIP(), []int{0}
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/payload_service.proto is marked as deprecated.
 func (x *GetPayloadRequest) GetSecretId() string {
 	if x != nil {
 		return x.SecretId
@@ -69,6 +74,7 @@ func (x *GetPayloadRequest) GetSecretId() string {
 	return ""
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/payload_service.proto is marked as deprecated.
 func (x *GetPayloadRequest) GetVersionId() string {
 	if x != nil {
 		return x.VersionId
@@ -76,12 +82,18 @@ func (x *GetPayloadRequest) GetVersionId() string {
 	return ""
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/payload_service.proto is marked as deprecated.
 type GetPayloadByKeyRequest struct {
-	state    protoimpl.MessageState `protogen:"open.v1"`
-	SecretId string                 `protobuf:"bytes,1,opt,name=secret_id,json=secretId,proto3" json:"secret_id,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Deprecated: The entire proto file nebius/mysterybox/v1/payload_service.proto is marked as deprecated.
+	SecretId string `protobuf:"bytes,1,opt,name=secret_id,json=secretId,proto3" json:"secret_id,omitempty"`
 	// Desired version of the secret. If not provided, the primary version of the secret will be returned.
+	//
+	// Deprecated: The entire proto file nebius/mysterybox/v1/payload_service.proto is marked as deprecated.
 	VersionId string `protobuf:"bytes,2,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
 	// Payload's key to be retrieved.
+	//
+	// Deprecated: The entire proto file nebius/mysterybox/v1/payload_service.proto is marked as deprecated.
 	Key           string `protobuf:"bytes,3,opt,name=key,proto3" json:"key,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -117,6 +129,7 @@ func (*GetPayloadByKeyRequest) Descriptor() ([]byte, []int) {
 	return file_nebius_mysterybox_v1_payload_service_proto_rawDescGZIP(), []int{1}
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/payload_service.proto is marked as deprecated.
 func (x *GetPayloadByKeyRequest) GetSecretId() string {
 	if x != nil {
 		return x.SecretId
@@ -124,6 +137,7 @@ func (x *GetPayloadByKeyRequest) GetSecretId() string {
 	return ""
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/payload_service.proto is marked as deprecated.
 func (x *GetPayloadByKeyRequest) GetVersionId() string {
 	if x != nil {
 		return x.VersionId
@@ -131,6 +145,7 @@ func (x *GetPayloadByKeyRequest) GetVersionId() string {
 	return ""
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/payload_service.proto is marked as deprecated.
 func (x *GetPayloadByKeyRequest) GetKey() string {
 	if x != nil {
 		return x.Key
@@ -138,10 +153,14 @@ func (x *GetPayloadByKeyRequest) GetKey() string {
 	return ""
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/payload_service.proto is marked as deprecated.
 type SecretPayload struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Secret's version related to returned payload.
-	VersionId     string     `protobuf:"bytes,1,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
+	//
+	// Deprecated: The entire proto file nebius/mysterybox/v1/payload_service.proto is marked as deprecated.
+	VersionId string `protobuf:"bytes,1,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
+	// Deprecated: The entire proto file nebius/mysterybox/v1/payload_service.proto is marked as deprecated.
 	Data          []*Payload `protobuf:"bytes,2,rep,name=data,proto3" json:"data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -177,6 +196,7 @@ func (*SecretPayload) Descriptor() ([]byte, []int) {
 	return file_nebius_mysterybox_v1_payload_service_proto_rawDescGZIP(), []int{2}
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/payload_service.proto is marked as deprecated.
 func (x *SecretPayload) GetVersionId() string {
 	if x != nil {
 		return x.VersionId
@@ -184,6 +204,7 @@ func (x *SecretPayload) GetVersionId() string {
 	return ""
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/payload_service.proto is marked as deprecated.
 func (x *SecretPayload) GetData() []*Payload {
 	if x != nil {
 		return x.Data
@@ -191,10 +212,14 @@ func (x *SecretPayload) GetData() []*Payload {
 	return nil
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/payload_service.proto is marked as deprecated.
 type SecretPayloadEntry struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Secret's version related to returned payload.
-	VersionId     string   `protobuf:"bytes,1,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
+	//
+	// Deprecated: The entire proto file nebius/mysterybox/v1/payload_service.proto is marked as deprecated.
+	VersionId string `protobuf:"bytes,1,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
+	// Deprecated: The entire proto file nebius/mysterybox/v1/payload_service.proto is marked as deprecated.
 	Data          *Payload `protobuf:"bytes,2,opt,name=data,proto3" json:"data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -230,6 +255,7 @@ func (*SecretPayloadEntry) Descriptor() ([]byte, []int) {
 	return file_nebius_mysterybox_v1_payload_service_proto_rawDescGZIP(), []int{3}
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/payload_service.proto is marked as deprecated.
 func (x *SecretPayloadEntry) GetVersionId() string {
 	if x != nil {
 		return x.VersionId
@@ -237,6 +263,7 @@ func (x *SecretPayloadEntry) GetVersionId() string {
 	return ""
 }
 
+// Deprecated: The entire proto file nebius/mysterybox/v1/payload_service.proto is marked as deprecated.
 func (x *SecretPayloadEntry) GetData() *Payload {
 	if x != nil {
 		return x.Data
@@ -265,11 +292,11 @@ const file_nebius_mysterybox_v1_payload_service_proto_rawDesc = "" +
 	"\x12SecretPayloadEntry\x12\x1d\n" +
 	"\n" +
 	"version_id\x18\x01 \x01(\tR\tversionId\x121\n" +
-	"\x04data\x18\x02 \x01(\v2\x1d.nebius.mysterybox.v1.PayloadR\x04data2\xdc\x01\n" +
+	"\x04data\x18\x02 \x01(\v2\x1d.nebius.mysterybox.v1.PayloadR\x04data2\x8a\x03\n" +
 	"\x0ePayloadService\x12S\n" +
 	"\x03Get\x12'.nebius.mysterybox.v1.GetPayloadRequest\x1a#.nebius.mysterybox.v1.SecretPayload\x12b\n" +
-	"\bGetByKey\x12,.nebius.mysterybox.v1.GetPayloadByKeyRequest\x1a(.nebius.mysterybox.v1.SecretPayloadEntry\x1a\x11\xbaJ\x0edpl.mysteryboxBh\n" +
-	"\x1bai.nebius.pub.mysterybox.v1B\x13PayloadServiceProtoP\x01Z2github.com/nebius/gosdk/proto/nebius/mysterybox/v1b\x06proto3"
+	"\bGetByKey\x12,.nebius.mysterybox.v1.GetPayloadByKeyRequest\x1a(.nebius.mysterybox.v1.SecretPayloadEntry\x1a\xbe\x01\xbaJ\x0edpl.mysterybox\xd2J\xa6\x01\x12`The MysteryBox v1 API is deprecated. Use the SecretStash v1 API to access your existing secrets.\x1aBUse the 'secretstash v1' commands to access your existing secrets.\x88\x02\x01B\x95\x02\xd2J\xa6\x01\x12`The MysteryBox v1 API is deprecated. Use the SecretStash v1 API to access your existing secrets.\x1aBUse the 'secretstash v1' commands to access your existing secrets.\n" +
+	"\x1bai.nebius.pub.mysterybox.v1B\x13PayloadServiceProtoP\x01Z2github.com/nebius/gosdk/proto/nebius/mysterybox/v1\xb8\x01\x01b\x06proto3"
 
 var (
 	file_nebius_mysterybox_v1_payload_service_proto_rawDescOnce sync.Once

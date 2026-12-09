@@ -111,6 +111,7 @@ func sdkKeepaliveEnvTestCases() map[string]sdkKeepaliveEnvTestCase {
 
 func newExplicitSDK(opts ...gosdk.Option) (*gosdk.SDK, error) {
 	baseOpts := []gosdk.Option{
+		gosdk.WithUserAgentPrefix("gosdk-test"),
 		gosdk.WithExplicitInit(true),
 		gosdk.WithDomain("api.example.test:443"),
 		gosdk.WithCredentials(gosdk.IAMToken("test-token")),

@@ -29,6 +29,9 @@ const AsymmetricKeyServiceID conn.ServiceID = "nebius.kms.v1.AsymmetricKeyServic
 type AsymmetricKeyService interface {
 	Create(context.Context, *v1.CreateAsymmetricKeyRequest, ...grpc.CallOption) (operations.Operation, error)
 	Update(context.Context, *v1.UpdateAsymmetricKeyRequest, ...grpc.CallOption) (operations.Operation, error)
+	IssueImportParameters(context.Context, *v1.IssueAsymmetricKeyImportParametersRequest, ...grpc.CallOption) (*v1.IssueImportParametersResponse, error)
+	ImportKeyMaterial(context.Context, *v1.ImportAsymmetricKeyKeyMaterialRequest, ...grpc.CallOption) (operations.Operation, error)
+	DestroyImportedKeyMaterial(context.Context, *v1.DestroyAsymmetricKeyImportedKeyMaterialRequest, ...grpc.CallOption) (operations.Operation, error)
 	Get(context.Context, *v1.GetAsymmetricKeyRequest, ...grpc.CallOption) (*v1.AsymmetricKey, error)
 	GetByName(context.Context, *v1.GetAsymmetricKeyByNameRequest, ...grpc.CallOption) (*v1.AsymmetricKey, error)
 	List(context.Context, *v1.ListAsymmetricKeysRequest, ...grpc.CallOption) (*v1.ListAsymmetricKeysResponse, error)
@@ -108,6 +111,59 @@ func (s asymmetricKeyService) Update(ctx context.Context, request *v1.UpdateAsym
 		return nil, err
 	}
 	op, err := v1.NewAsymmetricKeyServiceClient(con).Update(ctx, request, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return operations.New(op, v11.NewOperationServiceClient(con))
+}
+
+func (s asymmetricKeyService) IssueImportParameters(ctx context.Context, request *v1.IssueAsymmetricKeyImportParametersRequest, opts ...grpc.CallOption) (
+	*v1.IssueImportParametersResponse,
+	error,
+) {
+	address, err := s.sdk.Resolve(ctx, AsymmetricKeyServiceID)
+	if err != nil {
+		return nil, err
+	}
+	con, err := s.sdk.Dial(ctx, address)
+	if err != nil {
+		return nil, err
+	}
+	return v1.NewAsymmetricKeyServiceClient(con).IssueImportParameters(ctx, request, opts...)
+}
+
+func (s asymmetricKeyService) ImportKeyMaterial(ctx context.Context, request *v1.ImportAsymmetricKeyKeyMaterialRequest, opts ...grpc.CallOption) (
+	operations.Operation,
+	error,
+) {
+	address, err := s.sdk.Resolve(ctx, AsymmetricKeyServiceID)
+	if err != nil {
+		return nil, err
+	}
+	con, err := s.sdk.Dial(ctx, address)
+	if err != nil {
+		return nil, err
+	}
+	op, err := v1.NewAsymmetricKeyServiceClient(con).ImportKeyMaterial(ctx, request, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return operations.New(op, v11.NewOperationServiceClient(con))
+}
+
+func (s asymmetricKeyService) DestroyImportedKeyMaterial(ctx context.Context, request *v1.DestroyAsymmetricKeyImportedKeyMaterialRequest, opts ...grpc.CallOption) (
+	operations.Operation,
+	error,
+) {
+	address, err := s.sdk.Resolve(ctx, AsymmetricKeyServiceID)
+	if err != nil {
+		return nil, err
+	}
+	con, err := s.sdk.Dial(ctx, address)
+	if err != nil {
+		return nil, err
+	}
+	op, err := v1.NewAsymmetricKeyServiceClient(con).DestroyImportedKeyMaterial(ctx, request, opts...)
 	if err != nil {
 		return nil, err
 	}

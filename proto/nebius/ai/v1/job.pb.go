@@ -632,7 +632,11 @@ type JobStatus struct {
 	// Time when the job workload started.
 	StartedAt *timestamppb.Timestamp `protobuf:"bytes,22,opt,name=started_at,json=startedAt,proto3" json:"started_at,omitempty"`
 	// Time when the job workload finished.
-	FinishedAt    *timestamppb.Timestamp `protobuf:"bytes,23,opt,name=finished_at,json=finishedAt,proto3" json:"finished_at,omitempty"`
+	FinishedAt *timestamppb.Timestamp `protobuf:"bytes,23,opt,name=finished_at,json=finishedAt,proto3" json:"finished_at,omitempty"`
+	// Exit code of the job container in a terminal job state.
+	// Zero means the container exited successfully.
+	// The field is absent if the service has no recorded exit code.
+	ExitCode      *int64 `protobuf:"varint,25,opt,name=exit_code,json=exitCode,proto3,oneof" json:"exit_code,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -714,6 +718,13 @@ func (x *JobStatus) GetFinishedAt() *timestamppb.Timestamp {
 		return x.FinishedAt
 	}
 	return nil
+}
+
+func (x *JobStatus) GetExitCode() int64 {
+	if x != nil && x.ExitCode != nil {
+		return *x.ExitCode
+	}
+	return 0
 }
 
 // Job state details.
@@ -1669,7 +1680,7 @@ const file_nebius_ai_v1_job_proto_rawDesc = "" +
 	"version_id\x18\x02 \x01(\tB\r\xe2J\n" +
 	"\n" +
 	"\bmbsecverR\tversionId:h\xbaHe\x1ac\n" +
-	"\x1bhardware_selector_exclusive\x12\x18Select either gpu or cpu\x1a*size(this.gpu) == 0 || size(this.cpu) == 0\"\xc7\x04\n" +
+	"\x1bhardware_selector_exclusive\x12\x18Select either gpu or cpu\x1a*size(this.gpu) == 0 || size(this.cpu) == 0\"\xf7\x04\n" +
 	"\tJobStatus\x12+\n" +
 	"\x11private_endpoints\x18\x01 \x03(\tR\x10privateEndpoints\x12)\n" +
 	"\x10public_endpoints\x18\x02 \x03(\tR\x0fpublicEndpoints\x12=\n" +
@@ -1680,7 +1691,8 @@ const file_nebius_ai_v1_job_proto_rawDesc = "" +
 	"\n" +
 	"started_at\x18\x16 \x01(\v2\x1a.google.protobuf.TimestampR\tstartedAt\x12;\n" +
 	"\vfinished_at\x18\x17 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"finishedAt\"\xb1\x01\n" +
+	"finishedAt\x12 \n" +
+	"\texit_code\x18\x19 \x01(\x03H\x00R\bexitCode\x88\x01\x01\"\xb1\x01\n" +
 	"\x05State\x12\x15\n" +
 	"\x11STATE_UNSPECIFIED\x10\x00\x12\x10\n" +
 	"\fPROVISIONING\x10\x01\x12\f\n" +
@@ -1695,7 +1707,9 @@ const file_nebius_ai_v1_job_proto_rawDesc = "" +
 	"\tCANCELLED\x10\b\x12\t\n" +
 	"\x05ERROR\x10\t\x12\x11\n" +
 	"\rIMAGE_PULLING\x10\n" +
-	"\"\x8c\x01\n" +
+	"B\f\n" +
+	"\n" +
+	"_exit_code\"\x8c\x01\n" +
 	"\x0fJobStateDetails\x12\x1a\n" +
 	"\x04code\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04code\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12C\n" +
@@ -1810,6 +1824,7 @@ func file_nebius_ai_v1_job_proto_init() {
 		return
 	}
 	file_nebius_ai_v1_pricing_proto_init()
+	file_nebius_ai_v1_job_proto_msgTypes[2].OneofWrappers = []any{}
 	file_nebius_ai_v1_job_proto_msgTypes[7].OneofWrappers = []any{
 		(*JobSpec_VolumeMount_S3Config_)(nil),
 	}

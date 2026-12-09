@@ -2,6 +2,12 @@
 
 package v1
 
+import (
+	proto "google.golang.org/protobuf/proto"
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+	slog "log/slog"
+)
+
 // func (x *CreateAsymmetricKeyRequest) Sanitize()            // is not generated as no sensitive fields found
 // func (x *CreateAsymmetricKeyRequest) LogValue() slog.Value // is not generated as no sensitive fields found
 
@@ -19,6 +25,57 @@ package v1
 
 // func (x *ListAsymmetricKeysResponse) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListAsymmetricKeysResponse) LogValue() slog.Value // is not generated as no sensitive fields found
+
+// func (x *IssueAsymmetricKeyImportParametersRequest) Sanitize()            // is not generated as no sensitive fields found
+// func (x *IssueAsymmetricKeyImportParametersRequest) LogValue() slog.Value // is not generated as no sensitive fields found
+
+// Sanitize mutates [ImportAsymmetricKeyKeyMaterialRequest] to remove/mask all sensitive values.
+// Sensitive fields are marked with [(nebius.sensitive) = true].
+func (x *ImportAsymmetricKeyKeyMaterialRequest) Sanitize() {
+	if x == nil {
+		return
+	}
+	x.ImportToken = []byte("**HIDDEN**")
+	x.WrappedKeyMaterial = []byte("**HIDDEN**")
+}
+
+// LogValue implements [slog.LogValuer] interface. It returns sanitized copy of [ImportAsymmetricKeyKeyMaterialRequest].
+// Properly implemented [slog.Handler] must call LogValue, so sensitive values are not logged.
+// Sensitive strings and bytes are masked with "**HIDDEN**", other sensitive fields are omitted.
+//
+// Returning value has kind [slog.KindAny]. To extract [proto.Message], use the following code:
+//
+//	var original *ImportAsymmetricKeyKeyMaterialRequest
+//	sanitized := original.LogValue().Any().(proto.Message)
+//
+// If you need to extract [ImportAsymmetricKeyKeyMaterialRequest], use the following code:
+//
+//	var original *ImportAsymmetricKeyKeyMaterialRequest
+//	sanitized := original.LogValue().Any().(proto.Message).ProtoReflect().Interface().(*ImportAsymmetricKeyKeyMaterialRequest)
+func (x *ImportAsymmetricKeyKeyMaterialRequest) LogValue() slog.Value {
+	if x == nil {
+		return slog.AnyValue(x)
+	}
+	c := proto.Clone(x).(*ImportAsymmetricKeyKeyMaterialRequest) // TODO: generate static cloner without protoreflect
+	c.Sanitize()
+	return slog.AnyValue((*wrapperImportAsymmetricKeyKeyMaterialRequest)(c))
+}
+
+// wrapperImportAsymmetricKeyKeyMaterialRequest is used to return [ImportAsymmetricKeyKeyMaterialRequest] not implementing [slog.LogValuer] to avoid recursion while resolving.
+type wrapperImportAsymmetricKeyKeyMaterialRequest ImportAsymmetricKeyKeyMaterialRequest
+
+func (w *wrapperImportAsymmetricKeyKeyMaterialRequest) String() string {
+	return (*ImportAsymmetricKeyKeyMaterialRequest)(w).String()
+}
+
+func (*wrapperImportAsymmetricKeyKeyMaterialRequest) ProtoMessage() {}
+
+func (w *wrapperImportAsymmetricKeyKeyMaterialRequest) ProtoReflect() protoreflect.Message {
+	return (*ImportAsymmetricKeyKeyMaterialRequest)(w).ProtoReflect()
+}
+
+// func (x *DestroyAsymmetricKeyImportedKeyMaterialRequest) Sanitize()            // is not generated as no sensitive fields found
+// func (x *DestroyAsymmetricKeyImportedKeyMaterialRequest) LogValue() slog.Value // is not generated as no sensitive fields found
 
 // func (x *DeleteAsymmetricKeyRequest) Sanitize()            // is not generated as no sensitive fields found
 // func (x *DeleteAsymmetricKeyRequest) LogValue() slog.Value // is not generated as no sensitive fields found
