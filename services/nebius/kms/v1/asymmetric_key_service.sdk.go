@@ -36,6 +36,7 @@ type AsymmetricKeyService interface {
 	GetByName(context.Context, *v1.GetAsymmetricKeyByNameRequest, ...grpc.CallOption) (*v1.AsymmetricKey, error)
 	List(context.Context, *v1.ListAsymmetricKeysRequest, ...grpc.CallOption) (*v1.ListAsymmetricKeysResponse, error)
 	Filter(context.Context, *v1.ListAsymmetricKeysRequest, ...grpc.CallOption) iter.Seq2[*v1.AsymmetricKey, error]
+	ListAggregated(context.Context, *v1.ListAggregatedAsymmetricKeysRequest, ...grpc.CallOption) (*v1.ListAsymmetricKeysResponse, error)
 	Delete(context.Context, *v1.DeleteAsymmetricKeyRequest, ...grpc.CallOption) (operations.Operation, error)
 	UpdateDeletionDelay(context.Context, *v1.UpdateAsymmetricKeyDeletionDelayRequest, ...grpc.CallOption) (operations.Operation, error)
 	Undelete(context.Context, *v1.UndeleteAsymmetricKeyRequest, ...grpc.CallOption) (operations.Operation, error)
@@ -266,6 +267,35 @@ func (s asymmetricKeyService) Filter(ctx context.Context, request *v1.ListAsymme
 			req.PageToken = res.GetNextPageToken()
 		}
 	}
+}
+
+func (s asymmetricKeyService) ListAggregated(ctx context.Context, request *v1.ListAggregatedAsymmetricKeysRequest, opts ...grpc.CallOption) (
+	*v1.ListAsymmetricKeysResponse,
+	error,
+) {
+	if request.GetParentId() == "" {
+		if parentID := s.sdk.ParentID(); parentID != "" {
+			if check_nid.IsNIDAllowedForAutoFill(parentID, []string{"project"}) {
+				request.ParentId = parentID
+			}
+		}
+		if request.GetParentId() == "" {
+			if tenantID := s.sdk.TenantID(); tenantID != "" {
+				if check_nid.IsNIDAllowedForAutoFill(tenantID, []string{"project"}) {
+					request.ParentId = tenantID
+				}
+			}
+		}
+	}
+	address, err := s.sdk.Resolve(ctx, AsymmetricKeyServiceID)
+	if err != nil {
+		return nil, err
+	}
+	con, err := s.sdk.Dial(ctx, address)
+	if err != nil {
+		return nil, err
+	}
+	return v1.NewAsymmetricKeyServiceClient(con).ListAggregated(ctx, request, opts...)
 }
 
 func (s asymmetricKeyService) Delete(ctx context.Context, request *v1.DeleteAsymmetricKeyRequest, opts ...grpc.CallOption) (

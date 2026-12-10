@@ -395,6 +395,50 @@ func (c *MockImageServiceListCall) DoAndReturn(f func(context.Context, *v10.List
 	return c
 }
 
+// ListAggregated mocks base method.
+func (m *MockImageService) ListAggregated(arg0 context.Context, arg1 *v10.ListAggregatedImagesRequest, arg2 ...grpc.CallOption) (*v10.ListImagesResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{arg0, arg1}
+	for _, a := range arg2 {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "ListAggregated", varargs...)
+	ret0, _ := ret[0].(*v10.ListImagesResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListAggregated indicates an expected call of ListAggregated.
+func (mr *MockImageServiceMockRecorder) ListAggregated(arg0, arg1 any, arg2 ...any) *MockImageServiceListAggregatedCall {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{arg0, arg1}, arg2...)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListAggregated", reflect.TypeOf((*MockImageService)(nil).ListAggregated), varargs...)
+	return &MockImageServiceListAggregatedCall{Call: call}
+}
+
+// MockImageServiceListAggregatedCall wrap *gomock.Call
+type MockImageServiceListAggregatedCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockImageServiceListAggregatedCall) Return(arg0 *v10.ListImagesResponse, arg1 error) *MockImageServiceListAggregatedCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockImageServiceListAggregatedCall) Do(f func(context.Context, *v10.ListAggregatedImagesRequest, ...grpc.CallOption) (*v10.ListImagesResponse, error)) *MockImageServiceListAggregatedCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockImageServiceListAggregatedCall) DoAndReturn(f func(context.Context, *v10.ListAggregatedImagesRequest, ...grpc.CallOption) (*v10.ListImagesResponse, error)) *MockImageServiceListAggregatedCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
 // ListOperations mocks base method.
 func (m *MockImageService) ListOperations(arg0 context.Context, arg1 *v1.ListOperationsRequest, arg2 ...grpc.CallOption) (*v1.ListOperationsResponse, error) {
 	m.ctrl.T.Helper()

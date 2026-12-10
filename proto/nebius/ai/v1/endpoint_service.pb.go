@@ -126,9 +126,12 @@ func (x *GetEndpointRequest) GetView() GetEndpointRequest_View {
 }
 
 type GetEndpointByNameRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ParentId      string                 `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	ParentId string                 `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	Name     string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// Region in which to search for the resource, such as `eu-north1` or `us-central1`.
+	// If omitted, the project's region is used.
+	Region        string `protobuf:"bytes,3,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -177,11 +180,21 @@ func (x *GetEndpointByNameRequest) GetName() string {
 	return ""
 }
 
+func (x *GetEndpointByNameRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
 type ListEndpointsRequest struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	ParentId  string                 `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
 	PageSize  int64                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	PageToken string                 `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// Region in which to list endpoints, such as `eu-north1` or `us-central1`.
+	// If omitted, the project's region is used.
+	Region string `protobuf:"bytes,4,opt,name=region,proto3" json:"region,omitempty"`
 	// Filters results by exact, case-sensitive metadata.name equality. For example: metadata.name = "training".
 	// The name is a JSON string. Escape double quotes and backslashes with a backslash. Other expressions are invalid.
 	// Results can contain multiple resources with the same name.
@@ -242,7 +255,86 @@ func (x *ListEndpointsRequest) GetPageToken() string {
 	return ""
 }
 
+func (x *ListEndpointsRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
 func (x *ListEndpointsRequest) GetFilter() string {
+	if x != nil {
+		return x.Filter
+	}
+	return ""
+}
+
+type ListAggregatedEndpointsRequest struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	ParentId  string                 `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	PageSize  int64                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken string                 `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// Filters results by exact, case-sensitive metadata.name equality. For example: metadata.name = "training".
+	// The name is a JSON string. Escape double quotes and backslashes with a backslash. Other expressions are invalid.
+	// Results can contain multiple resources with the same name.
+	// Keep the filter unchanged across pages.
+	Filter        string `protobuf:"bytes,4,opt,name=filter,proto3" json:"filter,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListAggregatedEndpointsRequest) Reset() {
+	*x = ListAggregatedEndpointsRequest{}
+	mi := &file_nebius_ai_v1_endpoint_service_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAggregatedEndpointsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAggregatedEndpointsRequest) ProtoMessage() {}
+
+func (x *ListAggregatedEndpointsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_ai_v1_endpoint_service_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAggregatedEndpointsRequest.ProtoReflect.Descriptor instead.
+func (*ListAggregatedEndpointsRequest) Descriptor() ([]byte, []int) {
+	return file_nebius_ai_v1_endpoint_service_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *ListAggregatedEndpointsRequest) GetParentId() string {
+	if x != nil {
+		return x.ParentId
+	}
+	return ""
+}
+
+func (x *ListAggregatedEndpointsRequest) GetPageSize() int64 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListAggregatedEndpointsRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
+func (x *ListAggregatedEndpointsRequest) GetFilter() string {
 	if x != nil {
 		return x.Filter
 	}
@@ -261,7 +353,7 @@ type CreateEndpointRequest struct {
 
 func (x *CreateEndpointRequest) Reset() {
 	*x = CreateEndpointRequest{}
-	mi := &file_nebius_ai_v1_endpoint_service_proto_msgTypes[3]
+	mi := &file_nebius_ai_v1_endpoint_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -273,7 +365,7 @@ func (x *CreateEndpointRequest) String() string {
 func (*CreateEndpointRequest) ProtoMessage() {}
 
 func (x *CreateEndpointRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_ai_v1_endpoint_service_proto_msgTypes[3]
+	mi := &file_nebius_ai_v1_endpoint_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -286,7 +378,7 @@ func (x *CreateEndpointRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateEndpointRequest.ProtoReflect.Descriptor instead.
 func (*CreateEndpointRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_ai_v1_endpoint_service_proto_rawDescGZIP(), []int{3}
+	return file_nebius_ai_v1_endpoint_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *CreateEndpointRequest) GetMetadata() *v1.ResourceMetadata {
@@ -319,7 +411,7 @@ type DeleteEndpointRequest struct {
 
 func (x *DeleteEndpointRequest) Reset() {
 	*x = DeleteEndpointRequest{}
-	mi := &file_nebius_ai_v1_endpoint_service_proto_msgTypes[4]
+	mi := &file_nebius_ai_v1_endpoint_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -331,7 +423,7 @@ func (x *DeleteEndpointRequest) String() string {
 func (*DeleteEndpointRequest) ProtoMessage() {}
 
 func (x *DeleteEndpointRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_ai_v1_endpoint_service_proto_msgTypes[4]
+	mi := &file_nebius_ai_v1_endpoint_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -344,7 +436,7 @@ func (x *DeleteEndpointRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteEndpointRequest.ProtoReflect.Descriptor instead.
 func (*DeleteEndpointRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_ai_v1_endpoint_service_proto_rawDescGZIP(), []int{4}
+	return file_nebius_ai_v1_endpoint_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *DeleteEndpointRequest) GetId() string {
@@ -363,7 +455,7 @@ type StartEndpointRequest struct {
 
 func (x *StartEndpointRequest) Reset() {
 	*x = StartEndpointRequest{}
-	mi := &file_nebius_ai_v1_endpoint_service_proto_msgTypes[5]
+	mi := &file_nebius_ai_v1_endpoint_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -375,7 +467,7 @@ func (x *StartEndpointRequest) String() string {
 func (*StartEndpointRequest) ProtoMessage() {}
 
 func (x *StartEndpointRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_ai_v1_endpoint_service_proto_msgTypes[5]
+	mi := &file_nebius_ai_v1_endpoint_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -388,7 +480,7 @@ func (x *StartEndpointRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartEndpointRequest.ProtoReflect.Descriptor instead.
 func (*StartEndpointRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_ai_v1_endpoint_service_proto_rawDescGZIP(), []int{5}
+	return file_nebius_ai_v1_endpoint_service_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *StartEndpointRequest) GetId() string {
@@ -407,7 +499,7 @@ type RestartEndpointRequest struct {
 
 func (x *RestartEndpointRequest) Reset() {
 	*x = RestartEndpointRequest{}
-	mi := &file_nebius_ai_v1_endpoint_service_proto_msgTypes[6]
+	mi := &file_nebius_ai_v1_endpoint_service_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -419,7 +511,7 @@ func (x *RestartEndpointRequest) String() string {
 func (*RestartEndpointRequest) ProtoMessage() {}
 
 func (x *RestartEndpointRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_ai_v1_endpoint_service_proto_msgTypes[6]
+	mi := &file_nebius_ai_v1_endpoint_service_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -432,7 +524,7 @@ func (x *RestartEndpointRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestartEndpointRequest.ProtoReflect.Descriptor instead.
 func (*RestartEndpointRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_ai_v1_endpoint_service_proto_rawDescGZIP(), []int{6}
+	return file_nebius_ai_v1_endpoint_service_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *RestartEndpointRequest) GetId() string {
@@ -451,7 +543,7 @@ type StopEndpointRequest struct {
 
 func (x *StopEndpointRequest) Reset() {
 	*x = StopEndpointRequest{}
-	mi := &file_nebius_ai_v1_endpoint_service_proto_msgTypes[7]
+	mi := &file_nebius_ai_v1_endpoint_service_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -463,7 +555,7 @@ func (x *StopEndpointRequest) String() string {
 func (*StopEndpointRequest) ProtoMessage() {}
 
 func (x *StopEndpointRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_ai_v1_endpoint_service_proto_msgTypes[7]
+	mi := &file_nebius_ai_v1_endpoint_service_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -476,7 +568,7 @@ func (x *StopEndpointRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StopEndpointRequest.ProtoReflect.Descriptor instead.
 func (*StopEndpointRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_ai_v1_endpoint_service_proto_rawDescGZIP(), []int{7}
+	return file_nebius_ai_v1_endpoint_service_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *StopEndpointRequest) GetId() string {
@@ -496,7 +588,7 @@ type ListEndpointsResponse struct {
 
 func (x *ListEndpointsResponse) Reset() {
 	*x = ListEndpointsResponse{}
-	mi := &file_nebius_ai_v1_endpoint_service_proto_msgTypes[8]
+	mi := &file_nebius_ai_v1_endpoint_service_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -508,7 +600,7 @@ func (x *ListEndpointsResponse) String() string {
 func (*ListEndpointsResponse) ProtoMessage() {}
 
 func (x *ListEndpointsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_ai_v1_endpoint_service_proto_msgTypes[8]
+	mi := &file_nebius_ai_v1_endpoint_service_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -521,7 +613,7 @@ func (x *ListEndpointsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListEndpointsResponse.ProtoReflect.Descriptor instead.
 func (*ListEndpointsResponse) Descriptor() ([]byte, []int) {
-	return file_nebius_ai_v1_endpoint_service_proto_rawDescGZIP(), []int{8}
+	return file_nebius_ai_v1_endpoint_service_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ListEndpointsResponse) GetItems() []*Endpoint {
@@ -551,18 +643,27 @@ const file_nebius_ai_v1_endpoint_service_proto_rawDesc = "" +
 	"\x04View\x12\x14\n" +
 	"\x10VIEW_UNSPECIFIED\x10\x00\x12\n" +
 	"\n" +
-	"\x06SECRET\x10\x01\"g\n" +
+	"\x06SECRET\x10\x01\"\x7f\n" +
 	"\x18GetEndpointByNameRequest\x12/\n" +
 	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
 	"\aprojectR\bparentId\x12\x1a\n" +
-	"\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name\"\x9b\x01\n" +
+	"\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name\x12\x16\n" +
+	"\x06region\x18\x03 \x01(\tR\x06region\"\xb3\x01\n" +
 	"\x14ListEndpointsRequest\x12/\n" +
 	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
 	"\aprojectR\bparentId\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
 	"\n" +
 	"page_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n" +
-	"\x06filter\x18\x05 \x01(\tR\x06filter\"\xa4\x03\n" +
+	"\x06region\x18\x04 \x01(\tR\x06region\x12\x16\n" +
+	"\x06filter\x18\x05 \x01(\tR\x06filter\"\xa5\x01\n" +
+	"\x1eListAggregatedEndpointsRequest\x12/\n" +
+	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
+	"\aprojectR\bparentId\x12\x1b\n" +
+	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n" +
+	"\x06filter\x18\x04 \x01(\tR\x06filter\"\xa4\x03\n" +
 	"\x15CreateEndpointRequest\x12R\n" +
 	"\bmetadata\x18\x01 \x01(\v2\".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\aprojectR\bmetadata\x126\n" +
 	"\x04spec\x18\x02 \x01(\v2\x1a.nebius.ai.v1.EndpointSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12\x17\n" +
@@ -586,13 +687,14 @@ const file_nebius_ai_v1_endpoint_service_proto_rawDesc = "" +
 	"aiendpointR\x02id\"m\n" +
 	"\x15ListEndpointsResponse\x12,\n" +
 	"\x05items\x18\x01 \x03(\v2\x16.nebius.ai.v1.EndpointR\x05items\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xb3\x06\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\x98\a\n" +
 	"\x0fEndpointService\x12?\n" +
 	"\x03Get\x12 .nebius.ai.v1.GetEndpointRequest\x1a\x16.nebius.ai.v1.Endpoint\x12\x88\x02\n" +
 	"\tGetByName\x12&.nebius.ai.v1.GetEndpointByNameRequest\x1a\x16.nebius.ai.v1.Endpoint\"\xba\x01\xd2J\xb3\x01\n" +
 	"\n" +
 	"2027-02-01\x12\xa4\x01Use List with filter = 'metadata.name = \"name\"'. In the CLI, use list --filter. Matching is exact and case-sensitive; duplicate names can return multiple resources.\x88\x02\x01\x12O\n" +
-	"\x04List\x12\".nebius.ai.v1.ListEndpointsRequest\x1a#.nebius.ai.v1.ListEndpointsResponse\x12J\n" +
+	"\x04List\x12\".nebius.ai.v1.ListEndpointsRequest\x1a#.nebius.ai.v1.ListEndpointsResponse\x12c\n" +
+	"\x0eListAggregated\x12,.nebius.ai.v1.ListAggregatedEndpointsRequest\x1a#.nebius.ai.v1.ListEndpointsResponse\x12J\n" +
 	"\x06Create\x12#.nebius.ai.v1.CreateEndpointRequest\x1a\x1b.nebius.common.v1.Operation\x12J\n" +
 	"\x06Delete\x12#.nebius.ai.v1.DeleteEndpointRequest\x1a\x1b.nebius.common.v1.Operation\x12H\n" +
 	"\x05Start\x12\".nebius.ai.v1.StartEndpointRequest\x1a\x1b.nebius.common.v1.Operation\x12L\n" +
@@ -613,46 +715,49 @@ func file_nebius_ai_v1_endpoint_service_proto_rawDescGZIP() []byte {
 }
 
 var file_nebius_ai_v1_endpoint_service_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_nebius_ai_v1_endpoint_service_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
+var file_nebius_ai_v1_endpoint_service_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
 var file_nebius_ai_v1_endpoint_service_proto_goTypes = []any{
-	(GetEndpointRequest_View)(0),     // 0: nebius.ai.v1.GetEndpointRequest.View
-	(*GetEndpointRequest)(nil),       // 1: nebius.ai.v1.GetEndpointRequest
-	(*GetEndpointByNameRequest)(nil), // 2: nebius.ai.v1.GetEndpointByNameRequest
-	(*ListEndpointsRequest)(nil),     // 3: nebius.ai.v1.ListEndpointsRequest
-	(*CreateEndpointRequest)(nil),    // 4: nebius.ai.v1.CreateEndpointRequest
-	(*DeleteEndpointRequest)(nil),    // 5: nebius.ai.v1.DeleteEndpointRequest
-	(*StartEndpointRequest)(nil),     // 6: nebius.ai.v1.StartEndpointRequest
-	(*RestartEndpointRequest)(nil),   // 7: nebius.ai.v1.RestartEndpointRequest
-	(*StopEndpointRequest)(nil),      // 8: nebius.ai.v1.StopEndpointRequest
-	(*ListEndpointsResponse)(nil),    // 9: nebius.ai.v1.ListEndpointsResponse
-	(*v1.ResourceMetadata)(nil),      // 10: nebius.common.v1.ResourceMetadata
-	(*EndpointSpec)(nil),             // 11: nebius.ai.v1.EndpointSpec
-	(*Endpoint)(nil),                 // 12: nebius.ai.v1.Endpoint
-	(*v1.Operation)(nil),             // 13: nebius.common.v1.Operation
+	(GetEndpointRequest_View)(0),           // 0: nebius.ai.v1.GetEndpointRequest.View
+	(*GetEndpointRequest)(nil),             // 1: nebius.ai.v1.GetEndpointRequest
+	(*GetEndpointByNameRequest)(nil),       // 2: nebius.ai.v1.GetEndpointByNameRequest
+	(*ListEndpointsRequest)(nil),           // 3: nebius.ai.v1.ListEndpointsRequest
+	(*ListAggregatedEndpointsRequest)(nil), // 4: nebius.ai.v1.ListAggregatedEndpointsRequest
+	(*CreateEndpointRequest)(nil),          // 5: nebius.ai.v1.CreateEndpointRequest
+	(*DeleteEndpointRequest)(nil),          // 6: nebius.ai.v1.DeleteEndpointRequest
+	(*StartEndpointRequest)(nil),           // 7: nebius.ai.v1.StartEndpointRequest
+	(*RestartEndpointRequest)(nil),         // 8: nebius.ai.v1.RestartEndpointRequest
+	(*StopEndpointRequest)(nil),            // 9: nebius.ai.v1.StopEndpointRequest
+	(*ListEndpointsResponse)(nil),          // 10: nebius.ai.v1.ListEndpointsResponse
+	(*v1.ResourceMetadata)(nil),            // 11: nebius.common.v1.ResourceMetadata
+	(*EndpointSpec)(nil),                   // 12: nebius.ai.v1.EndpointSpec
+	(*Endpoint)(nil),                       // 13: nebius.ai.v1.Endpoint
+	(*v1.Operation)(nil),                   // 14: nebius.common.v1.Operation
 }
 var file_nebius_ai_v1_endpoint_service_proto_depIdxs = []int32{
 	0,  // 0: nebius.ai.v1.GetEndpointRequest.view:type_name -> nebius.ai.v1.GetEndpointRequest.View
-	10, // 1: nebius.ai.v1.CreateEndpointRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	11, // 2: nebius.ai.v1.CreateEndpointRequest.spec:type_name -> nebius.ai.v1.EndpointSpec
-	12, // 3: nebius.ai.v1.ListEndpointsResponse.items:type_name -> nebius.ai.v1.Endpoint
+	11, // 1: nebius.ai.v1.CreateEndpointRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	12, // 2: nebius.ai.v1.CreateEndpointRequest.spec:type_name -> nebius.ai.v1.EndpointSpec
+	13, // 3: nebius.ai.v1.ListEndpointsResponse.items:type_name -> nebius.ai.v1.Endpoint
 	1,  // 4: nebius.ai.v1.EndpointService.Get:input_type -> nebius.ai.v1.GetEndpointRequest
 	2,  // 5: nebius.ai.v1.EndpointService.GetByName:input_type -> nebius.ai.v1.GetEndpointByNameRequest
 	3,  // 6: nebius.ai.v1.EndpointService.List:input_type -> nebius.ai.v1.ListEndpointsRequest
-	4,  // 7: nebius.ai.v1.EndpointService.Create:input_type -> nebius.ai.v1.CreateEndpointRequest
-	5,  // 8: nebius.ai.v1.EndpointService.Delete:input_type -> nebius.ai.v1.DeleteEndpointRequest
-	6,  // 9: nebius.ai.v1.EndpointService.Start:input_type -> nebius.ai.v1.StartEndpointRequest
-	7,  // 10: nebius.ai.v1.EndpointService.Restart:input_type -> nebius.ai.v1.RestartEndpointRequest
-	8,  // 11: nebius.ai.v1.EndpointService.Stop:input_type -> nebius.ai.v1.StopEndpointRequest
-	12, // 12: nebius.ai.v1.EndpointService.Get:output_type -> nebius.ai.v1.Endpoint
-	12, // 13: nebius.ai.v1.EndpointService.GetByName:output_type -> nebius.ai.v1.Endpoint
-	9,  // 14: nebius.ai.v1.EndpointService.List:output_type -> nebius.ai.v1.ListEndpointsResponse
-	13, // 15: nebius.ai.v1.EndpointService.Create:output_type -> nebius.common.v1.Operation
-	13, // 16: nebius.ai.v1.EndpointService.Delete:output_type -> nebius.common.v1.Operation
-	13, // 17: nebius.ai.v1.EndpointService.Start:output_type -> nebius.common.v1.Operation
-	13, // 18: nebius.ai.v1.EndpointService.Restart:output_type -> nebius.common.v1.Operation
-	13, // 19: nebius.ai.v1.EndpointService.Stop:output_type -> nebius.common.v1.Operation
-	12, // [12:20] is the sub-list for method output_type
-	4,  // [4:12] is the sub-list for method input_type
+	4,  // 7: nebius.ai.v1.EndpointService.ListAggregated:input_type -> nebius.ai.v1.ListAggregatedEndpointsRequest
+	5,  // 8: nebius.ai.v1.EndpointService.Create:input_type -> nebius.ai.v1.CreateEndpointRequest
+	6,  // 9: nebius.ai.v1.EndpointService.Delete:input_type -> nebius.ai.v1.DeleteEndpointRequest
+	7,  // 10: nebius.ai.v1.EndpointService.Start:input_type -> nebius.ai.v1.StartEndpointRequest
+	8,  // 11: nebius.ai.v1.EndpointService.Restart:input_type -> nebius.ai.v1.RestartEndpointRequest
+	9,  // 12: nebius.ai.v1.EndpointService.Stop:input_type -> nebius.ai.v1.StopEndpointRequest
+	13, // 13: nebius.ai.v1.EndpointService.Get:output_type -> nebius.ai.v1.Endpoint
+	13, // 14: nebius.ai.v1.EndpointService.GetByName:output_type -> nebius.ai.v1.Endpoint
+	10, // 15: nebius.ai.v1.EndpointService.List:output_type -> nebius.ai.v1.ListEndpointsResponse
+	10, // 16: nebius.ai.v1.EndpointService.ListAggregated:output_type -> nebius.ai.v1.ListEndpointsResponse
+	14, // 17: nebius.ai.v1.EndpointService.Create:output_type -> nebius.common.v1.Operation
+	14, // 18: nebius.ai.v1.EndpointService.Delete:output_type -> nebius.common.v1.Operation
+	14, // 19: nebius.ai.v1.EndpointService.Start:output_type -> nebius.common.v1.Operation
+	14, // 20: nebius.ai.v1.EndpointService.Restart:output_type -> nebius.common.v1.Operation
+	14, // 21: nebius.ai.v1.EndpointService.Stop:output_type -> nebius.common.v1.Operation
+	13, // [13:22] is the sub-list for method output_type
+	4,  // [4:13] is the sub-list for method input_type
 	4,  // [4:4] is the sub-list for extension type_name
 	4,  // [4:4] is the sub-list for extension extendee
 	0,  // [0:4] is the sub-list for field type_name
@@ -670,7 +775,7 @@ func file_nebius_ai_v1_endpoint_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nebius_ai_v1_endpoint_service_proto_rawDesc), len(file_nebius_ai_v1_endpoint_service_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   9,
+			NumMessages:   10,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

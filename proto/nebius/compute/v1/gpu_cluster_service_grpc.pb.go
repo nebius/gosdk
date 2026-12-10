@@ -23,6 +23,7 @@ const (
 	GpuClusterService_Get_FullMethodName                    = "/nebius.compute.v1.GpuClusterService/Get"
 	GpuClusterService_GetByName_FullMethodName              = "/nebius.compute.v1.GpuClusterService/GetByName"
 	GpuClusterService_List_FullMethodName                   = "/nebius.compute.v1.GpuClusterService/List"
+	GpuClusterService_ListAggregated_FullMethodName         = "/nebius.compute.v1.GpuClusterService/ListAggregated"
 	GpuClusterService_Create_FullMethodName                 = "/nebius.compute.v1.GpuClusterService/Create"
 	GpuClusterService_Update_FullMethodName                 = "/nebius.compute.v1.GpuClusterService/Update"
 	GpuClusterService_Delete_FullMethodName                 = "/nebius.compute.v1.GpuClusterService/Delete"
@@ -39,6 +40,8 @@ type GpuClusterServiceClient interface {
 	GetByName(ctx context.Context, in *v1.GetByNameRequest, opts ...grpc.CallOption) (*GpuCluster, error)
 	// Lists GPU clusters within the specified parent.
 	List(ctx context.Context, in *ListGpuClustersRequest, opts ...grpc.CallOption) (*ListGpuClustersResponse, error)
+	// Lists GPU clusters within the specified parent across available regions.
+	ListAggregated(ctx context.Context, in *ListAggregatedGpuClustersRequest, opts ...grpc.CallOption) (*ListGpuClustersResponse, error)
 	// Creates a new GPU Cluster.
 	// For details, see https://docs.nebius.com/compute/clusters/gpu#create-cluster
 	Create(ctx context.Context, in *CreateGpuClusterRequest, opts ...grpc.CallOption) (*v1.Operation, error)
@@ -79,6 +82,15 @@ func (c *gpuClusterServiceClient) GetByName(ctx context.Context, in *v1.GetByNam
 func (c *gpuClusterServiceClient) List(ctx context.Context, in *ListGpuClustersRequest, opts ...grpc.CallOption) (*ListGpuClustersResponse, error) {
 	out := new(ListGpuClustersResponse)
 	err := c.cc.Invoke(ctx, GpuClusterService_List_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gpuClusterServiceClient) ListAggregated(ctx context.Context, in *ListAggregatedGpuClustersRequest, opts ...grpc.CallOption) (*ListGpuClustersResponse, error) {
+	out := new(ListGpuClustersResponse)
+	err := c.cc.Invoke(ctx, GpuClusterService_ListAggregated_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -131,6 +143,8 @@ type GpuClusterServiceServer interface {
 	GetByName(context.Context, *v1.GetByNameRequest) (*GpuCluster, error)
 	// Lists GPU clusters within the specified parent.
 	List(context.Context, *ListGpuClustersRequest) (*ListGpuClustersResponse, error)
+	// Lists GPU clusters within the specified parent across available regions.
+	ListAggregated(context.Context, *ListAggregatedGpuClustersRequest) (*ListGpuClustersResponse, error)
 	// Creates a new GPU Cluster.
 	// For details, see https://docs.nebius.com/compute/clusters/gpu#create-cluster
 	Create(context.Context, *CreateGpuClusterRequest) (*v1.Operation, error)
@@ -154,6 +168,9 @@ func (UnimplementedGpuClusterServiceServer) GetByName(context.Context, *v1.GetBy
 }
 func (UnimplementedGpuClusterServiceServer) List(context.Context, *ListGpuClustersRequest) (*ListGpuClustersResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedGpuClusterServiceServer) ListAggregated(context.Context, *ListAggregatedGpuClustersRequest) (*ListGpuClustersResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListAggregated not implemented")
 }
 func (UnimplementedGpuClusterServiceServer) Create(context.Context, *CreateGpuClusterRequest) (*v1.Operation, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Create not implemented")
@@ -229,6 +246,24 @@ func _GpuClusterService_List_Handler(srv interface{}, ctx context.Context, dec f
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(GpuClusterServiceServer).List(ctx, req.(*ListGpuClustersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _GpuClusterService_ListAggregated_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAggregatedGpuClustersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GpuClusterServiceServer).ListAggregated(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: GpuClusterService_ListAggregated_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GpuClusterServiceServer).ListAggregated(ctx, req.(*ListAggregatedGpuClustersRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -323,6 +358,10 @@ var GpuClusterService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "List",
 			Handler:    _GpuClusterService_List_Handler,
+		},
+		{
+			MethodName: "ListAggregated",
+			Handler:    _GpuClusterService_ListAggregated_Handler,
 		},
 		{
 			MethodName: "Create",

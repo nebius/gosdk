@@ -69,9 +69,12 @@ func (x *GetMaintenanceEventByInstanceRequest) GetInstanceId() string {
 type ListMaintenanceEventsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Parent ID of maintenance events.
-	ParentId      string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
-	PageSize      int64  `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	PageToken     string `protobuf:"bytes,4,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	ParentId  string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	PageSize  int64  `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken string `protobuf:"bytes,4,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// Region in which to list resources, such as `eu-north1` or `us-central1`.
+	// If omitted, the default resource region is used.
+	Region        string `protobuf:"bytes,5,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -127,6 +130,74 @@ func (x *ListMaintenanceEventsRequest) GetPageToken() string {
 	return ""
 }
 
+func (x *ListMaintenanceEventsRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+type ListActiveAggregatedMaintenanceEventsRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Parent ID of maintenance events.
+	ParentId      string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	PageSize      int64  `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken     string `protobuf:"bytes,4,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListActiveAggregatedMaintenanceEventsRequest) Reset() {
+	*x = ListActiveAggregatedMaintenanceEventsRequest{}
+	mi := &file_nebius_compute_v1_maintenance_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListActiveAggregatedMaintenanceEventsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListActiveAggregatedMaintenanceEventsRequest) ProtoMessage() {}
+
+func (x *ListActiveAggregatedMaintenanceEventsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_compute_v1_maintenance_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListActiveAggregatedMaintenanceEventsRequest.ProtoReflect.Descriptor instead.
+func (*ListActiveAggregatedMaintenanceEventsRequest) Descriptor() ([]byte, []int) {
+	return file_nebius_compute_v1_maintenance_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *ListActiveAggregatedMaintenanceEventsRequest) GetParentId() string {
+	if x != nil {
+		return x.ParentId
+	}
+	return ""
+}
+
+func (x *ListActiveAggregatedMaintenanceEventsRequest) GetPageSize() int64 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListActiveAggregatedMaintenanceEventsRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
 type ListMaintenanceEventsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Items         []*MaintenanceEvent    `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
@@ -137,7 +208,7 @@ type ListMaintenanceEventsResponse struct {
 
 func (x *ListMaintenanceEventsResponse) Reset() {
 	*x = ListMaintenanceEventsResponse{}
-	mi := &file_nebius_compute_v1_maintenance_service_proto_msgTypes[2]
+	mi := &file_nebius_compute_v1_maintenance_service_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -149,7 +220,7 @@ func (x *ListMaintenanceEventsResponse) String() string {
 func (*ListMaintenanceEventsResponse) ProtoMessage() {}
 
 func (x *ListMaintenanceEventsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_maintenance_service_proto_msgTypes[2]
+	mi := &file_nebius_compute_v1_maintenance_service_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -162,7 +233,7 @@ func (x *ListMaintenanceEventsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMaintenanceEventsResponse.ProtoReflect.Descriptor instead.
 func (*ListMaintenanceEventsResponse) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_maintenance_service_proto_rawDescGZIP(), []int{2}
+	return file_nebius_compute_v1_maintenance_service_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *ListMaintenanceEventsResponse) GetItems() []*MaintenanceEvent {
@@ -187,8 +258,15 @@ const file_nebius_compute_v1_maintenance_service_proto_rawDesc = "" +
 	"$GetMaintenanceEventByInstanceRequest\x125\n" +
 	"\vinstance_id\x18\x01 \x01(\tB\x14\xe2J\x11\n" +
 	"\x0fcomputeinstanceR\n" +
-	"instanceId\"\x85\x01\n" +
+	"instanceId\"\x9d\x01\n" +
 	"\x1cListMaintenanceEventsRequest\x12)\n" +
+	"\tparent_id\x18\x01 \x01(\tB\f\xe2J\t\n" +
+	"\aprojectR\bparentId\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x03R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x04 \x01(\tR\tpageToken\x12\x16\n" +
+	"\x06region\x18\x05 \x01(\tR\x06region\"\x95\x01\n" +
+	",ListActiveAggregatedMaintenanceEventsRequest\x12)\n" +
 	"\tparent_id\x18\x01 \x01(\tB\f\xe2J\t\n" +
 	"\aprojectR\bparentId\x12\x1b\n" +
 	"\tpage_size\x18\x03 \x01(\x03R\bpageSize\x12\x1d\n" +
@@ -196,11 +274,12 @@ const file_nebius_compute_v1_maintenance_service_proto_rawDesc = "" +
 	"page_token\x18\x04 \x01(\tR\tpageToken\"\x82\x01\n" +
 	"\x1dListMaintenanceEventsResponse\x129\n" +
 	"\x05items\x18\x01 \x03(\v2#.nebius.compute.v1.MaintenanceEventR\x05items\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\x80\x02\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\x8c\x03\n" +
 	"\x12MaintenanceService\x12m\n" +
 	"\rGetByInstance\x127.nebius.compute.v1.GetMaintenanceEventByInstanceRequest\x1a#.nebius.compute.v1.MaintenanceEvent\x12o\n" +
 	"\n" +
-	"ListActive\x12/.nebius.compute.v1.ListMaintenanceEventsRequest\x1a0.nebius.compute.v1.ListMaintenanceEventsResponse\x1a\n" +
+	"ListActive\x12/.nebius.compute.v1.ListMaintenanceEventsRequest\x1a0.nebius.compute.v1.ListMaintenanceEventsResponse\x12\x89\x01\n" +
+	"\x14ListActiveAggregated\x12?.nebius.compute.v1.ListActiveAggregatedMaintenanceEventsRequest\x1a0.nebius.compute.v1.ListMaintenanceEventsResponse\x1a\n" +
 	"\xbaJ\acomputeBf\n" +
 	"\x18ai.nebius.pub.compute.v1B\x17MaintenanceServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/compute/v1b\x06proto3"
 
@@ -216,21 +295,24 @@ func file_nebius_compute_v1_maintenance_service_proto_rawDescGZIP() []byte {
 	return file_nebius_compute_v1_maintenance_service_proto_rawDescData
 }
 
-var file_nebius_compute_v1_maintenance_service_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_nebius_compute_v1_maintenance_service_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_nebius_compute_v1_maintenance_service_proto_goTypes = []any{
-	(*GetMaintenanceEventByInstanceRequest)(nil), // 0: nebius.compute.v1.GetMaintenanceEventByInstanceRequest
-	(*ListMaintenanceEventsRequest)(nil),         // 1: nebius.compute.v1.ListMaintenanceEventsRequest
-	(*ListMaintenanceEventsResponse)(nil),        // 2: nebius.compute.v1.ListMaintenanceEventsResponse
-	(*MaintenanceEvent)(nil),                     // 3: nebius.compute.v1.MaintenanceEvent
+	(*GetMaintenanceEventByInstanceRequest)(nil),         // 0: nebius.compute.v1.GetMaintenanceEventByInstanceRequest
+	(*ListMaintenanceEventsRequest)(nil),                 // 1: nebius.compute.v1.ListMaintenanceEventsRequest
+	(*ListActiveAggregatedMaintenanceEventsRequest)(nil), // 2: nebius.compute.v1.ListActiveAggregatedMaintenanceEventsRequest
+	(*ListMaintenanceEventsResponse)(nil),                // 3: nebius.compute.v1.ListMaintenanceEventsResponse
+	(*MaintenanceEvent)(nil),                             // 4: nebius.compute.v1.MaintenanceEvent
 }
 var file_nebius_compute_v1_maintenance_service_proto_depIdxs = []int32{
-	3, // 0: nebius.compute.v1.ListMaintenanceEventsResponse.items:type_name -> nebius.compute.v1.MaintenanceEvent
+	4, // 0: nebius.compute.v1.ListMaintenanceEventsResponse.items:type_name -> nebius.compute.v1.MaintenanceEvent
 	0, // 1: nebius.compute.v1.MaintenanceService.GetByInstance:input_type -> nebius.compute.v1.GetMaintenanceEventByInstanceRequest
 	1, // 2: nebius.compute.v1.MaintenanceService.ListActive:input_type -> nebius.compute.v1.ListMaintenanceEventsRequest
-	3, // 3: nebius.compute.v1.MaintenanceService.GetByInstance:output_type -> nebius.compute.v1.MaintenanceEvent
-	2, // 4: nebius.compute.v1.MaintenanceService.ListActive:output_type -> nebius.compute.v1.ListMaintenanceEventsResponse
-	3, // [3:5] is the sub-list for method output_type
-	1, // [1:3] is the sub-list for method input_type
+	2, // 3: nebius.compute.v1.MaintenanceService.ListActiveAggregated:input_type -> nebius.compute.v1.ListActiveAggregatedMaintenanceEventsRequest
+	4, // 4: nebius.compute.v1.MaintenanceService.GetByInstance:output_type -> nebius.compute.v1.MaintenanceEvent
+	3, // 5: nebius.compute.v1.MaintenanceService.ListActive:output_type -> nebius.compute.v1.ListMaintenanceEventsResponse
+	3, // 6: nebius.compute.v1.MaintenanceService.ListActiveAggregated:output_type -> nebius.compute.v1.ListMaintenanceEventsResponse
+	4, // [4:7] is the sub-list for method output_type
+	1, // [1:4] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name
 	1, // [1:1] is the sub-list for extension extendee
 	0, // [0:1] is the sub-list for field type_name
@@ -248,7 +330,7 @@ func file_nebius_compute_v1_maintenance_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nebius_compute_v1_maintenance_service_proto_rawDesc), len(file_nebius_compute_v1_maintenance_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   3,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

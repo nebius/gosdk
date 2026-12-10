@@ -75,7 +75,10 @@ type ListTransfersRequest struct {
 	// Specifies the maximum number of items to return in the response. Default: 10.
 	PageSize int64 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	// Token for pagination, allowing the retrieval of the next set of results.
-	PageToken     string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	PageToken string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// Region in which to list resources, such as `eu-north1` or `us-central1`.
+	// If omitted, the default resource region is used.
+	Region        string `protobuf:"bytes,4,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -131,6 +134,76 @@ func (x *ListTransfersRequest) GetPageToken() string {
 	return ""
 }
 
+func (x *ListTransfersRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+type ListAggregatedTransfersRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Represents the container ID.
+	ParentId string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	// Specifies the maximum number of items to return in the response. Default: 10.
+	PageSize int64 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// Token for pagination, allowing the retrieval of the next set of results.
+	PageToken     string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListAggregatedTransfersRequest) Reset() {
+	*x = ListAggregatedTransfersRequest{}
+	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAggregatedTransfersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAggregatedTransfersRequest) ProtoMessage() {}
+
+func (x *ListAggregatedTransfersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAggregatedTransfersRequest.ProtoReflect.Descriptor instead.
+func (*ListAggregatedTransfersRequest) Descriptor() ([]byte, []int) {
+	return file_nebius_storage_v1_transfer_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *ListAggregatedTransfersRequest) GetParentId() string {
+	if x != nil {
+		return x.ParentId
+	}
+	return ""
+}
+
+func (x *ListAggregatedTransfersRequest) GetPageSize() int64 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListAggregatedTransfersRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
 type ListTransfersResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// List of transfers returned in the response.
@@ -143,7 +216,7 @@ type ListTransfersResponse struct {
 
 func (x *ListTransfersResponse) Reset() {
 	*x = ListTransfersResponse{}
-	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[2]
+	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -155,7 +228,7 @@ func (x *ListTransfersResponse) String() string {
 func (*ListTransfersResponse) ProtoMessage() {}
 
 func (x *ListTransfersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[2]
+	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -168,7 +241,7 @@ func (x *ListTransfersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTransfersResponse.ProtoReflect.Descriptor instead.
 func (*ListTransfersResponse) Descriptor() ([]byte, []int) {
-	return file_nebius_storage_v1_transfer_service_proto_rawDescGZIP(), []int{2}
+	return file_nebius_storage_v1_transfer_service_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *ListTransfersResponse) GetItems() []*Transfer {
@@ -195,7 +268,7 @@ type CreateTransferRequest struct {
 
 func (x *CreateTransferRequest) Reset() {
 	*x = CreateTransferRequest{}
-	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[3]
+	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -207,7 +280,7 @@ func (x *CreateTransferRequest) String() string {
 func (*CreateTransferRequest) ProtoMessage() {}
 
 func (x *CreateTransferRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[3]
+	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -220,7 +293,7 @@ func (x *CreateTransferRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTransferRequest.ProtoReflect.Descriptor instead.
 func (*CreateTransferRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_storage_v1_transfer_service_proto_rawDescGZIP(), []int{3}
+	return file_nebius_storage_v1_transfer_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *CreateTransferRequest) GetMetadata() *v1.ResourceMetadata {
@@ -247,7 +320,7 @@ type UpdateTransferRequest struct {
 
 func (x *UpdateTransferRequest) Reset() {
 	*x = UpdateTransferRequest{}
-	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[4]
+	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -259,7 +332,7 @@ func (x *UpdateTransferRequest) String() string {
 func (*UpdateTransferRequest) ProtoMessage() {}
 
 func (x *UpdateTransferRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[4]
+	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -272,7 +345,7 @@ func (x *UpdateTransferRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateTransferRequest.ProtoReflect.Descriptor instead.
 func (*UpdateTransferRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_storage_v1_transfer_service_proto_rawDescGZIP(), []int{4}
+	return file_nebius_storage_v1_transfer_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *UpdateTransferRequest) GetMetadata() *v1.ResourceMetadata {
@@ -298,7 +371,7 @@ type StopTransferRequest struct {
 
 func (x *StopTransferRequest) Reset() {
 	*x = StopTransferRequest{}
-	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[5]
+	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -310,7 +383,7 @@ func (x *StopTransferRequest) String() string {
 func (*StopTransferRequest) ProtoMessage() {}
 
 func (x *StopTransferRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[5]
+	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -323,7 +396,7 @@ func (x *StopTransferRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StopTransferRequest.ProtoReflect.Descriptor instead.
 func (*StopTransferRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_storage_v1_transfer_service_proto_rawDescGZIP(), []int{5}
+	return file_nebius_storage_v1_transfer_service_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *StopTransferRequest) GetId() string {
@@ -342,7 +415,7 @@ type ResumeTransferRequest struct {
 
 func (x *ResumeTransferRequest) Reset() {
 	*x = ResumeTransferRequest{}
-	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[6]
+	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -354,7 +427,7 @@ func (x *ResumeTransferRequest) String() string {
 func (*ResumeTransferRequest) ProtoMessage() {}
 
 func (x *ResumeTransferRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[6]
+	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -367,7 +440,7 @@ func (x *ResumeTransferRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResumeTransferRequest.ProtoReflect.Descriptor instead.
 func (*ResumeTransferRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_storage_v1_transfer_service_proto_rawDescGZIP(), []int{6}
+	return file_nebius_storage_v1_transfer_service_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ResumeTransferRequest) GetId() string {
@@ -390,7 +463,7 @@ type DeleteTransferRequest struct {
 
 func (x *DeleteTransferRequest) Reset() {
 	*x = DeleteTransferRequest{}
-	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[7]
+	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -402,7 +475,7 @@ func (x *DeleteTransferRequest) String() string {
 func (*DeleteTransferRequest) ProtoMessage() {}
 
 func (x *DeleteTransferRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[7]
+	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -415,7 +488,7 @@ func (x *DeleteTransferRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteTransferRequest.ProtoReflect.Descriptor instead.
 func (*DeleteTransferRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_storage_v1_transfer_service_proto_rawDescGZIP(), []int{7}
+	return file_nebius_storage_v1_transfer_service_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *DeleteTransferRequest) GetId() string {
@@ -446,7 +519,7 @@ type GetIterationHistoryRequest struct {
 
 func (x *GetIterationHistoryRequest) Reset() {
 	*x = GetIterationHistoryRequest{}
-	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[8]
+	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -458,7 +531,7 @@ func (x *GetIterationHistoryRequest) String() string {
 func (*GetIterationHistoryRequest) ProtoMessage() {}
 
 func (x *GetIterationHistoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[8]
+	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -471,7 +544,7 @@ func (x *GetIterationHistoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetIterationHistoryRequest.ProtoReflect.Descriptor instead.
 func (*GetIterationHistoryRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_storage_v1_transfer_service_proto_rawDescGZIP(), []int{8}
+	return file_nebius_storage_v1_transfer_service_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *GetIterationHistoryRequest) GetTransferId() string {
@@ -507,7 +580,7 @@ type GetIterationHistoryResponse struct {
 
 func (x *GetIterationHistoryResponse) Reset() {
 	*x = GetIterationHistoryResponse{}
-	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[9]
+	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -519,7 +592,7 @@ func (x *GetIterationHistoryResponse) String() string {
 func (*GetIterationHistoryResponse) ProtoMessage() {}
 
 func (x *GetIterationHistoryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[9]
+	mi := &file_nebius_storage_v1_transfer_service_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -532,7 +605,7 @@ func (x *GetIterationHistoryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetIterationHistoryResponse.ProtoReflect.Descriptor instead.
 func (*GetIterationHistoryResponse) Descriptor() ([]byte, []int) {
-	return file_nebius_storage_v1_transfer_service_proto_rawDescGZIP(), []int{9}
+	return file_nebius_storage_v1_transfer_service_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *GetIterationHistoryResponse) GetIterations() []*TransferIteration {
@@ -556,8 +629,15 @@ const file_nebius_storage_v1_transfer_service_proto_rawDesc = "" +
 	"(nebius/storage/v1/transfer_service.proto\x12\x11nebius.storage.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a nebius/storage/v1/transfer.proto\"@\n" +
 	"\x12GetTransferRequest\x12*\n" +
 	"\x02id\x18\x01 \x01(\tB\x1a\xbaH\x03\xc8\x01\x01\xe2J\x11\n" +
-	"\x0fstoragetransferR\x02id\"\x83\x01\n" +
+	"\x0fstoragetransferR\x02id\"\x9b\x01\n" +
 	"\x14ListTransfersRequest\x12/\n" +
+	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
+	"\aprojectR\bparentId\x12\x1b\n" +
+	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n" +
+	"\x06region\x18\x04 \x01(\tR\x06region\"\x8d\x01\n" +
+	"\x1eListAggregatedTransfersRequest\x12/\n" +
 	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
 	"\aprojectR\bparentId\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
@@ -593,11 +673,12 @@ const file_nebius_storage_v1_transfer_service_proto_rawDesc = "" +
 	"\n" +
 	"iterations\x18\x01 \x03(\v2$.nebius.storage.v1.TransferIterationR\n" +
 	"iterations\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xa1\x06\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\x90\a\n" +
 	"\x0fTransferService\x12I\n" +
 	"\x03Get\x12%.nebius.storage.v1.GetTransferRequest\x1a\x1b.nebius.storage.v1.Transfer\x12L\n" +
 	"\tGetByName\x12\".nebius.common.v1.GetByNameRequest\x1a\x1b.nebius.storage.v1.Transfer\x12Y\n" +
-	"\x04List\x12'.nebius.storage.v1.ListTransfersRequest\x1a(.nebius.storage.v1.ListTransfersResponse\x12O\n" +
+	"\x04List\x12'.nebius.storage.v1.ListTransfersRequest\x1a(.nebius.storage.v1.ListTransfersResponse\x12m\n" +
+	"\x0eListAggregated\x121.nebius.storage.v1.ListAggregatedTransfersRequest\x1a(.nebius.storage.v1.ListTransfersResponse\x12O\n" +
 	"\x06Create\x12(.nebius.storage.v1.CreateTransferRequest\x1a\x1b.nebius.common.v1.Operation\x12O\n" +
 	"\x06Update\x12(.nebius.storage.v1.UpdateTransferRequest\x1a\x1b.nebius.common.v1.Operation\x12K\n" +
 	"\x04Stop\x12&.nebius.storage.v1.StopTransferRequest\x1a\x1b.nebius.common.v1.Operation\x12O\n" +
@@ -618,52 +699,55 @@ func file_nebius_storage_v1_transfer_service_proto_rawDescGZIP() []byte {
 	return file_nebius_storage_v1_transfer_service_proto_rawDescData
 }
 
-var file_nebius_storage_v1_transfer_service_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
+var file_nebius_storage_v1_transfer_service_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_nebius_storage_v1_transfer_service_proto_goTypes = []any{
-	(*GetTransferRequest)(nil),          // 0: nebius.storage.v1.GetTransferRequest
-	(*ListTransfersRequest)(nil),        // 1: nebius.storage.v1.ListTransfersRequest
-	(*ListTransfersResponse)(nil),       // 2: nebius.storage.v1.ListTransfersResponse
-	(*CreateTransferRequest)(nil),       // 3: nebius.storage.v1.CreateTransferRequest
-	(*UpdateTransferRequest)(nil),       // 4: nebius.storage.v1.UpdateTransferRequest
-	(*StopTransferRequest)(nil),         // 5: nebius.storage.v1.StopTransferRequest
-	(*ResumeTransferRequest)(nil),       // 6: nebius.storage.v1.ResumeTransferRequest
-	(*DeleteTransferRequest)(nil),       // 7: nebius.storage.v1.DeleteTransferRequest
-	(*GetIterationHistoryRequest)(nil),  // 8: nebius.storage.v1.GetIterationHistoryRequest
-	(*GetIterationHistoryResponse)(nil), // 9: nebius.storage.v1.GetIterationHistoryResponse
-	(*Transfer)(nil),                    // 10: nebius.storage.v1.Transfer
-	(*v1.ResourceMetadata)(nil),         // 11: nebius.common.v1.ResourceMetadata
-	(*TransferSpec)(nil),                // 12: nebius.storage.v1.TransferSpec
-	(*TransferIteration)(nil),           // 13: nebius.storage.v1.TransferIteration
-	(*v1.GetByNameRequest)(nil),         // 14: nebius.common.v1.GetByNameRequest
-	(*v1.Operation)(nil),                // 15: nebius.common.v1.Operation
+	(*GetTransferRequest)(nil),             // 0: nebius.storage.v1.GetTransferRequest
+	(*ListTransfersRequest)(nil),           // 1: nebius.storage.v1.ListTransfersRequest
+	(*ListAggregatedTransfersRequest)(nil), // 2: nebius.storage.v1.ListAggregatedTransfersRequest
+	(*ListTransfersResponse)(nil),          // 3: nebius.storage.v1.ListTransfersResponse
+	(*CreateTransferRequest)(nil),          // 4: nebius.storage.v1.CreateTransferRequest
+	(*UpdateTransferRequest)(nil),          // 5: nebius.storage.v1.UpdateTransferRequest
+	(*StopTransferRequest)(nil),            // 6: nebius.storage.v1.StopTransferRequest
+	(*ResumeTransferRequest)(nil),          // 7: nebius.storage.v1.ResumeTransferRequest
+	(*DeleteTransferRequest)(nil),          // 8: nebius.storage.v1.DeleteTransferRequest
+	(*GetIterationHistoryRequest)(nil),     // 9: nebius.storage.v1.GetIterationHistoryRequest
+	(*GetIterationHistoryResponse)(nil),    // 10: nebius.storage.v1.GetIterationHistoryResponse
+	(*Transfer)(nil),                       // 11: nebius.storage.v1.Transfer
+	(*v1.ResourceMetadata)(nil),            // 12: nebius.common.v1.ResourceMetadata
+	(*TransferSpec)(nil),                   // 13: nebius.storage.v1.TransferSpec
+	(*TransferIteration)(nil),              // 14: nebius.storage.v1.TransferIteration
+	(*v1.GetByNameRequest)(nil),            // 15: nebius.common.v1.GetByNameRequest
+	(*v1.Operation)(nil),                   // 16: nebius.common.v1.Operation
 }
 var file_nebius_storage_v1_transfer_service_proto_depIdxs = []int32{
-	10, // 0: nebius.storage.v1.ListTransfersResponse.items:type_name -> nebius.storage.v1.Transfer
-	11, // 1: nebius.storage.v1.CreateTransferRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	12, // 2: nebius.storage.v1.CreateTransferRequest.spec:type_name -> nebius.storage.v1.TransferSpec
-	11, // 3: nebius.storage.v1.UpdateTransferRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	12, // 4: nebius.storage.v1.UpdateTransferRequest.spec:type_name -> nebius.storage.v1.TransferSpec
-	13, // 5: nebius.storage.v1.GetIterationHistoryResponse.iterations:type_name -> nebius.storage.v1.TransferIteration
+	11, // 0: nebius.storage.v1.ListTransfersResponse.items:type_name -> nebius.storage.v1.Transfer
+	12, // 1: nebius.storage.v1.CreateTransferRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	13, // 2: nebius.storage.v1.CreateTransferRequest.spec:type_name -> nebius.storage.v1.TransferSpec
+	12, // 3: nebius.storage.v1.UpdateTransferRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	13, // 4: nebius.storage.v1.UpdateTransferRequest.spec:type_name -> nebius.storage.v1.TransferSpec
+	14, // 5: nebius.storage.v1.GetIterationHistoryResponse.iterations:type_name -> nebius.storage.v1.TransferIteration
 	0,  // 6: nebius.storage.v1.TransferService.Get:input_type -> nebius.storage.v1.GetTransferRequest
-	14, // 7: nebius.storage.v1.TransferService.GetByName:input_type -> nebius.common.v1.GetByNameRequest
+	15, // 7: nebius.storage.v1.TransferService.GetByName:input_type -> nebius.common.v1.GetByNameRequest
 	1,  // 8: nebius.storage.v1.TransferService.List:input_type -> nebius.storage.v1.ListTransfersRequest
-	3,  // 9: nebius.storage.v1.TransferService.Create:input_type -> nebius.storage.v1.CreateTransferRequest
-	4,  // 10: nebius.storage.v1.TransferService.Update:input_type -> nebius.storage.v1.UpdateTransferRequest
-	5,  // 11: nebius.storage.v1.TransferService.Stop:input_type -> nebius.storage.v1.StopTransferRequest
-	6,  // 12: nebius.storage.v1.TransferService.Resume:input_type -> nebius.storage.v1.ResumeTransferRequest
-	7,  // 13: nebius.storage.v1.TransferService.Delete:input_type -> nebius.storage.v1.DeleteTransferRequest
-	8,  // 14: nebius.storage.v1.TransferService.GetIterationHistory:input_type -> nebius.storage.v1.GetIterationHistoryRequest
-	10, // 15: nebius.storage.v1.TransferService.Get:output_type -> nebius.storage.v1.Transfer
-	10, // 16: nebius.storage.v1.TransferService.GetByName:output_type -> nebius.storage.v1.Transfer
-	2,  // 17: nebius.storage.v1.TransferService.List:output_type -> nebius.storage.v1.ListTransfersResponse
-	15, // 18: nebius.storage.v1.TransferService.Create:output_type -> nebius.common.v1.Operation
-	15, // 19: nebius.storage.v1.TransferService.Update:output_type -> nebius.common.v1.Operation
-	15, // 20: nebius.storage.v1.TransferService.Stop:output_type -> nebius.common.v1.Operation
-	15, // 21: nebius.storage.v1.TransferService.Resume:output_type -> nebius.common.v1.Operation
-	15, // 22: nebius.storage.v1.TransferService.Delete:output_type -> nebius.common.v1.Operation
-	9,  // 23: nebius.storage.v1.TransferService.GetIterationHistory:output_type -> nebius.storage.v1.GetIterationHistoryResponse
-	15, // [15:24] is the sub-list for method output_type
-	6,  // [6:15] is the sub-list for method input_type
+	2,  // 9: nebius.storage.v1.TransferService.ListAggregated:input_type -> nebius.storage.v1.ListAggregatedTransfersRequest
+	4,  // 10: nebius.storage.v1.TransferService.Create:input_type -> nebius.storage.v1.CreateTransferRequest
+	5,  // 11: nebius.storage.v1.TransferService.Update:input_type -> nebius.storage.v1.UpdateTransferRequest
+	6,  // 12: nebius.storage.v1.TransferService.Stop:input_type -> nebius.storage.v1.StopTransferRequest
+	7,  // 13: nebius.storage.v1.TransferService.Resume:input_type -> nebius.storage.v1.ResumeTransferRequest
+	8,  // 14: nebius.storage.v1.TransferService.Delete:input_type -> nebius.storage.v1.DeleteTransferRequest
+	9,  // 15: nebius.storage.v1.TransferService.GetIterationHistory:input_type -> nebius.storage.v1.GetIterationHistoryRequest
+	11, // 16: nebius.storage.v1.TransferService.Get:output_type -> nebius.storage.v1.Transfer
+	11, // 17: nebius.storage.v1.TransferService.GetByName:output_type -> nebius.storage.v1.Transfer
+	3,  // 18: nebius.storage.v1.TransferService.List:output_type -> nebius.storage.v1.ListTransfersResponse
+	3,  // 19: nebius.storage.v1.TransferService.ListAggregated:output_type -> nebius.storage.v1.ListTransfersResponse
+	16, // 20: nebius.storage.v1.TransferService.Create:output_type -> nebius.common.v1.Operation
+	16, // 21: nebius.storage.v1.TransferService.Update:output_type -> nebius.common.v1.Operation
+	16, // 22: nebius.storage.v1.TransferService.Stop:output_type -> nebius.common.v1.Operation
+	16, // 23: nebius.storage.v1.TransferService.Resume:output_type -> nebius.common.v1.Operation
+	16, // 24: nebius.storage.v1.TransferService.Delete:output_type -> nebius.common.v1.Operation
+	10, // 25: nebius.storage.v1.TransferService.GetIterationHistory:output_type -> nebius.storage.v1.GetIterationHistoryResponse
+	16, // [16:26] is the sub-list for method output_type
+	6,  // [6:16] is the sub-list for method input_type
 	6,  // [6:6] is the sub-list for extension type_name
 	6,  // [6:6] is the sub-list for extension extendee
 	0,  // [0:6] is the sub-list for field type_name
@@ -681,7 +765,7 @@ func file_nebius_storage_v1_transfer_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nebius_storage_v1_transfer_service_proto_rawDesc), len(file_nebius_storage_v1_transfer_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   10,
+			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

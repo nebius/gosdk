@@ -24,6 +24,7 @@ const (
 	ImageService_GetByName_FullMethodName              = "/nebius.compute.v1.ImageService/GetByName"
 	ImageService_GetLatestByFamily_FullMethodName      = "/nebius.compute.v1.ImageService/GetLatestByFamily"
 	ImageService_List_FullMethodName                   = "/nebius.compute.v1.ImageService/List"
+	ImageService_ListAggregated_FullMethodName         = "/nebius.compute.v1.ImageService/ListAggregated"
 	ImageService_Create_FullMethodName                 = "/nebius.compute.v1.ImageService/Create"
 	ImageService_Update_FullMethodName                 = "/nebius.compute.v1.ImageService/Update"
 	ImageService_Delete_FullMethodName                 = "/nebius.compute.v1.ImageService/Delete"
@@ -44,6 +45,8 @@ type ImageServiceClient interface {
 	GetLatestByFamily(ctx context.Context, in *GetImageLatestByFamilyRequest, opts ...grpc.CallOption) (*Image, error)
 	// Lists all images within the specified parent.
 	List(ctx context.Context, in *ListImagesRequest, opts ...grpc.CallOption) (*ListImagesResponse, error)
+	// Lists images within the specified parent across available regions.
+	ListAggregated(ctx context.Context, in *ListAggregatedImagesRequest, opts ...grpc.CallOption) (*ListImagesResponse, error)
 	// Creates a new image resource.
 	Create(ctx context.Context, in *CreateImageRequest, opts ...grpc.CallOption) (*v1.Operation, error)
 	// Updates an existing image resource. Only specific fields can be updated, such as labels and name.
@@ -97,6 +100,15 @@ func (c *imageServiceClient) GetLatestByFamily(ctx context.Context, in *GetImage
 func (c *imageServiceClient) List(ctx context.Context, in *ListImagesRequest, opts ...grpc.CallOption) (*ListImagesResponse, error) {
 	out := new(ListImagesResponse)
 	err := c.cc.Invoke(ctx, ImageService_List_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *imageServiceClient) ListAggregated(ctx context.Context, in *ListAggregatedImagesRequest, opts ...grpc.CallOption) (*ListImagesResponse, error) {
+	out := new(ListImagesResponse)
+	err := c.cc.Invoke(ctx, ImageService_ListAggregated_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -161,6 +173,8 @@ type ImageServiceServer interface {
 	GetLatestByFamily(context.Context, *GetImageLatestByFamilyRequest) (*Image, error)
 	// Lists all images within the specified parent.
 	List(context.Context, *ListImagesRequest) (*ListImagesResponse, error)
+	// Lists images within the specified parent across available regions.
+	ListAggregated(context.Context, *ListAggregatedImagesRequest) (*ListImagesResponse, error)
 	// Creates a new image resource.
 	Create(context.Context, *CreateImageRequest) (*v1.Operation, error)
 	// Updates an existing image resource. Only specific fields can be updated, such as labels and name.
@@ -191,6 +205,9 @@ func (UnimplementedImageServiceServer) GetLatestByFamily(context.Context, *GetIm
 }
 func (UnimplementedImageServiceServer) List(context.Context, *ListImagesRequest) (*ListImagesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedImageServiceServer) ListAggregated(context.Context, *ListAggregatedImagesRequest) (*ListImagesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListAggregated not implemented")
 }
 func (UnimplementedImageServiceServer) Create(context.Context, *CreateImageRequest) (*v1.Operation, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Create not implemented")
@@ -287,6 +304,24 @@ func _ImageService_List_Handler(srv interface{}, ctx context.Context, dec func(i
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(ImageServiceServer).List(ctx, req.(*ListImagesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ImageService_ListAggregated_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAggregatedImagesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ImageServiceServer).ListAggregated(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ImageService_ListAggregated_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ImageServiceServer).ListAggregated(ctx, req.(*ListAggregatedImagesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -403,6 +438,10 @@ var ImageService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "List",
 			Handler:    _ImageService_List_Handler,
+		},
+		{
+			MethodName: "ListAggregated",
+			Handler:    _ImageService_ListAggregated_Handler,
 		},
 		{
 			MethodName: "Create",

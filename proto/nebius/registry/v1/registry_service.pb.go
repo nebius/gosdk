@@ -69,11 +69,14 @@ func (x *GetRegistryRequest) GetId() string {
 }
 
 type ListRegistriesRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ParentId      string                 `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
-	PageSize      int64                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	PageToken     string                 `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
-	Filter        string                 `protobuf:"bytes,4,opt,name=filter,proto3" json:"filter,omitempty"`
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	ParentId  string                 `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	PageSize  int64                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken string                 `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	Filter    string                 `protobuf:"bytes,4,opt,name=filter,proto3" json:"filter,omitempty"`
+	// Region in which to list resources, such as `eu-north1` or `us-central1`.
+	// If omitted, the default resource region is used.
+	Region        string `protobuf:"bytes,5,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -136,6 +139,81 @@ func (x *ListRegistriesRequest) GetFilter() string {
 	return ""
 }
 
+func (x *ListRegistriesRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+type ListAggregatedRegistriesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ParentId      string                 `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	PageSize      int64                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken     string                 `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	Filter        string                 `protobuf:"bytes,4,opt,name=filter,proto3" json:"filter,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListAggregatedRegistriesRequest) Reset() {
+	*x = ListAggregatedRegistriesRequest{}
+	mi := &file_nebius_registry_v1_registry_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAggregatedRegistriesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAggregatedRegistriesRequest) ProtoMessage() {}
+
+func (x *ListAggregatedRegistriesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_registry_v1_registry_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAggregatedRegistriesRequest.ProtoReflect.Descriptor instead.
+func (*ListAggregatedRegistriesRequest) Descriptor() ([]byte, []int) {
+	return file_nebius_registry_v1_registry_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *ListAggregatedRegistriesRequest) GetParentId() string {
+	if x != nil {
+		return x.ParentId
+	}
+	return ""
+}
+
+func (x *ListAggregatedRegistriesRequest) GetPageSize() int64 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListAggregatedRegistriesRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
+func (x *ListAggregatedRegistriesRequest) GetFilter() string {
+	if x != nil {
+		return x.Filter
+	}
+	return ""
+}
+
 type ListRegistriesResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Items         []*Registry            `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
@@ -146,7 +224,7 @@ type ListRegistriesResponse struct {
 
 func (x *ListRegistriesResponse) Reset() {
 	*x = ListRegistriesResponse{}
-	mi := &file_nebius_registry_v1_registry_service_proto_msgTypes[2]
+	mi := &file_nebius_registry_v1_registry_service_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -158,7 +236,7 @@ func (x *ListRegistriesResponse) String() string {
 func (*ListRegistriesResponse) ProtoMessage() {}
 
 func (x *ListRegistriesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_registry_v1_registry_service_proto_msgTypes[2]
+	mi := &file_nebius_registry_v1_registry_service_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -171,7 +249,7 @@ func (x *ListRegistriesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRegistriesResponse.ProtoReflect.Descriptor instead.
 func (*ListRegistriesResponse) Descriptor() ([]byte, []int) {
-	return file_nebius_registry_v1_registry_service_proto_rawDescGZIP(), []int{2}
+	return file_nebius_registry_v1_registry_service_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *ListRegistriesResponse) GetItems() []*Registry {
@@ -198,7 +276,7 @@ type CreateRegistryRequest struct {
 
 func (x *CreateRegistryRequest) Reset() {
 	*x = CreateRegistryRequest{}
-	mi := &file_nebius_registry_v1_registry_service_proto_msgTypes[3]
+	mi := &file_nebius_registry_v1_registry_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -210,7 +288,7 @@ func (x *CreateRegistryRequest) String() string {
 func (*CreateRegistryRequest) ProtoMessage() {}
 
 func (x *CreateRegistryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_registry_v1_registry_service_proto_msgTypes[3]
+	mi := &file_nebius_registry_v1_registry_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -223,7 +301,7 @@ func (x *CreateRegistryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateRegistryRequest.ProtoReflect.Descriptor instead.
 func (*CreateRegistryRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_registry_v1_registry_service_proto_rawDescGZIP(), []int{3}
+	return file_nebius_registry_v1_registry_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *CreateRegistryRequest) GetMetadata() *v1.ResourceMetadata {
@@ -250,7 +328,7 @@ type UpdateRegistryRequest struct {
 
 func (x *UpdateRegistryRequest) Reset() {
 	*x = UpdateRegistryRequest{}
-	mi := &file_nebius_registry_v1_registry_service_proto_msgTypes[4]
+	mi := &file_nebius_registry_v1_registry_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -262,7 +340,7 @@ func (x *UpdateRegistryRequest) String() string {
 func (*UpdateRegistryRequest) ProtoMessage() {}
 
 func (x *UpdateRegistryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_registry_v1_registry_service_proto_msgTypes[4]
+	mi := &file_nebius_registry_v1_registry_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -275,7 +353,7 @@ func (x *UpdateRegistryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRegistryRequest.ProtoReflect.Descriptor instead.
 func (*UpdateRegistryRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_registry_v1_registry_service_proto_rawDescGZIP(), []int{4}
+	return file_nebius_registry_v1_registry_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *UpdateRegistryRequest) GetMetadata() *v1.ResourceMetadata {
@@ -302,7 +380,7 @@ type DeleteRegistryRequest struct {
 
 func (x *DeleteRegistryRequest) Reset() {
 	*x = DeleteRegistryRequest{}
-	mi := &file_nebius_registry_v1_registry_service_proto_msgTypes[5]
+	mi := &file_nebius_registry_v1_registry_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -314,7 +392,7 @@ func (x *DeleteRegistryRequest) String() string {
 func (*DeleteRegistryRequest) ProtoMessage() {}
 
 func (x *DeleteRegistryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_registry_v1_registry_service_proto_msgTypes[5]
+	mi := &file_nebius_registry_v1_registry_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -327,7 +405,7 @@ func (x *DeleteRegistryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRegistryRequest.ProtoReflect.Descriptor instead.
 func (*DeleteRegistryRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_registry_v1_registry_service_proto_rawDescGZIP(), []int{5}
+	return file_nebius_registry_v1_registry_service_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *DeleteRegistryRequest) GetId() string {
@@ -352,8 +430,16 @@ const file_nebius_registry_v1_registry_service_proto_rawDesc = "" +
 	"\x12GetRegistryRequest\x12#\n" +
 	"\x02id\x18\x01 \x01(\tB\x13\xbaH\x03\xc8\x01\x01\xe2J\n" +
 	"\n" +
-	"\bregistryR\x02id\"\x96\x01\n" +
+	"\bregistryR\x02id\"\xae\x01\n" +
 	"\x15ListRegistriesRequest\x12)\n" +
+	"\tparent_id\x18\x01 \x01(\tB\f\xe2J\t\n" +
+	"\aprojectR\bparentId\x12\x1b\n" +
+	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n" +
+	"\x06filter\x18\x04 \x01(\tR\x06filter\x12\x16\n" +
+	"\x06region\x18\x05 \x01(\tR\x06region\"\xa0\x01\n" +
+	"\x1fListAggregatedRegistriesRequest\x12)\n" +
 	"\tparent_id\x18\x01 \x01(\tB\f\xe2J\t\n" +
 	"\aprojectR\bparentId\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
@@ -373,11 +459,12 @@ const file_nebius_registry_v1_registry_service_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\x13\xbaH\x03\xc8\x01\x01\xe2J\n" +
 	"\n" +
 	"\bregistryR\x02id\x12\x14\n" +
-	"\x05force\x18\x02 \x01(\bR\x05force2\x8f\x04\n" +
+	"\x05force\x18\x02 \x01(\bR\x05force2\x82\x05\n" +
 	"\x0fRegistryService\x12K\n" +
 	"\x03Get\x12&.nebius.registry.v1.GetRegistryRequest\x1a\x1c.nebius.registry.v1.Registry\x12M\n" +
 	"\tGetByName\x12\".nebius.common.v1.GetByNameRequest\x1a\x1c.nebius.registry.v1.Registry\x12]\n" +
-	"\x04List\x12).nebius.registry.v1.ListRegistriesRequest\x1a*.nebius.registry.v1.ListRegistriesResponse\x12P\n" +
+	"\x04List\x12).nebius.registry.v1.ListRegistriesRequest\x1a*.nebius.registry.v1.ListRegistriesResponse\x12q\n" +
+	"\x0eListAggregated\x123.nebius.registry.v1.ListAggregatedRegistriesRequest\x1a*.nebius.registry.v1.ListRegistriesResponse\x12P\n" +
 	"\x06Create\x12).nebius.registry.v1.CreateRegistryRequest\x1a\x1b.nebius.common.v1.Operation\x12P\n" +
 	"\x06Update\x12).nebius.registry.v1.UpdateRegistryRequest\x1a\x1b.nebius.common.v1.Operation\x12P\n" +
 	"\x06Delete\x12).nebius.registry.v1.DeleteRegistryRequest\x1a\x1b.nebius.common.v1.Operation\x1a\v\xbaJ\bregistryBe\n" +
@@ -395,40 +482,43 @@ func file_nebius_registry_v1_registry_service_proto_rawDescGZIP() []byte {
 	return file_nebius_registry_v1_registry_service_proto_rawDescData
 }
 
-var file_nebius_registry_v1_registry_service_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_nebius_registry_v1_registry_service_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_nebius_registry_v1_registry_service_proto_goTypes = []any{
-	(*GetRegistryRequest)(nil),     // 0: nebius.registry.v1.GetRegistryRequest
-	(*ListRegistriesRequest)(nil),  // 1: nebius.registry.v1.ListRegistriesRequest
-	(*ListRegistriesResponse)(nil), // 2: nebius.registry.v1.ListRegistriesResponse
-	(*CreateRegistryRequest)(nil),  // 3: nebius.registry.v1.CreateRegistryRequest
-	(*UpdateRegistryRequest)(nil),  // 4: nebius.registry.v1.UpdateRegistryRequest
-	(*DeleteRegistryRequest)(nil),  // 5: nebius.registry.v1.DeleteRegistryRequest
-	(*Registry)(nil),               // 6: nebius.registry.v1.Registry
-	(*v1.ResourceMetadata)(nil),    // 7: nebius.common.v1.ResourceMetadata
-	(*RegistrySpec)(nil),           // 8: nebius.registry.v1.RegistrySpec
-	(*v1.GetByNameRequest)(nil),    // 9: nebius.common.v1.GetByNameRequest
-	(*v1.Operation)(nil),           // 10: nebius.common.v1.Operation
+	(*GetRegistryRequest)(nil),              // 0: nebius.registry.v1.GetRegistryRequest
+	(*ListRegistriesRequest)(nil),           // 1: nebius.registry.v1.ListRegistriesRequest
+	(*ListAggregatedRegistriesRequest)(nil), // 2: nebius.registry.v1.ListAggregatedRegistriesRequest
+	(*ListRegistriesResponse)(nil),          // 3: nebius.registry.v1.ListRegistriesResponse
+	(*CreateRegistryRequest)(nil),           // 4: nebius.registry.v1.CreateRegistryRequest
+	(*UpdateRegistryRequest)(nil),           // 5: nebius.registry.v1.UpdateRegistryRequest
+	(*DeleteRegistryRequest)(nil),           // 6: nebius.registry.v1.DeleteRegistryRequest
+	(*Registry)(nil),                        // 7: nebius.registry.v1.Registry
+	(*v1.ResourceMetadata)(nil),             // 8: nebius.common.v1.ResourceMetadata
+	(*RegistrySpec)(nil),                    // 9: nebius.registry.v1.RegistrySpec
+	(*v1.GetByNameRequest)(nil),             // 10: nebius.common.v1.GetByNameRequest
+	(*v1.Operation)(nil),                    // 11: nebius.common.v1.Operation
 }
 var file_nebius_registry_v1_registry_service_proto_depIdxs = []int32{
-	6,  // 0: nebius.registry.v1.ListRegistriesResponse.items:type_name -> nebius.registry.v1.Registry
-	7,  // 1: nebius.registry.v1.CreateRegistryRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	8,  // 2: nebius.registry.v1.CreateRegistryRequest.spec:type_name -> nebius.registry.v1.RegistrySpec
-	7,  // 3: nebius.registry.v1.UpdateRegistryRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	8,  // 4: nebius.registry.v1.UpdateRegistryRequest.spec:type_name -> nebius.registry.v1.RegistrySpec
+	7,  // 0: nebius.registry.v1.ListRegistriesResponse.items:type_name -> nebius.registry.v1.Registry
+	8,  // 1: nebius.registry.v1.CreateRegistryRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	9,  // 2: nebius.registry.v1.CreateRegistryRequest.spec:type_name -> nebius.registry.v1.RegistrySpec
+	8,  // 3: nebius.registry.v1.UpdateRegistryRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	9,  // 4: nebius.registry.v1.UpdateRegistryRequest.spec:type_name -> nebius.registry.v1.RegistrySpec
 	0,  // 5: nebius.registry.v1.RegistryService.Get:input_type -> nebius.registry.v1.GetRegistryRequest
-	9,  // 6: nebius.registry.v1.RegistryService.GetByName:input_type -> nebius.common.v1.GetByNameRequest
+	10, // 6: nebius.registry.v1.RegistryService.GetByName:input_type -> nebius.common.v1.GetByNameRequest
 	1,  // 7: nebius.registry.v1.RegistryService.List:input_type -> nebius.registry.v1.ListRegistriesRequest
-	3,  // 8: nebius.registry.v1.RegistryService.Create:input_type -> nebius.registry.v1.CreateRegistryRequest
-	4,  // 9: nebius.registry.v1.RegistryService.Update:input_type -> nebius.registry.v1.UpdateRegistryRequest
-	5,  // 10: nebius.registry.v1.RegistryService.Delete:input_type -> nebius.registry.v1.DeleteRegistryRequest
-	6,  // 11: nebius.registry.v1.RegistryService.Get:output_type -> nebius.registry.v1.Registry
-	6,  // 12: nebius.registry.v1.RegistryService.GetByName:output_type -> nebius.registry.v1.Registry
-	2,  // 13: nebius.registry.v1.RegistryService.List:output_type -> nebius.registry.v1.ListRegistriesResponse
-	10, // 14: nebius.registry.v1.RegistryService.Create:output_type -> nebius.common.v1.Operation
-	10, // 15: nebius.registry.v1.RegistryService.Update:output_type -> nebius.common.v1.Operation
-	10, // 16: nebius.registry.v1.RegistryService.Delete:output_type -> nebius.common.v1.Operation
-	11, // [11:17] is the sub-list for method output_type
-	5,  // [5:11] is the sub-list for method input_type
+	2,  // 8: nebius.registry.v1.RegistryService.ListAggregated:input_type -> nebius.registry.v1.ListAggregatedRegistriesRequest
+	4,  // 9: nebius.registry.v1.RegistryService.Create:input_type -> nebius.registry.v1.CreateRegistryRequest
+	5,  // 10: nebius.registry.v1.RegistryService.Update:input_type -> nebius.registry.v1.UpdateRegistryRequest
+	6,  // 11: nebius.registry.v1.RegistryService.Delete:input_type -> nebius.registry.v1.DeleteRegistryRequest
+	7,  // 12: nebius.registry.v1.RegistryService.Get:output_type -> nebius.registry.v1.Registry
+	7,  // 13: nebius.registry.v1.RegistryService.GetByName:output_type -> nebius.registry.v1.Registry
+	3,  // 14: nebius.registry.v1.RegistryService.List:output_type -> nebius.registry.v1.ListRegistriesResponse
+	3,  // 15: nebius.registry.v1.RegistryService.ListAggregated:output_type -> nebius.registry.v1.ListRegistriesResponse
+	11, // 16: nebius.registry.v1.RegistryService.Create:output_type -> nebius.common.v1.Operation
+	11, // 17: nebius.registry.v1.RegistryService.Update:output_type -> nebius.common.v1.Operation
+	11, // 18: nebius.registry.v1.RegistryService.Delete:output_type -> nebius.common.v1.Operation
+	12, // [12:19] is the sub-list for method output_type
+	5,  // [5:12] is the sub-list for method input_type
 	5,  // [5:5] is the sub-list for extension type_name
 	5,  // [5:5] is the sub-list for extension extendee
 	0,  // [0:5] is the sub-list for field type_name
@@ -446,7 +536,7 @@ func file_nebius_registry_v1_registry_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nebius_registry_v1_registry_service_proto_rawDesc), len(file_nebius_registry_v1_registry_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

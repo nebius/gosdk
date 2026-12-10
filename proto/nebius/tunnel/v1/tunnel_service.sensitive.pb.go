@@ -8,6 +8,9 @@ package v1
 // func (x *ListTunnelRequest) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListTunnelRequest) LogValue() slog.Value // is not generated as no sensitive fields found
 
+// func (x *ListAggregatedTunnelsRequest) Sanitize()            // is not generated as no sensitive fields found
+// func (x *ListAggregatedTunnelsRequest) LogValue() slog.Value // is not generated as no sensitive fields found
+
 // func (x *ListTunnelsResponse) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListTunnelsResponse) LogValue() slog.Value // is not generated as no sensitive fields found
 

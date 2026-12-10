@@ -75,7 +75,11 @@ type GetClusterByNameRequest struct {
 	// Identifier of IAM container to get cluster from.
 	ParentId string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
 	// Name of the cluster.
-	Name          string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// Region in which to search for the resource, such as `eu-north1` or
+	// `us-central1`.
+	// If omitted, the project's region is used.
+	Region        string `protobuf:"bytes,3,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -124,6 +128,13 @@ func (x *GetClusterByNameRequest) GetName() string {
 	return ""
 }
 
+func (x *GetClusterByNameRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
 type ListClustersRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Identifier of IAM container to list clusters from.
@@ -131,7 +142,10 @@ type ListClustersRequest struct {
 	// Specifies the maximum number of items to return in the response. Default value is 100.
 	PageSize int64 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	// Token for pagination, allowing the retrieval of the next set of results.
-	PageToken     string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	PageToken string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// Region in which to list resources, such as `eu-north1` or `us-central1`.
+	// If omitted, the project's region is used.
+	Region        string `protobuf:"bytes,4,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -187,6 +201,76 @@ func (x *ListClustersRequest) GetPageToken() string {
 	return ""
 }
 
+func (x *ListClustersRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+type ListAggregatedClustersRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID of the IAM container whose regions to list.
+	ParentId string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	// Maximum number of clusters to return in the response.
+	PageSize int64 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// Token for the next page of aggregated results.
+	PageToken     string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListAggregatedClustersRequest) Reset() {
+	*x = ListAggregatedClustersRequest{}
+	mi := &file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAggregatedClustersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAggregatedClustersRequest) ProtoMessage() {}
+
+func (x *ListAggregatedClustersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAggregatedClustersRequest.ProtoReflect.Descriptor instead.
+func (*ListAggregatedClustersRequest) Descriptor() ([]byte, []int) {
+	return file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *ListAggregatedClustersRequest) GetParentId() string {
+	if x != nil {
+		return x.ParentId
+	}
+	return ""
+}
+
+func (x *ListAggregatedClustersRequest) GetPageSize() int64 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListAggregatedClustersRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
 type ListClustersResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// List of clusters.
@@ -199,7 +283,7 @@ type ListClustersResponse struct {
 
 func (x *ListClustersResponse) Reset() {
 	*x = ListClustersResponse{}
-	mi := &file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_msgTypes[3]
+	mi := &file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -211,7 +295,7 @@ func (x *ListClustersResponse) String() string {
 func (*ListClustersResponse) ProtoMessage() {}
 
 func (x *ListClustersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_msgTypes[3]
+	mi := &file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -224,7 +308,7 @@ func (x *ListClustersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListClustersResponse.ProtoReflect.Descriptor instead.
 func (*ListClustersResponse) Descriptor() ([]byte, []int) {
-	return file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_rawDescGZIP(), []int{3}
+	return file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *ListClustersResponse) GetItems() []*Cluster {
@@ -253,7 +337,7 @@ type CreateClusterRequest struct {
 
 func (x *CreateClusterRequest) Reset() {
 	*x = CreateClusterRequest{}
-	mi := &file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_msgTypes[4]
+	mi := &file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -265,7 +349,7 @@ func (x *CreateClusterRequest) String() string {
 func (*CreateClusterRequest) ProtoMessage() {}
 
 func (x *CreateClusterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_msgTypes[4]
+	mi := &file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -278,7 +362,7 @@ func (x *CreateClusterRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateClusterRequest.ProtoReflect.Descriptor instead.
 func (*CreateClusterRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_rawDescGZIP(), []int{4}
+	return file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *CreateClusterRequest) GetMetadata() *v1.ResourceMetadata {
@@ -305,7 +389,7 @@ type DeleteClusterRequest struct {
 
 func (x *DeleteClusterRequest) Reset() {
 	*x = DeleteClusterRequest{}
-	mi := &file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_msgTypes[5]
+	mi := &file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -317,7 +401,7 @@ func (x *DeleteClusterRequest) String() string {
 func (*DeleteClusterRequest) ProtoMessage() {}
 
 func (x *DeleteClusterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_msgTypes[5]
+	mi := &file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -330,7 +414,7 @@ func (x *DeleteClusterRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteClusterRequest.ProtoReflect.Descriptor instead.
 func (*DeleteClusterRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_rawDescGZIP(), []int{5}
+	return file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *DeleteClusterRequest) GetId() string {
@@ -349,7 +433,7 @@ type StopClusterRequest struct {
 
 func (x *StopClusterRequest) Reset() {
 	*x = StopClusterRequest{}
-	mi := &file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_msgTypes[6]
+	mi := &file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -361,7 +445,7 @@ func (x *StopClusterRequest) String() string {
 func (*StopClusterRequest) ProtoMessage() {}
 
 func (x *StopClusterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_msgTypes[6]
+	mi := &file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -374,7 +458,7 @@ func (x *StopClusterRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StopClusterRequest.ProtoReflect.Descriptor instead.
 func (*StopClusterRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_rawDescGZIP(), []int{6}
+	return file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *StopClusterRequest) GetId() string {
@@ -393,7 +477,7 @@ type StartClusterRequest struct {
 
 func (x *StartClusterRequest) Reset() {
 	*x = StartClusterRequest{}
-	mi := &file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_msgTypes[7]
+	mi := &file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -405,7 +489,7 @@ func (x *StartClusterRequest) String() string {
 func (*StartClusterRequest) ProtoMessage() {}
 
 func (x *StartClusterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_msgTypes[7]
+	mi := &file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -418,7 +502,7 @@ func (x *StartClusterRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartClusterRequest.ProtoReflect.Descriptor instead.
 func (*StartClusterRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_rawDescGZIP(), []int{7}
+	return file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *StartClusterRequest) GetId() string {
@@ -435,11 +519,18 @@ const file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_rawDesc = "" +
 	"0nebius/msp/mlflow/v1alpha1/cluster_service.proto\x12\x1anebius.msp.mlflow.v1alpha1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a&nebius/common/v1alpha1/operation.proto\x1a(nebius/msp/mlflow/v1alpha1/cluster.proto\"6\n" +
 	"\x11GetClusterRequest\x12!\n" +
 	"\x02id\x18\x01 \x01(\tB\x11\xbaH\x03\xc8\x01\x01\xe2J\b\n" +
-	"\x06mlflowR\x02id\"Z\n" +
+	"\x06mlflowR\x02id\"r\n" +
 	"\x17GetClusterByNameRequest\x12#\n" +
 	"\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bparentId\x12\x1a\n" +
-	"\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name\"v\n" +
+	"\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name\x12\x16\n" +
+	"\x06region\x18\x03 \x01(\tR\x06region\"\x8e\x01\n" +
 	"\x13ListClustersRequest\x12#\n" +
+	"\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bparentId\x12\x1b\n" +
+	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n" +
+	"\x06region\x18\x04 \x01(\tR\x06region\"\x80\x01\n" +
+	"\x1dListAggregatedClustersRequest\x12#\n" +
 	"\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bparentId\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
 	"\n" +
@@ -460,11 +551,12 @@ const file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_rawDesc = "" +
 	"\x06mlflowR\x02id\"8\n" +
 	"\x13StartClusterRequest\x12!\n" +
 	"\x02id\x18\x01 \x01(\tB\x11\xbaH\x03\xc8\x01\x01\xe2J\b\n" +
-	"\x06mlflowR\x02id2\xc2\x05\n" +
+	"\x06mlflowR\x02id2\xc1\x06\n" +
 	"\x0eClusterService\x12Y\n" +
 	"\x03Get\x12-.nebius.msp.mlflow.v1alpha1.GetClusterRequest\x1a#.nebius.msp.mlflow.v1alpha1.Cluster\x12e\n" +
 	"\tGetByName\x123.nebius.msp.mlflow.v1alpha1.GetClusterByNameRequest\x1a#.nebius.msp.mlflow.v1alpha1.Cluster\x12i\n" +
-	"\x04List\x12/.nebius.msp.mlflow.v1alpha1.ListClustersRequest\x1a0.nebius.msp.mlflow.v1alpha1.ListClustersResponse\x12]\n" +
+	"\x04List\x12/.nebius.msp.mlflow.v1alpha1.ListClustersRequest\x1a0.nebius.msp.mlflow.v1alpha1.ListClustersResponse\x12}\n" +
+	"\x0eListAggregated\x129.nebius.msp.mlflow.v1alpha1.ListAggregatedClustersRequest\x1a0.nebius.msp.mlflow.v1alpha1.ListClustersResponse\x12]\n" +
 	"\x06Create\x120.nebius.msp.mlflow.v1alpha1.CreateClusterRequest\x1a!.nebius.common.v1alpha1.Operation\x12]\n" +
 	"\x06Delete\x120.nebius.msp.mlflow.v1alpha1.DeleteClusterRequest\x1a!.nebius.common.v1alpha1.Operation\x12Y\n" +
 	"\x04Stop\x12..nebius.msp.mlflow.v1alpha1.StopClusterRequest\x1a!.nebius.common.v1alpha1.Operation\x12[\n" +
@@ -484,41 +576,44 @@ func file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_rawDescGZIP() []byte 
 	return file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_rawDescData
 }
 
-var file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_goTypes = []any{
-	(*GetClusterRequest)(nil),       // 0: nebius.msp.mlflow.v1alpha1.GetClusterRequest
-	(*GetClusterByNameRequest)(nil), // 1: nebius.msp.mlflow.v1alpha1.GetClusterByNameRequest
-	(*ListClustersRequest)(nil),     // 2: nebius.msp.mlflow.v1alpha1.ListClustersRequest
-	(*ListClustersResponse)(nil),    // 3: nebius.msp.mlflow.v1alpha1.ListClustersResponse
-	(*CreateClusterRequest)(nil),    // 4: nebius.msp.mlflow.v1alpha1.CreateClusterRequest
-	(*DeleteClusterRequest)(nil),    // 5: nebius.msp.mlflow.v1alpha1.DeleteClusterRequest
-	(*StopClusterRequest)(nil),      // 6: nebius.msp.mlflow.v1alpha1.StopClusterRequest
-	(*StartClusterRequest)(nil),     // 7: nebius.msp.mlflow.v1alpha1.StartClusterRequest
-	(*Cluster)(nil),                 // 8: nebius.msp.mlflow.v1alpha1.Cluster
-	(*v1.ResourceMetadata)(nil),     // 9: nebius.common.v1.ResourceMetadata
-	(*ClusterSpec)(nil),             // 10: nebius.msp.mlflow.v1alpha1.ClusterSpec
-	(*v1alpha1.Operation)(nil),      // 11: nebius.common.v1alpha1.Operation
+	(*GetClusterRequest)(nil),             // 0: nebius.msp.mlflow.v1alpha1.GetClusterRequest
+	(*GetClusterByNameRequest)(nil),       // 1: nebius.msp.mlflow.v1alpha1.GetClusterByNameRequest
+	(*ListClustersRequest)(nil),           // 2: nebius.msp.mlflow.v1alpha1.ListClustersRequest
+	(*ListAggregatedClustersRequest)(nil), // 3: nebius.msp.mlflow.v1alpha1.ListAggregatedClustersRequest
+	(*ListClustersResponse)(nil),          // 4: nebius.msp.mlflow.v1alpha1.ListClustersResponse
+	(*CreateClusterRequest)(nil),          // 5: nebius.msp.mlflow.v1alpha1.CreateClusterRequest
+	(*DeleteClusterRequest)(nil),          // 6: nebius.msp.mlflow.v1alpha1.DeleteClusterRequest
+	(*StopClusterRequest)(nil),            // 7: nebius.msp.mlflow.v1alpha1.StopClusterRequest
+	(*StartClusterRequest)(nil),           // 8: nebius.msp.mlflow.v1alpha1.StartClusterRequest
+	(*Cluster)(nil),                       // 9: nebius.msp.mlflow.v1alpha1.Cluster
+	(*v1.ResourceMetadata)(nil),           // 10: nebius.common.v1.ResourceMetadata
+	(*ClusterSpec)(nil),                   // 11: nebius.msp.mlflow.v1alpha1.ClusterSpec
+	(*v1alpha1.Operation)(nil),            // 12: nebius.common.v1alpha1.Operation
 }
 var file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_depIdxs = []int32{
-	8,  // 0: nebius.msp.mlflow.v1alpha1.ListClustersResponse.items:type_name -> nebius.msp.mlflow.v1alpha1.Cluster
-	9,  // 1: nebius.msp.mlflow.v1alpha1.CreateClusterRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	10, // 2: nebius.msp.mlflow.v1alpha1.CreateClusterRequest.spec:type_name -> nebius.msp.mlflow.v1alpha1.ClusterSpec
+	9,  // 0: nebius.msp.mlflow.v1alpha1.ListClustersResponse.items:type_name -> nebius.msp.mlflow.v1alpha1.Cluster
+	10, // 1: nebius.msp.mlflow.v1alpha1.CreateClusterRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	11, // 2: nebius.msp.mlflow.v1alpha1.CreateClusterRequest.spec:type_name -> nebius.msp.mlflow.v1alpha1.ClusterSpec
 	0,  // 3: nebius.msp.mlflow.v1alpha1.ClusterService.Get:input_type -> nebius.msp.mlflow.v1alpha1.GetClusterRequest
 	1,  // 4: nebius.msp.mlflow.v1alpha1.ClusterService.GetByName:input_type -> nebius.msp.mlflow.v1alpha1.GetClusterByNameRequest
 	2,  // 5: nebius.msp.mlflow.v1alpha1.ClusterService.List:input_type -> nebius.msp.mlflow.v1alpha1.ListClustersRequest
-	4,  // 6: nebius.msp.mlflow.v1alpha1.ClusterService.Create:input_type -> nebius.msp.mlflow.v1alpha1.CreateClusterRequest
-	5,  // 7: nebius.msp.mlflow.v1alpha1.ClusterService.Delete:input_type -> nebius.msp.mlflow.v1alpha1.DeleteClusterRequest
-	6,  // 8: nebius.msp.mlflow.v1alpha1.ClusterService.Stop:input_type -> nebius.msp.mlflow.v1alpha1.StopClusterRequest
-	7,  // 9: nebius.msp.mlflow.v1alpha1.ClusterService.Start:input_type -> nebius.msp.mlflow.v1alpha1.StartClusterRequest
-	8,  // 10: nebius.msp.mlflow.v1alpha1.ClusterService.Get:output_type -> nebius.msp.mlflow.v1alpha1.Cluster
-	8,  // 11: nebius.msp.mlflow.v1alpha1.ClusterService.GetByName:output_type -> nebius.msp.mlflow.v1alpha1.Cluster
-	3,  // 12: nebius.msp.mlflow.v1alpha1.ClusterService.List:output_type -> nebius.msp.mlflow.v1alpha1.ListClustersResponse
-	11, // 13: nebius.msp.mlflow.v1alpha1.ClusterService.Create:output_type -> nebius.common.v1alpha1.Operation
-	11, // 14: nebius.msp.mlflow.v1alpha1.ClusterService.Delete:output_type -> nebius.common.v1alpha1.Operation
-	11, // 15: nebius.msp.mlflow.v1alpha1.ClusterService.Stop:output_type -> nebius.common.v1alpha1.Operation
-	11, // 16: nebius.msp.mlflow.v1alpha1.ClusterService.Start:output_type -> nebius.common.v1alpha1.Operation
-	10, // [10:17] is the sub-list for method output_type
-	3,  // [3:10] is the sub-list for method input_type
+	3,  // 6: nebius.msp.mlflow.v1alpha1.ClusterService.ListAggregated:input_type -> nebius.msp.mlflow.v1alpha1.ListAggregatedClustersRequest
+	5,  // 7: nebius.msp.mlflow.v1alpha1.ClusterService.Create:input_type -> nebius.msp.mlflow.v1alpha1.CreateClusterRequest
+	6,  // 8: nebius.msp.mlflow.v1alpha1.ClusterService.Delete:input_type -> nebius.msp.mlflow.v1alpha1.DeleteClusterRequest
+	7,  // 9: nebius.msp.mlflow.v1alpha1.ClusterService.Stop:input_type -> nebius.msp.mlflow.v1alpha1.StopClusterRequest
+	8,  // 10: nebius.msp.mlflow.v1alpha1.ClusterService.Start:input_type -> nebius.msp.mlflow.v1alpha1.StartClusterRequest
+	9,  // 11: nebius.msp.mlflow.v1alpha1.ClusterService.Get:output_type -> nebius.msp.mlflow.v1alpha1.Cluster
+	9,  // 12: nebius.msp.mlflow.v1alpha1.ClusterService.GetByName:output_type -> nebius.msp.mlflow.v1alpha1.Cluster
+	4,  // 13: nebius.msp.mlflow.v1alpha1.ClusterService.List:output_type -> nebius.msp.mlflow.v1alpha1.ListClustersResponse
+	4,  // 14: nebius.msp.mlflow.v1alpha1.ClusterService.ListAggregated:output_type -> nebius.msp.mlflow.v1alpha1.ListClustersResponse
+	12, // 15: nebius.msp.mlflow.v1alpha1.ClusterService.Create:output_type -> nebius.common.v1alpha1.Operation
+	12, // 16: nebius.msp.mlflow.v1alpha1.ClusterService.Delete:output_type -> nebius.common.v1alpha1.Operation
+	12, // 17: nebius.msp.mlflow.v1alpha1.ClusterService.Stop:output_type -> nebius.common.v1alpha1.Operation
+	12, // 18: nebius.msp.mlflow.v1alpha1.ClusterService.Start:output_type -> nebius.common.v1alpha1.Operation
+	11, // [11:19] is the sub-list for method output_type
+	3,  // [3:11] is the sub-list for method input_type
 	3,  // [3:3] is the sub-list for extension type_name
 	3,  // [3:3] is the sub-list for extension extendee
 	0,  // [0:3] is the sub-list for field type_name
@@ -536,7 +631,7 @@ func file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_rawDesc), len(file_nebius_msp_mlflow_v1alpha1_cluster_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   8,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

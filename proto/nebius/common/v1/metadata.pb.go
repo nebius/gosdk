@@ -43,7 +43,11 @@ type ResourceMetadata struct {
 	// Timestamp indicating when the resource was last updated.
 	UpdatedAt *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
 	// Labels associated with the resource.
-	Labels        map[string]string `protobuf:"bytes,7,rep,name=labels,proto3" json:"labels,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	Labels map[string]string `protobuf:"bytes,7,rep,name=labels,proto3" json:"labels,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// Resource region, such as `eu-north1` or `us-central1`.
+	// Applicable when `parent_id` is a project ID.
+	// If omitted, the project's default region is used.
+	Region        string `protobuf:"bytes,9,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -127,12 +131,24 @@ func (x *ResourceMetadata) GetLabels() map[string]string {
 	return nil
 }
 
+func (x *ResourceMetadata) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
 // This message is used as the request for the `GetByName` method in services supporting uniqueness
-// of `ResourceMetadata.name` within tuple (scope) <resource_type, `parent_id`>.
+// of `ResourceMetadata.name` within tuple (scope) <resource_type, `parent_id`, 'region'>.
+// `region` is applicable when `parent_id` is a project ID.
 type GetByNameRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ParentId      string                 `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	ParentId string                 `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	Name     string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// Region in which to search for the resource, such as `eu-north1` or `us-central1`.
+	// Applicable when `parent_id` is a project ID.
+	// If omitted, the project's region is used.
+	Region        string `protobuf:"bytes,3,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -181,11 +197,18 @@ func (x *GetByNameRequest) GetName() string {
 	return ""
 }
 
+func (x *GetByNameRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
 var File_nebius_common_v1_metadata_proto protoreflect.FileDescriptor
 
 const file_nebius_common_v1_metadata_proto_rawDesc = "" +
 	"\n" +
-	"\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\"\xa4\x03\n" +
+	"\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\"\xc3\x03\n" +
 	"\x10ResourceMetadata\x12\x14\n" +
 	"\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n" +
 	"\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bparentId\x12\x1c\n" +
@@ -195,13 +218,15 @@ const file_nebius_common_v1_metadata_proto_rawDesc = "" +
 	"created_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n" +
 	"\n" +
 	"updated_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n" +
-	"\x06labels\x18\a \x03(\v2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x1a9\n" +
+	"\x06labels\x18\a \x03(\v2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x12\x1d\n" +
+	"\x06region\x18\t \x01(\tB\x05\xbaJ\x02\x02\aR\x06region\x1a9\n" +
 	"\vLabelsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"X\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"p\n" +
 	"\x10GetByNameRequest\x12#\n" +
 	"\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bparentId\x12\x1f\n" +
-	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03(\x80\bR\x04nameBZ\n" +
+	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03(\x80\bR\x04name\x12\x16\n" +
+	"\x06region\x18\x03 \x01(\tR\x06regionBZ\n" +
 	"\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3"
 
 var (

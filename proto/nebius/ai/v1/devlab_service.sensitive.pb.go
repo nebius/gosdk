@@ -14,6 +14,9 @@ import (
 // func (x *ListDevlabsRequest) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListDevlabsRequest) LogValue() slog.Value // is not generated as no sensitive fields found
 
+// func (x *ListAggregatedDevlabsRequest) Sanitize()            // is not generated as no sensitive fields found
+// func (x *ListAggregatedDevlabsRequest) LogValue() slog.Value // is not generated as no sensitive fields found
+
 // Sanitize mutates [CreateDevlabRequest] to remove/mask all sensitive values.
 // Sensitive fields are marked with [(nebius.sensitive) = true].
 func (x *CreateDevlabRequest) Sanitize() {

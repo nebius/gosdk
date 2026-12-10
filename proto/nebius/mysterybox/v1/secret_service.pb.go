@@ -209,7 +209,12 @@ type GetSecretByNameRequest struct {
 	// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 	ParentId string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
 	// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
-	Name          string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// Region in which to search for the secret, such as `eu-north1` or
+	// `us-central1`.
+	//
+	// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
+	Region        string `protobuf:"bytes,4,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -261,6 +266,14 @@ func (x *GetSecretByNameRequest) GetName() string {
 }
 
 // Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
+func (x *GetSecretByNameRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 type ListSecretsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ParentId of the secret to return.
@@ -284,8 +297,12 @@ type ListSecretsRequest struct {
 	//
 	// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 	ShowScheduledForDeletion bool `protobuf:"varint,4,opt,name=show_scheduled_for_deletion,json=showScheduledForDeletion,proto3" json:"show_scheduled_for_deletion,omitempty"`
-	unknownFields            protoimpl.UnknownFields
-	sizeCache                protoimpl.SizeCache
+	// Region in which to list secrets, such as `eu-north1` or `us-central1`.
+	//
+	// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
+	Region        string `protobuf:"bytes,5,opt,name=region,proto3" json:"region,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ListSecretsRequest) Reset() {
@@ -351,6 +368,104 @@ func (x *ListSecretsRequest) GetShowScheduledForDeletion() bool {
 }
 
 // Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
+func (x *ListSecretsRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
+type ListAggregatedSecretsRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ParentId of the secret to return.
+	//
+	// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
+	ParentId string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	// The maximum number of results per page to return. If the number of available
+	// results is larger than [page_size], the service returns a [ListSecretsResponse.next_page_token]
+	// that can be used to get the next page of results in subsequent list requests.
+	// Default value: 100.
+	//
+	// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
+	PageSize int64 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// Page token. To get the next page of results, set [page_token] to the
+	// [ListSecretsResponse.next_page_token] returned by a previous list request.
+	//
+	// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
+	PageToken string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// By default, List operation doesn't include resources that are scheduled for deletion.
+	// If show_scheduled_for_deletion = true, the listing includes resources that are scheduled for deletion.
+	//
+	// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
+	ShowScheduledForDeletion bool `protobuf:"varint,4,opt,name=show_scheduled_for_deletion,json=showScheduledForDeletion,proto3" json:"show_scheduled_for_deletion,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *ListAggregatedSecretsRequest) Reset() {
+	*x = ListAggregatedSecretsRequest{}
+	mi := &file_nebius_mysterybox_v1_secret_service_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAggregatedSecretsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAggregatedSecretsRequest) ProtoMessage() {}
+
+func (x *ListAggregatedSecretsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_mysterybox_v1_secret_service_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAggregatedSecretsRequest.ProtoReflect.Descriptor instead.
+func (*ListAggregatedSecretsRequest) Descriptor() ([]byte, []int) {
+	return file_nebius_mysterybox_v1_secret_service_proto_rawDescGZIP(), []int{5}
+}
+
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
+func (x *ListAggregatedSecretsRequest) GetParentId() string {
+	if x != nil {
+		return x.ParentId
+	}
+	return ""
+}
+
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
+func (x *ListAggregatedSecretsRequest) GetPageSize() int64 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
+func (x *ListAggregatedSecretsRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
+func (x *ListAggregatedSecretsRequest) GetShowScheduledForDeletion() bool {
+	if x != nil {
+		return x.ShowScheduledForDeletion
+	}
+	return false
+}
+
+// Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
 type ListSecretsResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// This token allows you to get the next page of results for list requests. If the number
@@ -371,7 +486,7 @@ type ListSecretsResponse struct {
 
 func (x *ListSecretsResponse) Reset() {
 	*x = ListSecretsResponse{}
-	mi := &file_nebius_mysterybox_v1_secret_service_proto_msgTypes[5]
+	mi := &file_nebius_mysterybox_v1_secret_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -383,7 +498,7 @@ func (x *ListSecretsResponse) String() string {
 func (*ListSecretsResponse) ProtoMessage() {}
 
 func (x *ListSecretsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_mysterybox_v1_secret_service_proto_msgTypes[5]
+	mi := &file_nebius_mysterybox_v1_secret_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -396,7 +511,7 @@ func (x *ListSecretsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSecretsResponse.ProtoReflect.Descriptor instead.
 func (*ListSecretsResponse) Descriptor() ([]byte, []int) {
-	return file_nebius_mysterybox_v1_secret_service_proto_rawDescGZIP(), []int{5}
+	return file_nebius_mysterybox_v1_secret_service_proto_rawDescGZIP(), []int{6}
 }
 
 // Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
@@ -428,7 +543,7 @@ type DeleteSecretRequest struct {
 
 func (x *DeleteSecretRequest) Reset() {
 	*x = DeleteSecretRequest{}
-	mi := &file_nebius_mysterybox_v1_secret_service_proto_msgTypes[6]
+	mi := &file_nebius_mysterybox_v1_secret_service_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -440,7 +555,7 @@ func (x *DeleteSecretRequest) String() string {
 func (*DeleteSecretRequest) ProtoMessage() {}
 
 func (x *DeleteSecretRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_mysterybox_v1_secret_service_proto_msgTypes[6]
+	mi := &file_nebius_mysterybox_v1_secret_service_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -453,7 +568,7 @@ func (x *DeleteSecretRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteSecretRequest.ProtoReflect.Descriptor instead.
 func (*DeleteSecretRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_mysterybox_v1_secret_service_proto_rawDescGZIP(), []int{6}
+	return file_nebius_mysterybox_v1_secret_service_proto_rawDescGZIP(), []int{7}
 }
 
 // Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
@@ -483,7 +598,7 @@ type UndeleteSecretRequest struct {
 
 func (x *UndeleteSecretRequest) Reset() {
 	*x = UndeleteSecretRequest{}
-	mi := &file_nebius_mysterybox_v1_secret_service_proto_msgTypes[7]
+	mi := &file_nebius_mysterybox_v1_secret_service_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -495,7 +610,7 @@ func (x *UndeleteSecretRequest) String() string {
 func (*UndeleteSecretRequest) ProtoMessage() {}
 
 func (x *UndeleteSecretRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_mysterybox_v1_secret_service_proto_msgTypes[7]
+	mi := &file_nebius_mysterybox_v1_secret_service_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -508,7 +623,7 @@ func (x *UndeleteSecretRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UndeleteSecretRequest.ProtoReflect.Descriptor instead.
 func (*UndeleteSecretRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_mysterybox_v1_secret_service_proto_rawDescGZIP(), []int{7}
+	return file_nebius_mysterybox_v1_secret_service_proto_rawDescGZIP(), []int{8}
 }
 
 // Deprecated: The entire proto file nebius/mysterybox/v1/secret_service.proto is marked as deprecated.
@@ -541,16 +656,25 @@ const file_nebius_mysterybox_v1_secret_service_proto_rawDesc = "" +
 	"\x10GetSecretRequest\x12 \n" +
 	"\x02id\x18\x01 \x01(\tB\x10\xbaH\x03\xc8\x01\x01\xe2J\a\n" +
 	"\x05mbsecR\x02id\x12=\n" +
-	"\x1bshow_scheduled_for_deletion\x18\x02 \x01(\bR\x18showScheduledForDeletion\"e\n" +
+	"\x1bshow_scheduled_for_deletion\x18\x02 \x01(\bR\x18showScheduledForDeletion\"}\n" +
 	"\x16GetSecretByNameRequest\x12/\n" +
 	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
 	"\aprojectR\bparentId\x12\x1a\n" +
-	"\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name\"\xcf\x01\n" +
+	"\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name\x12\x16\n" +
+	"\x06region\x18\x04 \x01(\tR\x06region\"\xe7\x01\n" +
 	"\x12ListSecretsRequest\x12/\n" +
 	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
 	"\aprojectR\bparentId\x12*\n" +
 	"\tpage_size\x18\x02 \x01(\x03B\r\xbaH\n" +
 	"\xd8\x01\x01\"\x05\x18\xe8\a(\x00R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\x12=\n" +
+	"\x1bshow_scheduled_for_deletion\x18\x04 \x01(\bR\x18showScheduledForDeletion\x12\x16\n" +
+	"\x06region\x18\x05 \x01(\tR\x06region\"\xca\x01\n" +
+	"\x1cListAggregatedSecretsRequest\x12/\n" +
+	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
+	"\aprojectR\bparentId\x12\x1b\n" +
+	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
 	"\n" +
 	"page_token\x18\x03 \x01(\tR\tpageToken\x12=\n" +
 	"\x1bshow_scheduled_for_deletion\x18\x04 \x01(\bR\x18showScheduledForDeletion\"q\n" +
@@ -563,13 +687,14 @@ const file_nebius_mysterybox_v1_secret_service_proto_rawDesc = "" +
 	"\x15UndeleteSecretRequest\x12 \n" +
 	"\x02id\x18\x01 \x01(\tB\x10\xbaH\x03\xc8\x01\x01\xe2J\a\n" +
 	"\x05mbsecR\x02id\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name2\x9f\x06\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name2\x90\a\n" +
 	"\rSecretService\x12P\n" +
 	"\x06Create\x12).nebius.mysterybox.v1.CreateSecretRequest\x1a\x1b.nebius.common.v1.Operation\x12P\n" +
 	"\x06Update\x12).nebius.mysterybox.v1.UpdateSecretRequest\x1a\x1b.nebius.common.v1.Operation\x12K\n" +
 	"\x03Get\x12&.nebius.mysterybox.v1.GetSecretRequest\x1a\x1c.nebius.mysterybox.v1.Secret\x12W\n" +
 	"\tGetByName\x12,.nebius.mysterybox.v1.GetSecretByNameRequest\x1a\x1c.nebius.mysterybox.v1.Secret\x12[\n" +
-	"\x04List\x12(.nebius.mysterybox.v1.ListSecretsRequest\x1a).nebius.mysterybox.v1.ListSecretsResponse\x12P\n" +
+	"\x04List\x12(.nebius.mysterybox.v1.ListSecretsRequest\x1a).nebius.mysterybox.v1.ListSecretsResponse\x12o\n" +
+	"\x0eListAggregated\x122.nebius.mysterybox.v1.ListAggregatedSecretsRequest\x1a).nebius.mysterybox.v1.ListSecretsResponse\x12P\n" +
 	"\x06Delete\x12).nebius.mysterybox.v1.DeleteSecretRequest\x1a\x1b.nebius.common.v1.Operation\x12T\n" +
 	"\bUndelete\x12+.nebius.mysterybox.v1.UndeleteSecretRequest\x1a\x1b.nebius.common.v1.Operation\x1a\xbe\x01\xbaJ\x0ecpl.mysterybox\xd2J\xa6\x01\x12`The MysteryBox v1 API is deprecated. Use the SecretStash v1 API to access your existing secrets.\x1aBUse the 'secretstash v1' commands to access your existing secrets.\x88\x02\x01B\x94\x02\xd2J\xa6\x01\x12`The MysteryBox v1 API is deprecated. Use the SecretStash v1 API to access your existing secrets.\x1aBUse the 'secretstash v1' commands to access your existing secrets.\n" +
 	"\x1bai.nebius.pub.mysterybox.v1B\x12SecretServiceProtoP\x01Z2github.com/nebius/gosdk/proto/nebius/mysterybox/v1\xb8\x01\x01b\x06proto3"
@@ -586,43 +711,46 @@ func file_nebius_mysterybox_v1_secret_service_proto_rawDescGZIP() []byte {
 	return file_nebius_mysterybox_v1_secret_service_proto_rawDescData
 }
 
-var file_nebius_mysterybox_v1_secret_service_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_nebius_mysterybox_v1_secret_service_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_nebius_mysterybox_v1_secret_service_proto_goTypes = []any{
-	(*CreateSecretRequest)(nil),    // 0: nebius.mysterybox.v1.CreateSecretRequest
-	(*UpdateSecretRequest)(nil),    // 1: nebius.mysterybox.v1.UpdateSecretRequest
-	(*GetSecretRequest)(nil),       // 2: nebius.mysterybox.v1.GetSecretRequest
-	(*GetSecretByNameRequest)(nil), // 3: nebius.mysterybox.v1.GetSecretByNameRequest
-	(*ListSecretsRequest)(nil),     // 4: nebius.mysterybox.v1.ListSecretsRequest
-	(*ListSecretsResponse)(nil),    // 5: nebius.mysterybox.v1.ListSecretsResponse
-	(*DeleteSecretRequest)(nil),    // 6: nebius.mysterybox.v1.DeleteSecretRequest
-	(*UndeleteSecretRequest)(nil),  // 7: nebius.mysterybox.v1.UndeleteSecretRequest
-	(*v1.ResourceMetadata)(nil),    // 8: nebius.common.v1.ResourceMetadata
-	(*SecretSpec)(nil),             // 9: nebius.mysterybox.v1.SecretSpec
-	(*Secret)(nil),                 // 10: nebius.mysterybox.v1.Secret
-	(*v1.Operation)(nil),           // 11: nebius.common.v1.Operation
+	(*CreateSecretRequest)(nil),          // 0: nebius.mysterybox.v1.CreateSecretRequest
+	(*UpdateSecretRequest)(nil),          // 1: nebius.mysterybox.v1.UpdateSecretRequest
+	(*GetSecretRequest)(nil),             // 2: nebius.mysterybox.v1.GetSecretRequest
+	(*GetSecretByNameRequest)(nil),       // 3: nebius.mysterybox.v1.GetSecretByNameRequest
+	(*ListSecretsRequest)(nil),           // 4: nebius.mysterybox.v1.ListSecretsRequest
+	(*ListAggregatedSecretsRequest)(nil), // 5: nebius.mysterybox.v1.ListAggregatedSecretsRequest
+	(*ListSecretsResponse)(nil),          // 6: nebius.mysterybox.v1.ListSecretsResponse
+	(*DeleteSecretRequest)(nil),          // 7: nebius.mysterybox.v1.DeleteSecretRequest
+	(*UndeleteSecretRequest)(nil),        // 8: nebius.mysterybox.v1.UndeleteSecretRequest
+	(*v1.ResourceMetadata)(nil),          // 9: nebius.common.v1.ResourceMetadata
+	(*SecretSpec)(nil),                   // 10: nebius.mysterybox.v1.SecretSpec
+	(*Secret)(nil),                       // 11: nebius.mysterybox.v1.Secret
+	(*v1.Operation)(nil),                 // 12: nebius.common.v1.Operation
 }
 var file_nebius_mysterybox_v1_secret_service_proto_depIdxs = []int32{
-	8,  // 0: nebius.mysterybox.v1.CreateSecretRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	9,  // 1: nebius.mysterybox.v1.CreateSecretRequest.spec:type_name -> nebius.mysterybox.v1.SecretSpec
-	8,  // 2: nebius.mysterybox.v1.UpdateSecretRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	9,  // 3: nebius.mysterybox.v1.UpdateSecretRequest.spec:type_name -> nebius.mysterybox.v1.SecretSpec
-	10, // 4: nebius.mysterybox.v1.ListSecretsResponse.items:type_name -> nebius.mysterybox.v1.Secret
+	9,  // 0: nebius.mysterybox.v1.CreateSecretRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	10, // 1: nebius.mysterybox.v1.CreateSecretRequest.spec:type_name -> nebius.mysterybox.v1.SecretSpec
+	9,  // 2: nebius.mysterybox.v1.UpdateSecretRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	10, // 3: nebius.mysterybox.v1.UpdateSecretRequest.spec:type_name -> nebius.mysterybox.v1.SecretSpec
+	11, // 4: nebius.mysterybox.v1.ListSecretsResponse.items:type_name -> nebius.mysterybox.v1.Secret
 	0,  // 5: nebius.mysterybox.v1.SecretService.Create:input_type -> nebius.mysterybox.v1.CreateSecretRequest
 	1,  // 6: nebius.mysterybox.v1.SecretService.Update:input_type -> nebius.mysterybox.v1.UpdateSecretRequest
 	2,  // 7: nebius.mysterybox.v1.SecretService.Get:input_type -> nebius.mysterybox.v1.GetSecretRequest
 	3,  // 8: nebius.mysterybox.v1.SecretService.GetByName:input_type -> nebius.mysterybox.v1.GetSecretByNameRequest
 	4,  // 9: nebius.mysterybox.v1.SecretService.List:input_type -> nebius.mysterybox.v1.ListSecretsRequest
-	6,  // 10: nebius.mysterybox.v1.SecretService.Delete:input_type -> nebius.mysterybox.v1.DeleteSecretRequest
-	7,  // 11: nebius.mysterybox.v1.SecretService.Undelete:input_type -> nebius.mysterybox.v1.UndeleteSecretRequest
-	11, // 12: nebius.mysterybox.v1.SecretService.Create:output_type -> nebius.common.v1.Operation
-	11, // 13: nebius.mysterybox.v1.SecretService.Update:output_type -> nebius.common.v1.Operation
-	10, // 14: nebius.mysterybox.v1.SecretService.Get:output_type -> nebius.mysterybox.v1.Secret
-	10, // 15: nebius.mysterybox.v1.SecretService.GetByName:output_type -> nebius.mysterybox.v1.Secret
-	5,  // 16: nebius.mysterybox.v1.SecretService.List:output_type -> nebius.mysterybox.v1.ListSecretsResponse
-	11, // 17: nebius.mysterybox.v1.SecretService.Delete:output_type -> nebius.common.v1.Operation
-	11, // 18: nebius.mysterybox.v1.SecretService.Undelete:output_type -> nebius.common.v1.Operation
-	12, // [12:19] is the sub-list for method output_type
-	5,  // [5:12] is the sub-list for method input_type
+	5,  // 10: nebius.mysterybox.v1.SecretService.ListAggregated:input_type -> nebius.mysterybox.v1.ListAggregatedSecretsRequest
+	7,  // 11: nebius.mysterybox.v1.SecretService.Delete:input_type -> nebius.mysterybox.v1.DeleteSecretRequest
+	8,  // 12: nebius.mysterybox.v1.SecretService.Undelete:input_type -> nebius.mysterybox.v1.UndeleteSecretRequest
+	12, // 13: nebius.mysterybox.v1.SecretService.Create:output_type -> nebius.common.v1.Operation
+	12, // 14: nebius.mysterybox.v1.SecretService.Update:output_type -> nebius.common.v1.Operation
+	11, // 15: nebius.mysterybox.v1.SecretService.Get:output_type -> nebius.mysterybox.v1.Secret
+	11, // 16: nebius.mysterybox.v1.SecretService.GetByName:output_type -> nebius.mysterybox.v1.Secret
+	6,  // 17: nebius.mysterybox.v1.SecretService.List:output_type -> nebius.mysterybox.v1.ListSecretsResponse
+	6,  // 18: nebius.mysterybox.v1.SecretService.ListAggregated:output_type -> nebius.mysterybox.v1.ListSecretsResponse
+	12, // 19: nebius.mysterybox.v1.SecretService.Delete:output_type -> nebius.common.v1.Operation
+	12, // 20: nebius.mysterybox.v1.SecretService.Undelete:output_type -> nebius.common.v1.Operation
+	13, // [13:21] is the sub-list for method output_type
+	5,  // [5:13] is the sub-list for method input_type
 	5,  // [5:5] is the sub-list for extension type_name
 	5,  // [5:5] is the sub-list for extension extendee
 	0,  // [0:5] is the sub-list for field type_name
@@ -640,7 +768,7 @@ func file_nebius_mysterybox_v1_secret_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nebius_mysterybox_v1_secret_service_proto_rawDesc), len(file_nebius_mysterybox_v1_secret_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   8,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

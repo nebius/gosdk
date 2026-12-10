@@ -127,7 +127,10 @@ type ListImagesRequest struct {
 	PageSize  int64                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	PageToken string                 `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	// Deprecated: Marked as deprecated in nebius/compute/v1/image_service.proto.
-	Filter        string `protobuf:"bytes,4,opt,name=filter,proto3" json:"filter,omitempty"`
+	Filter string `protobuf:"bytes,4,opt,name=filter,proto3" json:"filter,omitempty"`
+	// Region in which to list resources, such as `eu-north1` or `us-central1`.
+	// If omitted, the default resource region is used.
+	Region        string `protobuf:"bytes,5,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -191,6 +194,73 @@ func (x *ListImagesRequest) GetFilter() string {
 	return ""
 }
 
+func (x *ListImagesRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+type ListAggregatedImagesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ParentId      string                 `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	PageSize      int64                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken     string                 `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListAggregatedImagesRequest) Reset() {
+	*x = ListAggregatedImagesRequest{}
+	mi := &file_nebius_compute_v1_image_service_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAggregatedImagesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAggregatedImagesRequest) ProtoMessage() {}
+
+func (x *ListAggregatedImagesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_compute_v1_image_service_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAggregatedImagesRequest.ProtoReflect.Descriptor instead.
+func (*ListAggregatedImagesRequest) Descriptor() ([]byte, []int) {
+	return file_nebius_compute_v1_image_service_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *ListAggregatedImagesRequest) GetParentId() string {
+	if x != nil {
+		return x.ParentId
+	}
+	return ""
+}
+
+func (x *ListAggregatedImagesRequest) GetPageSize() int64 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListAggregatedImagesRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
 type CreateImageRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Metadata      *v1.ResourceMetadata   `protobuf:"bytes,1,opt,name=metadata,proto3" json:"metadata,omitempty"`
@@ -201,7 +271,7 @@ type CreateImageRequest struct {
 
 func (x *CreateImageRequest) Reset() {
 	*x = CreateImageRequest{}
-	mi := &file_nebius_compute_v1_image_service_proto_msgTypes[3]
+	mi := &file_nebius_compute_v1_image_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -213,7 +283,7 @@ func (x *CreateImageRequest) String() string {
 func (*CreateImageRequest) ProtoMessage() {}
 
 func (x *CreateImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_image_service_proto_msgTypes[3]
+	mi := &file_nebius_compute_v1_image_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -226,7 +296,7 @@ func (x *CreateImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateImageRequest.ProtoReflect.Descriptor instead.
 func (*CreateImageRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_image_service_proto_rawDescGZIP(), []int{3}
+	return file_nebius_compute_v1_image_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *CreateImageRequest) GetMetadata() *v1.ResourceMetadata {
@@ -253,7 +323,7 @@ type UpdateImageRequest struct {
 
 func (x *UpdateImageRequest) Reset() {
 	*x = UpdateImageRequest{}
-	mi := &file_nebius_compute_v1_image_service_proto_msgTypes[4]
+	mi := &file_nebius_compute_v1_image_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -265,7 +335,7 @@ func (x *UpdateImageRequest) String() string {
 func (*UpdateImageRequest) ProtoMessage() {}
 
 func (x *UpdateImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_image_service_proto_msgTypes[4]
+	mi := &file_nebius_compute_v1_image_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -278,7 +348,7 @@ func (x *UpdateImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateImageRequest.ProtoReflect.Descriptor instead.
 func (*UpdateImageRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_image_service_proto_rawDescGZIP(), []int{4}
+	return file_nebius_compute_v1_image_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *UpdateImageRequest) GetMetadata() *v1.ResourceMetadata {
@@ -304,7 +374,7 @@ type DeleteImageRequest struct {
 
 func (x *DeleteImageRequest) Reset() {
 	*x = DeleteImageRequest{}
-	mi := &file_nebius_compute_v1_image_service_proto_msgTypes[5]
+	mi := &file_nebius_compute_v1_image_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -316,7 +386,7 @@ func (x *DeleteImageRequest) String() string {
 func (*DeleteImageRequest) ProtoMessage() {}
 
 func (x *DeleteImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_image_service_proto_msgTypes[5]
+	mi := &file_nebius_compute_v1_image_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -329,7 +399,7 @@ func (x *DeleteImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteImageRequest.ProtoReflect.Descriptor instead.
 func (*DeleteImageRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_image_service_proto_rawDescGZIP(), []int{5}
+	return file_nebius_compute_v1_image_service_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *DeleteImageRequest) GetId() string {
@@ -349,7 +419,7 @@ type ListImagesResponse struct {
 
 func (x *ListImagesResponse) Reset() {
 	*x = ListImagesResponse{}
-	mi := &file_nebius_compute_v1_image_service_proto_msgTypes[6]
+	mi := &file_nebius_compute_v1_image_service_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -361,7 +431,7 @@ func (x *ListImagesResponse) String() string {
 func (*ListImagesResponse) ProtoMessage() {}
 
 func (x *ListImagesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_image_service_proto_msgTypes[6]
+	mi := &file_nebius_compute_v1_image_service_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -374,7 +444,7 @@ func (x *ListImagesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListImagesResponse.ProtoReflect.Descriptor instead.
 func (*ListImagesResponse) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_image_service_proto_rawDescGZIP(), []int{6}
+	return file_nebius_compute_v1_image_service_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ListImagesResponse) GetItems() []*Image {
@@ -404,7 +474,7 @@ type ListPublicRequest struct {
 
 func (x *ListPublicRequest) Reset() {
 	*x = ListPublicRequest{}
-	mi := &file_nebius_compute_v1_image_service_proto_msgTypes[7]
+	mi := &file_nebius_compute_v1_image_service_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -416,7 +486,7 @@ func (x *ListPublicRequest) String() string {
 func (*ListPublicRequest) ProtoMessage() {}
 
 func (x *ListPublicRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_image_service_proto_msgTypes[7]
+	mi := &file_nebius_compute_v1_image_service_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -429,7 +499,7 @@ func (x *ListPublicRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPublicRequest.ProtoReflect.Descriptor instead.
 func (*ListPublicRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_image_service_proto_rawDescGZIP(), []int{7}
+	return file_nebius_compute_v1_image_service_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ListPublicRequest) GetRegion() string {
@@ -464,7 +534,7 @@ const file_nebius_compute_v1_image_service_proto_rawDesc = "" +
 	"\x1dGetImageLatestByFamilyRequest\x12!\n" +
 	"\fimage_family\x18\x01 \x01(\tR\vimageFamily\x12)\n" +
 	"\tparent_id\x18\x02 \x01(\tB\f\xe2J\t\n" +
-	"\aprojectR\bparentId\"\xe4\x01\n" +
+	"\aprojectR\bparentId\"\xfc\x01\n" +
 	"\x11ListImagesRequest\x12)\n" +
 	"\tparent_id\x18\x01 \x01(\tB\f\xe2J\t\n" +
 	"\aprojectR\bparentId\x12\x1b\n" +
@@ -473,7 +543,14 @@ const file_nebius_compute_v1_image_service_proto_rawDesc = "" +
 	"page_token\x18\x03 \x01(\tR\tpageToken\x12h\n" +
 	"\x06filter\x18\x04 \x01(\tBP\xd2JK\n" +
 	"\n" +
-	"2025-06-16\x12=it is not implemented, filtering could be done on client side\x18\x01R\x06filter\"\x94\x01\n" +
+	"2025-06-16\x12=it is not implemented, filtering could be done on client side\x18\x01R\x06filter\x12\x16\n" +
+	"\x06region\x18\x05 \x01(\tR\x06region\"\x84\x01\n" +
+	"\x1bListAggregatedImagesRequest\x12)\n" +
+	"\tparent_id\x18\x01 \x01(\tB\f\xe2J\t\n" +
+	"\aprojectR\bparentId\x12\x1b\n" +
+	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\"\x94\x01\n" +
 	"\x12CreateImageRequest\x12L\n" +
 	"\bmetadata\x18\x01 \x01(\v2\".nebius.common.v1.ResourceMetadataB\f\xe2J\t\x12\aprojectR\bmetadata\x120\n" +
 	"\x04spec\x18\x02 \x01(\v2\x1c.nebius.compute.v1.ImageSpecR\x04spec\"\x94\x01\n" +
@@ -490,12 +567,13 @@ const file_nebius_compute_v1_image_service_proto_rawDesc = "" +
 	"\x06region\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x06region\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
 	"\n" +
-	"page_token\x18\x03 \x01(\tR\tpageToken2\xb1\x06\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken2\x9a\a\n" +
 	"\fImageService\x12C\n" +
 	"\x03Get\x12\".nebius.compute.v1.GetImageRequest\x1a\x18.nebius.compute.v1.Image\x12I\n" +
 	"\tGetByName\x12\".nebius.common.v1.GetByNameRequest\x1a\x18.nebius.compute.v1.Image\x12_\n" +
 	"\x11GetLatestByFamily\x120.nebius.compute.v1.GetImageLatestByFamilyRequest\x1a\x18.nebius.compute.v1.Image\x12S\n" +
-	"\x04List\x12$.nebius.compute.v1.ListImagesRequest\x1a%.nebius.compute.v1.ListImagesResponse\x12L\n" +
+	"\x04List\x12$.nebius.compute.v1.ListImagesRequest\x1a%.nebius.compute.v1.ListImagesResponse\x12g\n" +
+	"\x0eListAggregated\x12..nebius.compute.v1.ListAggregatedImagesRequest\x1a%.nebius.compute.v1.ListImagesResponse\x12L\n" +
 	"\x06Create\x12%.nebius.compute.v1.CreateImageRequest\x1a\x1b.nebius.common.v1.Operation\x12L\n" +
 	"\x06Update\x12%.nebius.compute.v1.UpdateImageRequest\x1a\x1b.nebius.common.v1.Operation\x12L\n" +
 	"\x06Delete\x12%.nebius.compute.v1.DeleteImageRequest\x1a\x1b.nebius.common.v1.Operation\x12\x89\x01\n" +
@@ -519,50 +597,53 @@ func file_nebius_compute_v1_image_service_proto_rawDescGZIP() []byte {
 	return file_nebius_compute_v1_image_service_proto_rawDescData
 }
 
-var file_nebius_compute_v1_image_service_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_nebius_compute_v1_image_service_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_nebius_compute_v1_image_service_proto_goTypes = []any{
 	(*GetImageRequest)(nil),               // 0: nebius.compute.v1.GetImageRequest
 	(*GetImageLatestByFamilyRequest)(nil), // 1: nebius.compute.v1.GetImageLatestByFamilyRequest
 	(*ListImagesRequest)(nil),             // 2: nebius.compute.v1.ListImagesRequest
-	(*CreateImageRequest)(nil),            // 3: nebius.compute.v1.CreateImageRequest
-	(*UpdateImageRequest)(nil),            // 4: nebius.compute.v1.UpdateImageRequest
-	(*DeleteImageRequest)(nil),            // 5: nebius.compute.v1.DeleteImageRequest
-	(*ListImagesResponse)(nil),            // 6: nebius.compute.v1.ListImagesResponse
-	(*ListPublicRequest)(nil),             // 7: nebius.compute.v1.ListPublicRequest
-	(*v1.ResourceMetadata)(nil),           // 8: nebius.common.v1.ResourceMetadata
-	(*ImageSpec)(nil),                     // 9: nebius.compute.v1.ImageSpec
-	(*Image)(nil),                         // 10: nebius.compute.v1.Image
-	(*v1.GetByNameRequest)(nil),           // 11: nebius.common.v1.GetByNameRequest
-	(*ListOperationsByParentRequest)(nil), // 12: nebius.compute.v1.ListOperationsByParentRequest
-	(*v1.Operation)(nil),                  // 13: nebius.common.v1.Operation
-	(*v1.ListOperationsResponse)(nil),     // 14: nebius.common.v1.ListOperationsResponse
+	(*ListAggregatedImagesRequest)(nil),   // 3: nebius.compute.v1.ListAggregatedImagesRequest
+	(*CreateImageRequest)(nil),            // 4: nebius.compute.v1.CreateImageRequest
+	(*UpdateImageRequest)(nil),            // 5: nebius.compute.v1.UpdateImageRequest
+	(*DeleteImageRequest)(nil),            // 6: nebius.compute.v1.DeleteImageRequest
+	(*ListImagesResponse)(nil),            // 7: nebius.compute.v1.ListImagesResponse
+	(*ListPublicRequest)(nil),             // 8: nebius.compute.v1.ListPublicRequest
+	(*v1.ResourceMetadata)(nil),           // 9: nebius.common.v1.ResourceMetadata
+	(*ImageSpec)(nil),                     // 10: nebius.compute.v1.ImageSpec
+	(*Image)(nil),                         // 11: nebius.compute.v1.Image
+	(*v1.GetByNameRequest)(nil),           // 12: nebius.common.v1.GetByNameRequest
+	(*ListOperationsByParentRequest)(nil), // 13: nebius.compute.v1.ListOperationsByParentRequest
+	(*v1.Operation)(nil),                  // 14: nebius.common.v1.Operation
+	(*v1.ListOperationsResponse)(nil),     // 15: nebius.common.v1.ListOperationsResponse
 }
 var file_nebius_compute_v1_image_service_proto_depIdxs = []int32{
-	8,  // 0: nebius.compute.v1.CreateImageRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	9,  // 1: nebius.compute.v1.CreateImageRequest.spec:type_name -> nebius.compute.v1.ImageSpec
-	8,  // 2: nebius.compute.v1.UpdateImageRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	9,  // 3: nebius.compute.v1.UpdateImageRequest.spec:type_name -> nebius.compute.v1.ImageSpec
-	10, // 4: nebius.compute.v1.ListImagesResponse.items:type_name -> nebius.compute.v1.Image
+	9,  // 0: nebius.compute.v1.CreateImageRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	10, // 1: nebius.compute.v1.CreateImageRequest.spec:type_name -> nebius.compute.v1.ImageSpec
+	9,  // 2: nebius.compute.v1.UpdateImageRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	10, // 3: nebius.compute.v1.UpdateImageRequest.spec:type_name -> nebius.compute.v1.ImageSpec
+	11, // 4: nebius.compute.v1.ListImagesResponse.items:type_name -> nebius.compute.v1.Image
 	0,  // 5: nebius.compute.v1.ImageService.Get:input_type -> nebius.compute.v1.GetImageRequest
-	11, // 6: nebius.compute.v1.ImageService.GetByName:input_type -> nebius.common.v1.GetByNameRequest
+	12, // 6: nebius.compute.v1.ImageService.GetByName:input_type -> nebius.common.v1.GetByNameRequest
 	1,  // 7: nebius.compute.v1.ImageService.GetLatestByFamily:input_type -> nebius.compute.v1.GetImageLatestByFamilyRequest
 	2,  // 8: nebius.compute.v1.ImageService.List:input_type -> nebius.compute.v1.ListImagesRequest
-	3,  // 9: nebius.compute.v1.ImageService.Create:input_type -> nebius.compute.v1.CreateImageRequest
-	4,  // 10: nebius.compute.v1.ImageService.Update:input_type -> nebius.compute.v1.UpdateImageRequest
-	5,  // 11: nebius.compute.v1.ImageService.Delete:input_type -> nebius.compute.v1.DeleteImageRequest
-	12, // 12: nebius.compute.v1.ImageService.ListOperationsByParent:input_type -> nebius.compute.v1.ListOperationsByParentRequest
-	7,  // 13: nebius.compute.v1.ImageService.ListPublic:input_type -> nebius.compute.v1.ListPublicRequest
-	10, // 14: nebius.compute.v1.ImageService.Get:output_type -> nebius.compute.v1.Image
-	10, // 15: nebius.compute.v1.ImageService.GetByName:output_type -> nebius.compute.v1.Image
-	10, // 16: nebius.compute.v1.ImageService.GetLatestByFamily:output_type -> nebius.compute.v1.Image
-	6,  // 17: nebius.compute.v1.ImageService.List:output_type -> nebius.compute.v1.ListImagesResponse
-	13, // 18: nebius.compute.v1.ImageService.Create:output_type -> nebius.common.v1.Operation
-	13, // 19: nebius.compute.v1.ImageService.Update:output_type -> nebius.common.v1.Operation
-	13, // 20: nebius.compute.v1.ImageService.Delete:output_type -> nebius.common.v1.Operation
-	14, // 21: nebius.compute.v1.ImageService.ListOperationsByParent:output_type -> nebius.common.v1.ListOperationsResponse
-	6,  // 22: nebius.compute.v1.ImageService.ListPublic:output_type -> nebius.compute.v1.ListImagesResponse
-	14, // [14:23] is the sub-list for method output_type
-	5,  // [5:14] is the sub-list for method input_type
+	3,  // 9: nebius.compute.v1.ImageService.ListAggregated:input_type -> nebius.compute.v1.ListAggregatedImagesRequest
+	4,  // 10: nebius.compute.v1.ImageService.Create:input_type -> nebius.compute.v1.CreateImageRequest
+	5,  // 11: nebius.compute.v1.ImageService.Update:input_type -> nebius.compute.v1.UpdateImageRequest
+	6,  // 12: nebius.compute.v1.ImageService.Delete:input_type -> nebius.compute.v1.DeleteImageRequest
+	13, // 13: nebius.compute.v1.ImageService.ListOperationsByParent:input_type -> nebius.compute.v1.ListOperationsByParentRequest
+	8,  // 14: nebius.compute.v1.ImageService.ListPublic:input_type -> nebius.compute.v1.ListPublicRequest
+	11, // 15: nebius.compute.v1.ImageService.Get:output_type -> nebius.compute.v1.Image
+	11, // 16: nebius.compute.v1.ImageService.GetByName:output_type -> nebius.compute.v1.Image
+	11, // 17: nebius.compute.v1.ImageService.GetLatestByFamily:output_type -> nebius.compute.v1.Image
+	7,  // 18: nebius.compute.v1.ImageService.List:output_type -> nebius.compute.v1.ListImagesResponse
+	7,  // 19: nebius.compute.v1.ImageService.ListAggregated:output_type -> nebius.compute.v1.ListImagesResponse
+	14, // 20: nebius.compute.v1.ImageService.Create:output_type -> nebius.common.v1.Operation
+	14, // 21: nebius.compute.v1.ImageService.Update:output_type -> nebius.common.v1.Operation
+	14, // 22: nebius.compute.v1.ImageService.Delete:output_type -> nebius.common.v1.Operation
+	15, // 23: nebius.compute.v1.ImageService.ListOperationsByParent:output_type -> nebius.common.v1.ListOperationsResponse
+	7,  // 24: nebius.compute.v1.ImageService.ListPublic:output_type -> nebius.compute.v1.ListImagesResponse
+	15, // [15:25] is the sub-list for method output_type
+	5,  // [5:15] is the sub-list for method input_type
 	5,  // [5:5] is the sub-list for extension type_name
 	5,  // [5:5] is the sub-list for extension extendee
 	0,  // [0:5] is the sub-list for field type_name
@@ -581,7 +662,7 @@ func file_nebius_compute_v1_image_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nebius_compute_v1_image_service_proto_rawDesc), len(file_nebius_compute_v1_image_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   8,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

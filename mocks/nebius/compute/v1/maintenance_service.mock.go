@@ -128,3 +128,47 @@ func (c *MockMaintenanceServiceListActiveCall) DoAndReturn(f func(context.Contex
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
+
+// ListActiveAggregated mocks base method.
+func (m *MockMaintenanceService) ListActiveAggregated(arg0 context.Context, arg1 *v1.ListActiveAggregatedMaintenanceEventsRequest, arg2 ...grpc.CallOption) (*v1.ListMaintenanceEventsResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{arg0, arg1}
+	for _, a := range arg2 {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "ListActiveAggregated", varargs...)
+	ret0, _ := ret[0].(*v1.ListMaintenanceEventsResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListActiveAggregated indicates an expected call of ListActiveAggregated.
+func (mr *MockMaintenanceServiceMockRecorder) ListActiveAggregated(arg0, arg1 any, arg2 ...any) *MockMaintenanceServiceListActiveAggregatedCall {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{arg0, arg1}, arg2...)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListActiveAggregated", reflect.TypeOf((*MockMaintenanceService)(nil).ListActiveAggregated), varargs...)
+	return &MockMaintenanceServiceListActiveAggregatedCall{Call: call}
+}
+
+// MockMaintenanceServiceListActiveAggregatedCall wrap *gomock.Call
+type MockMaintenanceServiceListActiveAggregatedCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockMaintenanceServiceListActiveAggregatedCall) Return(arg0 *v1.ListMaintenanceEventsResponse, arg1 error) *MockMaintenanceServiceListActiveAggregatedCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockMaintenanceServiceListActiveAggregatedCall) Do(f func(context.Context, *v1.ListActiveAggregatedMaintenanceEventsRequest, ...grpc.CallOption) (*v1.ListMaintenanceEventsResponse, error)) *MockMaintenanceServiceListActiveAggregatedCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockMaintenanceServiceListActiveAggregatedCall) DoAndReturn(f func(context.Context, *v1.ListActiveAggregatedMaintenanceEventsRequest, ...grpc.CallOption) (*v1.ListMaintenanceEventsResponse, error)) *MockMaintenanceServiceListActiveAggregatedCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}

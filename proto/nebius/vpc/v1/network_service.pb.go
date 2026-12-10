@@ -74,7 +74,9 @@ type GetNetworkByNameRequest struct {
 	// ID of the parent project.
 	ParentId string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
 	// Name of the network.
-	Name          string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// Region in which to search for the resource, such as `eu-north1` or `us-central1`.
+	Region        string `protobuf:"bytes,3,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -123,10 +125,20 @@ func (x *GetNetworkByNameRequest) GetName() string {
 	return ""
 }
 
+func (x *GetNetworkByNameRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
 type GetDefaultNetworkRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID of the parent project.
-	ParentId      string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	ParentId string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	// Region in which to search for the resource, such as `eu-north1` or
+	// `us-central1`.
+	Region        string `protobuf:"bytes,2,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -164,6 +176,13 @@ func (*GetDefaultNetworkRequest) Descriptor() ([]byte, []int) {
 func (x *GetDefaultNetworkRequest) GetParentId() string {
 	if x != nil {
 		return x.ParentId
+	}
+	return ""
+}
+
+func (x *GetDefaultNetworkRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
 	}
 	return ""
 }
@@ -227,7 +246,9 @@ type ListNetworksRequest struct {
 	// Maximum number of networks to return.
 	PageSize int64 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	// Token to retrieve the next page of networks.
-	PageToken     string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	PageToken string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// Region in which to list networks, such as `eu-north1` or `us-central1`.
+	Region        string `protobuf:"bytes,4,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -279,6 +300,13 @@ func (x *ListNetworksRequest) GetPageSize() int64 {
 func (x *ListNetworksRequest) GetPageToken() string {
 	if x != nil {
 		return x.PageToken
+	}
+	return ""
+}
+
+func (x *ListNetworksRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
 	}
 	return ""
 }
@@ -601,23 +629,26 @@ const file_nebius_vpc_v1_network_service_proto_rawDesc = "" +
 	"\x11GetNetworkRequest\x12%\n" +
 	"\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\f\n" +
 	"\n" +
-	"vpcnetworkR\x02id\"f\n" +
+	"vpcnetworkR\x02id\"~\n" +
 	"\x17GetNetworkByNameRequest\x12/\n" +
 	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
 	"\aprojectR\bparentId\x12\x1a\n" +
-	"\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name\"K\n" +
+	"\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name\x12\x16\n" +
+	"\x06region\x18\x03 \x01(\tR\x06region\"c\n" +
 	"\x18GetDefaultNetworkRequest\x12/\n" +
 	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
-	"\aprojectR\bparentId\"|\n" +
+	"\aprojectR\bparentId\x12\x16\n" +
+	"\x06region\x18\x02 \x01(\tR\x06region\"|\n" +
 	"\x19GetDefaultNetworkResponse\x120\n" +
 	"\anetwork\x18\x01 \x01(\v2\x16.nebius.vpc.v1.NetworkR\anetwork\x12-\n" +
-	"\x06subnet\x18\x02 \x01(\v2\x15.nebius.vpc.v1.SubnetR\x06subnet\"\x82\x01\n" +
+	"\x06subnet\x18\x02 \x01(\v2\x15.nebius.vpc.v1.SubnetR\x06subnet\"\x9a\x01\n" +
 	"\x13ListNetworksRequest\x12/\n" +
 	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
 	"\aprojectR\bparentId\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
 	"\n" +
-	"page_token\x18\x03 \x01(\tR\tpageToken\"\x8c\x01\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n" +
+	"\x06region\x18\x04 \x01(\tR\x06region\"\x8c\x01\n" +
 	"\x1dListAggregatedNetworksRequest\x12/\n" +
 	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
 	"\aprojectR\bparentId\x12\x1b\n" +

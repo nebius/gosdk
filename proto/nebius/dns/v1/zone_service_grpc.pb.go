@@ -20,13 +20,14 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	ZoneService_Get_FullMethodName           = "/nebius.dns.v1.ZoneService/Get"
-	ZoneService_GetByName_FullMethodName     = "/nebius.dns.v1.ZoneService/GetByName"
-	ZoneService_List_FullMethodName          = "/nebius.dns.v1.ZoneService/List"
-	ZoneService_ListByNetwork_FullMethodName = "/nebius.dns.v1.ZoneService/ListByNetwork"
-	ZoneService_Create_FullMethodName        = "/nebius.dns.v1.ZoneService/Create"
-	ZoneService_Update_FullMethodName        = "/nebius.dns.v1.ZoneService/Update"
-	ZoneService_Delete_FullMethodName        = "/nebius.dns.v1.ZoneService/Delete"
+	ZoneService_Get_FullMethodName            = "/nebius.dns.v1.ZoneService/Get"
+	ZoneService_GetByName_FullMethodName      = "/nebius.dns.v1.ZoneService/GetByName"
+	ZoneService_List_FullMethodName           = "/nebius.dns.v1.ZoneService/List"
+	ZoneService_ListAggregated_FullMethodName = "/nebius.dns.v1.ZoneService/ListAggregated"
+	ZoneService_ListByNetwork_FullMethodName  = "/nebius.dns.v1.ZoneService/ListByNetwork"
+	ZoneService_Create_FullMethodName         = "/nebius.dns.v1.ZoneService/Create"
+	ZoneService_Update_FullMethodName         = "/nebius.dns.v1.ZoneService/Update"
+	ZoneService_Delete_FullMethodName         = "/nebius.dns.v1.ZoneService/Delete"
 )
 
 // ZoneServiceClient is the client API for ZoneService service.
@@ -39,6 +40,8 @@ type ZoneServiceClient interface {
 	GetByName(ctx context.Context, in *v1.GetByNameRequest, opts ...grpc.CallOption) (*Zone, error)
 	// Lists DNS zones within the specified parent.
 	List(ctx context.Context, in *ListZonesRequest, opts ...grpc.CallOption) (*ListZonesResponse, error)
+	// Lists DNS zones within the specified parent across available regions.
+	ListAggregated(ctx context.Context, in *ListAggregatedZonesRequest, opts ...grpc.CallOption) (*ListZonesResponse, error)
 	// Lists DNS zones in the specified virtual network
 	ListByNetwork(ctx context.Context, in *ListZonesByNetworkRequest, opts ...grpc.CallOption) (*ListZonesResponse, error)
 	// Creates a DNS zone
@@ -78,6 +81,15 @@ func (c *zoneServiceClient) GetByName(ctx context.Context, in *v1.GetByNameReque
 func (c *zoneServiceClient) List(ctx context.Context, in *ListZonesRequest, opts ...grpc.CallOption) (*ListZonesResponse, error) {
 	out := new(ListZonesResponse)
 	err := c.cc.Invoke(ctx, ZoneService_List_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *zoneServiceClient) ListAggregated(ctx context.Context, in *ListAggregatedZonesRequest, opts ...grpc.CallOption) (*ListZonesResponse, error) {
+	out := new(ListZonesResponse)
+	err := c.cc.Invoke(ctx, ZoneService_ListAggregated_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -130,6 +142,8 @@ type ZoneServiceServer interface {
 	GetByName(context.Context, *v1.GetByNameRequest) (*Zone, error)
 	// Lists DNS zones within the specified parent.
 	List(context.Context, *ListZonesRequest) (*ListZonesResponse, error)
+	// Lists DNS zones within the specified parent across available regions.
+	ListAggregated(context.Context, *ListAggregatedZonesRequest) (*ListZonesResponse, error)
 	// Lists DNS zones in the specified virtual network
 	ListByNetwork(context.Context, *ListZonesByNetworkRequest) (*ListZonesResponse, error)
 	// Creates a DNS zone
@@ -152,6 +166,9 @@ func (UnimplementedZoneServiceServer) GetByName(context.Context, *v1.GetByNameRe
 }
 func (UnimplementedZoneServiceServer) List(context.Context, *ListZonesRequest) (*ListZonesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedZoneServiceServer) ListAggregated(context.Context, *ListAggregatedZonesRequest) (*ListZonesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListAggregated not implemented")
 }
 func (UnimplementedZoneServiceServer) ListByNetwork(context.Context, *ListZonesByNetworkRequest) (*ListZonesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListByNetwork not implemented")
@@ -227,6 +244,24 @@ func _ZoneService_List_Handler(srv interface{}, ctx context.Context, dec func(in
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(ZoneServiceServer).List(ctx, req.(*ListZonesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ZoneService_ListAggregated_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAggregatedZonesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ZoneServiceServer).ListAggregated(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ZoneService_ListAggregated_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ZoneServiceServer).ListAggregated(ctx, req.(*ListAggregatedZonesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -321,6 +356,10 @@ var ZoneService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "List",
 			Handler:    _ZoneService_List_Handler,
+		},
+		{
+			MethodName: "ListAggregated",
+			Handler:    _ZoneService_ListAggregated_Handler,
 		},
 		{
 			MethodName: "ListByNetwork",

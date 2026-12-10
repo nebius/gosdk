@@ -75,6 +75,7 @@ type ListK8SReleasesRequest struct {
 	PageToken     string                 `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	Filter        string                 `protobuf:"bytes,4,opt,name=filter,proto3" json:"filter,omitempty"`
 	ClusterId     string                 `protobuf:"bytes,5,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
+	Region        string                 `protobuf:"bytes,6,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -140,6 +141,13 @@ func (x *ListK8SReleasesRequest) GetFilter() string {
 func (x *ListK8SReleasesRequest) GetClusterId() string {
 	if x != nil {
 		return x.ClusterId
+	}
+	return ""
+}
+
+func (x *ListK8SReleasesRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
 	}
 	return ""
 }
@@ -351,7 +359,7 @@ const file_nebius_applications_v1alpha1_k8s_release_service_proto_rawDesc = "" +
 	"6nebius/applications/v1alpha1/k8s_release_service.proto\x12\x1cnebius.applications.v1alpha1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a.nebius/applications/v1alpha1/k8s_release.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\"E\n" +
 	"\x14GetK8sReleaseRequest\x12-\n" +
 	"\x02id\x18\x01 \x01(\tB\x1d\xbaH\x03\xc8\x01\x01\xe2J\x14\n" +
-	"\x12applicationreleaseR\x02id\"\xd4\x01\n" +
+	"\x12applicationreleaseR\x02id\"\xec\x01\n" +
 	"\x16ListK8sReleasesRequest\x12/\n" +
 	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
 	"\aprojectR\bparentId\x12\x1b\n" +
@@ -361,7 +369,8 @@ const file_nebius_applications_v1alpha1_k8s_release_service_proto_rawDesc = "" +
 	"\x06filter\x18\x04 \x01(\tR\x06filter\x125\n" +
 	"\n" +
 	"cluster_id\x18\x05 \x01(\tB\x16\xbaH\x03\xc8\x01\x01\xe2J\r\n" +
-	"\vmk8sclusterR\tclusterId\"\xa9\x01\n" +
+	"\vmk8sclusterR\tclusterId\x12\x16\n" +
+	"\x06region\x18\x06 \x01(\tR\x06region\"\xa9\x01\n" +
 	"\x17CreateK8sReleaseRequest\x12L\n" +
 	"\bmetadata\x18\x01 \x01(\v2\".nebius.common.v1.ResourceMetadataB\f\xe2J\t\x12\aprojectR\bmetadata\x12@\n" +
 	"\x04spec\x18\x02 \x01(\v2,.nebius.applications.v1alpha1.K8sReleaseSpecR\x04spec\"\xa9\x01\n" +

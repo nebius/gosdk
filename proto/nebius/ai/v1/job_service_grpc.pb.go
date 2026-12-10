@@ -20,13 +20,14 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	JobService_Get_FullMethodName       = "/nebius.ai.v1.JobService/Get"
-	JobService_GetByName_FullMethodName = "/nebius.ai.v1.JobService/GetByName"
-	JobService_List_FullMethodName      = "/nebius.ai.v1.JobService/List"
-	JobService_Create_FullMethodName    = "/nebius.ai.v1.JobService/Create"
-	JobService_Delete_FullMethodName    = "/nebius.ai.v1.JobService/Delete"
-	JobService_Cancel_FullMethodName    = "/nebius.ai.v1.JobService/Cancel"
-	JobService_Restart_FullMethodName   = "/nebius.ai.v1.JobService/Restart"
+	JobService_Get_FullMethodName            = "/nebius.ai.v1.JobService/Get"
+	JobService_GetByName_FullMethodName      = "/nebius.ai.v1.JobService/GetByName"
+	JobService_List_FullMethodName           = "/nebius.ai.v1.JobService/List"
+	JobService_ListAggregated_FullMethodName = "/nebius.ai.v1.JobService/ListAggregated"
+	JobService_Create_FullMethodName         = "/nebius.ai.v1.JobService/Create"
+	JobService_Delete_FullMethodName         = "/nebius.ai.v1.JobService/Delete"
+	JobService_Cancel_FullMethodName         = "/nebius.ai.v1.JobService/Cancel"
+	JobService_Restart_FullMethodName        = "/nebius.ai.v1.JobService/Restart"
 )
 
 // JobServiceClient is the client API for JobService service.
@@ -42,6 +43,8 @@ type JobServiceClient interface {
 	GetByName(ctx context.Context, in *GetJobByNameRequest, opts ...grpc.CallOption) (*Job, error)
 	// Lists jobs.
 	List(ctx context.Context, in *ListJobsRequest, opts ...grpc.CallOption) (*ListJobsResponse, error)
+	// Lists jobs across the project's available regions.
+	ListAggregated(ctx context.Context, in *ListAggregatedJobsRequest, opts ...grpc.CallOption) (*ListJobsResponse, error)
 	// Creates a job.
 	Create(ctx context.Context, in *CreateJobRequest, opts ...grpc.CallOption) (*v1.Operation, error)
 	// Deletes a job.
@@ -82,6 +85,15 @@ func (c *jobServiceClient) GetByName(ctx context.Context, in *GetJobByNameReques
 func (c *jobServiceClient) List(ctx context.Context, in *ListJobsRequest, opts ...grpc.CallOption) (*ListJobsResponse, error) {
 	out := new(ListJobsResponse)
 	err := c.cc.Invoke(ctx, JobService_List_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *jobServiceClient) ListAggregated(ctx context.Context, in *ListAggregatedJobsRequest, opts ...grpc.CallOption) (*ListJobsResponse, error) {
+	out := new(ListJobsResponse)
+	err := c.cc.Invoke(ctx, JobService_ListAggregated_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -137,6 +149,8 @@ type JobServiceServer interface {
 	GetByName(context.Context, *GetJobByNameRequest) (*Job, error)
 	// Lists jobs.
 	List(context.Context, *ListJobsRequest) (*ListJobsResponse, error)
+	// Lists jobs across the project's available regions.
+	ListAggregated(context.Context, *ListAggregatedJobsRequest) (*ListJobsResponse, error)
 	// Creates a job.
 	Create(context.Context, *CreateJobRequest) (*v1.Operation, error)
 	// Deletes a job.
@@ -159,6 +173,9 @@ func (UnimplementedJobServiceServer) GetByName(context.Context, *GetJobByNameReq
 }
 func (UnimplementedJobServiceServer) List(context.Context, *ListJobsRequest) (*ListJobsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedJobServiceServer) ListAggregated(context.Context, *ListAggregatedJobsRequest) (*ListJobsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListAggregated not implemented")
 }
 func (UnimplementedJobServiceServer) Create(context.Context, *CreateJobRequest) (*v1.Operation, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Create not implemented")
@@ -234,6 +251,24 @@ func _JobService_List_Handler(srv interface{}, ctx context.Context, dec func(int
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(JobServiceServer).List(ctx, req.(*ListJobsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _JobService_ListAggregated_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAggregatedJobsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(JobServiceServer).ListAggregated(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: JobService_ListAggregated_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(JobServiceServer).ListAggregated(ctx, req.(*ListAggregatedJobsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -328,6 +363,10 @@ var JobService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "List",
 			Handler:    _JobService_List_Handler,
+		},
+		{
+			MethodName: "ListAggregated",
+			Handler:    _JobService_ListAggregated_Handler,
 		},
 		{
 			MethodName: "Create",

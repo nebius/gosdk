@@ -73,7 +73,10 @@ type ListGpuClustersRequest struct {
 	PageSize  int64                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	PageToken string                 `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	// Deprecated: Marked as deprecated in nebius/compute/v1/gpu_cluster_service.proto.
-	Filter        string `protobuf:"bytes,4,opt,name=filter,proto3" json:"filter,omitempty"`
+	Filter string `protobuf:"bytes,4,opt,name=filter,proto3" json:"filter,omitempty"`
+	// Region in which to list resources, such as `eu-north1` or `us-central1`.
+	// If omitted, the default resource region is used.
+	Region        string `protobuf:"bytes,5,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -137,6 +140,73 @@ func (x *ListGpuClustersRequest) GetFilter() string {
 	return ""
 }
 
+func (x *ListGpuClustersRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+type ListAggregatedGpuClustersRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ParentId      string                 `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	PageSize      int64                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken     string                 `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListAggregatedGpuClustersRequest) Reset() {
+	*x = ListAggregatedGpuClustersRequest{}
+	mi := &file_nebius_compute_v1_gpu_cluster_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAggregatedGpuClustersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAggregatedGpuClustersRequest) ProtoMessage() {}
+
+func (x *ListAggregatedGpuClustersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_compute_v1_gpu_cluster_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAggregatedGpuClustersRequest.ProtoReflect.Descriptor instead.
+func (*ListAggregatedGpuClustersRequest) Descriptor() ([]byte, []int) {
+	return file_nebius_compute_v1_gpu_cluster_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *ListAggregatedGpuClustersRequest) GetParentId() string {
+	if x != nil {
+		return x.ParentId
+	}
+	return ""
+}
+
+func (x *ListAggregatedGpuClustersRequest) GetPageSize() int64 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListAggregatedGpuClustersRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
 type CreateGpuClusterRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Metadata      *v1.ResourceMetadata   `protobuf:"bytes,1,opt,name=metadata,proto3" json:"metadata,omitempty"`
@@ -147,7 +217,7 @@ type CreateGpuClusterRequest struct {
 
 func (x *CreateGpuClusterRequest) Reset() {
 	*x = CreateGpuClusterRequest{}
-	mi := &file_nebius_compute_v1_gpu_cluster_service_proto_msgTypes[2]
+	mi := &file_nebius_compute_v1_gpu_cluster_service_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -159,7 +229,7 @@ func (x *CreateGpuClusterRequest) String() string {
 func (*CreateGpuClusterRequest) ProtoMessage() {}
 
 func (x *CreateGpuClusterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_gpu_cluster_service_proto_msgTypes[2]
+	mi := &file_nebius_compute_v1_gpu_cluster_service_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -172,7 +242,7 @@ func (x *CreateGpuClusterRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateGpuClusterRequest.ProtoReflect.Descriptor instead.
 func (*CreateGpuClusterRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_gpu_cluster_service_proto_rawDescGZIP(), []int{2}
+	return file_nebius_compute_v1_gpu_cluster_service_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *CreateGpuClusterRequest) GetMetadata() *v1.ResourceMetadata {
@@ -199,7 +269,7 @@ type UpdateGpuClusterRequest struct {
 
 func (x *UpdateGpuClusterRequest) Reset() {
 	*x = UpdateGpuClusterRequest{}
-	mi := &file_nebius_compute_v1_gpu_cluster_service_proto_msgTypes[3]
+	mi := &file_nebius_compute_v1_gpu_cluster_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -211,7 +281,7 @@ func (x *UpdateGpuClusterRequest) String() string {
 func (*UpdateGpuClusterRequest) ProtoMessage() {}
 
 func (x *UpdateGpuClusterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_gpu_cluster_service_proto_msgTypes[3]
+	mi := &file_nebius_compute_v1_gpu_cluster_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -224,7 +294,7 @@ func (x *UpdateGpuClusterRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateGpuClusterRequest.ProtoReflect.Descriptor instead.
 func (*UpdateGpuClusterRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_gpu_cluster_service_proto_rawDescGZIP(), []int{3}
+	return file_nebius_compute_v1_gpu_cluster_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *UpdateGpuClusterRequest) GetMetadata() *v1.ResourceMetadata {
@@ -250,7 +320,7 @@ type DeleteGpuClusterRequest struct {
 
 func (x *DeleteGpuClusterRequest) Reset() {
 	*x = DeleteGpuClusterRequest{}
-	mi := &file_nebius_compute_v1_gpu_cluster_service_proto_msgTypes[4]
+	mi := &file_nebius_compute_v1_gpu_cluster_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -262,7 +332,7 @@ func (x *DeleteGpuClusterRequest) String() string {
 func (*DeleteGpuClusterRequest) ProtoMessage() {}
 
 func (x *DeleteGpuClusterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_gpu_cluster_service_proto_msgTypes[4]
+	mi := &file_nebius_compute_v1_gpu_cluster_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -275,7 +345,7 @@ func (x *DeleteGpuClusterRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteGpuClusterRequest.ProtoReflect.Descriptor instead.
 func (*DeleteGpuClusterRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_gpu_cluster_service_proto_rawDescGZIP(), []int{4}
+	return file_nebius_compute_v1_gpu_cluster_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *DeleteGpuClusterRequest) GetId() string {
@@ -295,7 +365,7 @@ type ListGpuClustersResponse struct {
 
 func (x *ListGpuClustersResponse) Reset() {
 	*x = ListGpuClustersResponse{}
-	mi := &file_nebius_compute_v1_gpu_cluster_service_proto_msgTypes[5]
+	mi := &file_nebius_compute_v1_gpu_cluster_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -307,7 +377,7 @@ func (x *ListGpuClustersResponse) String() string {
 func (*ListGpuClustersResponse) ProtoMessage() {}
 
 func (x *ListGpuClustersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_gpu_cluster_service_proto_msgTypes[5]
+	mi := &file_nebius_compute_v1_gpu_cluster_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -320,7 +390,7 @@ func (x *ListGpuClustersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListGpuClustersResponse.ProtoReflect.Descriptor instead.
 func (*ListGpuClustersResponse) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_gpu_cluster_service_proto_rawDescGZIP(), []int{5}
+	return file_nebius_compute_v1_gpu_cluster_service_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ListGpuClustersResponse) GetItems() []*GpuCluster {
@@ -344,7 +414,7 @@ const file_nebius_compute_v1_gpu_cluster_service_proto_rawDesc = "" +
 	"+nebius/compute/v1/gpu_cluster_service.proto\x12\x11nebius.compute.v1\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a(nebius/common/v1/operation_service.proto\x1a#nebius/compute/v1/gpu_cluster.proto\x1a)nebius/compute/v1/operation_service.proto\">\n" +
 	"\x14GetGpuClusterRequest\x12&\n" +
 	"\x02id\x18\x01 \x01(\tB\x16\xe2J\x13\n" +
-	"\x11computegpuclusterR\x02id\"\xe9\x01\n" +
+	"\x11computegpuclusterR\x02id\"\x81\x02\n" +
 	"\x16ListGpuClustersRequest\x12)\n" +
 	"\tparent_id\x18\x01 \x01(\tB\f\xe2J\t\n" +
 	"\aprojectR\bparentId\x12\x1b\n" +
@@ -353,7 +423,14 @@ const file_nebius_compute_v1_gpu_cluster_service_proto_rawDesc = "" +
 	"page_token\x18\x03 \x01(\tR\tpageToken\x12h\n" +
 	"\x06filter\x18\x04 \x01(\tBP\xd2JK\n" +
 	"\n" +
-	"2025-06-16\x12=it is not implemented, filtering could be done on client side\x18\x01R\x06filter\"\x9e\x01\n" +
+	"2025-06-16\x12=it is not implemented, filtering could be done on client side\x18\x01R\x06filter\x12\x16\n" +
+	"\x06region\x18\x05 \x01(\tR\x06region\"\x89\x01\n" +
+	" ListAggregatedGpuClustersRequest\x12)\n" +
+	"\tparent_id\x18\x01 \x01(\tB\f\xe2J\t\n" +
+	"\aprojectR\bparentId\x12\x1b\n" +
+	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\"\x9e\x01\n" +
 	"\x17CreateGpuClusterRequest\x12L\n" +
 	"\bmetadata\x18\x01 \x01(\v2\".nebius.common.v1.ResourceMetadataB\f\xe2J\t\x12\aprojectR\bmetadata\x125\n" +
 	"\x04spec\x18\x02 \x01(\v2!.nebius.compute.v1.GpuClusterSpecR\x04spec\"\x9e\x01\n" +
@@ -365,11 +442,12 @@ const file_nebius_compute_v1_gpu_cluster_service_proto_rawDesc = "" +
 	"\x11computegpuclusterR\x02id\"v\n" +
 	"\x17ListGpuClustersResponse\x123\n" +
 	"\x05items\x18\x01 \x03(\v2\x1d.nebius.compute.v1.GpuClusterR\x05items\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xa2\x05\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\x95\x06\n" +
 	"\x11GpuClusterService\x12M\n" +
 	"\x03Get\x12'.nebius.compute.v1.GetGpuClusterRequest\x1a\x1d.nebius.compute.v1.GpuCluster\x12N\n" +
 	"\tGetByName\x12\".nebius.common.v1.GetByNameRequest\x1a\x1d.nebius.compute.v1.GpuCluster\x12]\n" +
-	"\x04List\x12).nebius.compute.v1.ListGpuClustersRequest\x1a*.nebius.compute.v1.ListGpuClustersResponse\x12Q\n" +
+	"\x04List\x12).nebius.compute.v1.ListGpuClustersRequest\x1a*.nebius.compute.v1.ListGpuClustersResponse\x12q\n" +
+	"\x0eListAggregated\x123.nebius.compute.v1.ListAggregatedGpuClustersRequest\x1a*.nebius.compute.v1.ListGpuClustersResponse\x12Q\n" +
 	"\x06Create\x12*.nebius.compute.v1.CreateGpuClusterRequest\x1a\x1b.nebius.common.v1.Operation\x12Q\n" +
 	"\x06Update\x12*.nebius.compute.v1.UpdateGpuClusterRequest\x1a\x1b.nebius.common.v1.Operation\x12Q\n" +
 	"\x06Delete\x12*.nebius.compute.v1.DeleteGpuClusterRequest\x1a\x1b.nebius.common.v1.Operation\x12\x89\x01\n" +
@@ -391,44 +469,47 @@ func file_nebius_compute_v1_gpu_cluster_service_proto_rawDescGZIP() []byte {
 	return file_nebius_compute_v1_gpu_cluster_service_proto_rawDescData
 }
 
-var file_nebius_compute_v1_gpu_cluster_service_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_nebius_compute_v1_gpu_cluster_service_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_nebius_compute_v1_gpu_cluster_service_proto_goTypes = []any{
-	(*GetGpuClusterRequest)(nil),          // 0: nebius.compute.v1.GetGpuClusterRequest
-	(*ListGpuClustersRequest)(nil),        // 1: nebius.compute.v1.ListGpuClustersRequest
-	(*CreateGpuClusterRequest)(nil),       // 2: nebius.compute.v1.CreateGpuClusterRequest
-	(*UpdateGpuClusterRequest)(nil),       // 3: nebius.compute.v1.UpdateGpuClusterRequest
-	(*DeleteGpuClusterRequest)(nil),       // 4: nebius.compute.v1.DeleteGpuClusterRequest
-	(*ListGpuClustersResponse)(nil),       // 5: nebius.compute.v1.ListGpuClustersResponse
-	(*v1.ResourceMetadata)(nil),           // 6: nebius.common.v1.ResourceMetadata
-	(*GpuClusterSpec)(nil),                // 7: nebius.compute.v1.GpuClusterSpec
-	(*GpuCluster)(nil),                    // 8: nebius.compute.v1.GpuCluster
-	(*v1.GetByNameRequest)(nil),           // 9: nebius.common.v1.GetByNameRequest
-	(*ListOperationsByParentRequest)(nil), // 10: nebius.compute.v1.ListOperationsByParentRequest
-	(*v1.Operation)(nil),                  // 11: nebius.common.v1.Operation
-	(*v1.ListOperationsResponse)(nil),     // 12: nebius.common.v1.ListOperationsResponse
+	(*GetGpuClusterRequest)(nil),             // 0: nebius.compute.v1.GetGpuClusterRequest
+	(*ListGpuClustersRequest)(nil),           // 1: nebius.compute.v1.ListGpuClustersRequest
+	(*ListAggregatedGpuClustersRequest)(nil), // 2: nebius.compute.v1.ListAggregatedGpuClustersRequest
+	(*CreateGpuClusterRequest)(nil),          // 3: nebius.compute.v1.CreateGpuClusterRequest
+	(*UpdateGpuClusterRequest)(nil),          // 4: nebius.compute.v1.UpdateGpuClusterRequest
+	(*DeleteGpuClusterRequest)(nil),          // 5: nebius.compute.v1.DeleteGpuClusterRequest
+	(*ListGpuClustersResponse)(nil),          // 6: nebius.compute.v1.ListGpuClustersResponse
+	(*v1.ResourceMetadata)(nil),              // 7: nebius.common.v1.ResourceMetadata
+	(*GpuClusterSpec)(nil),                   // 8: nebius.compute.v1.GpuClusterSpec
+	(*GpuCluster)(nil),                       // 9: nebius.compute.v1.GpuCluster
+	(*v1.GetByNameRequest)(nil),              // 10: nebius.common.v1.GetByNameRequest
+	(*ListOperationsByParentRequest)(nil),    // 11: nebius.compute.v1.ListOperationsByParentRequest
+	(*v1.Operation)(nil),                     // 12: nebius.common.v1.Operation
+	(*v1.ListOperationsResponse)(nil),        // 13: nebius.common.v1.ListOperationsResponse
 }
 var file_nebius_compute_v1_gpu_cluster_service_proto_depIdxs = []int32{
-	6,  // 0: nebius.compute.v1.CreateGpuClusterRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	7,  // 1: nebius.compute.v1.CreateGpuClusterRequest.spec:type_name -> nebius.compute.v1.GpuClusterSpec
-	6,  // 2: nebius.compute.v1.UpdateGpuClusterRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	7,  // 3: nebius.compute.v1.UpdateGpuClusterRequest.spec:type_name -> nebius.compute.v1.GpuClusterSpec
-	8,  // 4: nebius.compute.v1.ListGpuClustersResponse.items:type_name -> nebius.compute.v1.GpuCluster
+	7,  // 0: nebius.compute.v1.CreateGpuClusterRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	8,  // 1: nebius.compute.v1.CreateGpuClusterRequest.spec:type_name -> nebius.compute.v1.GpuClusterSpec
+	7,  // 2: nebius.compute.v1.UpdateGpuClusterRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	8,  // 3: nebius.compute.v1.UpdateGpuClusterRequest.spec:type_name -> nebius.compute.v1.GpuClusterSpec
+	9,  // 4: nebius.compute.v1.ListGpuClustersResponse.items:type_name -> nebius.compute.v1.GpuCluster
 	0,  // 5: nebius.compute.v1.GpuClusterService.Get:input_type -> nebius.compute.v1.GetGpuClusterRequest
-	9,  // 6: nebius.compute.v1.GpuClusterService.GetByName:input_type -> nebius.common.v1.GetByNameRequest
+	10, // 6: nebius.compute.v1.GpuClusterService.GetByName:input_type -> nebius.common.v1.GetByNameRequest
 	1,  // 7: nebius.compute.v1.GpuClusterService.List:input_type -> nebius.compute.v1.ListGpuClustersRequest
-	2,  // 8: nebius.compute.v1.GpuClusterService.Create:input_type -> nebius.compute.v1.CreateGpuClusterRequest
-	3,  // 9: nebius.compute.v1.GpuClusterService.Update:input_type -> nebius.compute.v1.UpdateGpuClusterRequest
-	4,  // 10: nebius.compute.v1.GpuClusterService.Delete:input_type -> nebius.compute.v1.DeleteGpuClusterRequest
-	10, // 11: nebius.compute.v1.GpuClusterService.ListOperationsByParent:input_type -> nebius.compute.v1.ListOperationsByParentRequest
-	8,  // 12: nebius.compute.v1.GpuClusterService.Get:output_type -> nebius.compute.v1.GpuCluster
-	8,  // 13: nebius.compute.v1.GpuClusterService.GetByName:output_type -> nebius.compute.v1.GpuCluster
-	5,  // 14: nebius.compute.v1.GpuClusterService.List:output_type -> nebius.compute.v1.ListGpuClustersResponse
-	11, // 15: nebius.compute.v1.GpuClusterService.Create:output_type -> nebius.common.v1.Operation
-	11, // 16: nebius.compute.v1.GpuClusterService.Update:output_type -> nebius.common.v1.Operation
-	11, // 17: nebius.compute.v1.GpuClusterService.Delete:output_type -> nebius.common.v1.Operation
-	12, // 18: nebius.compute.v1.GpuClusterService.ListOperationsByParent:output_type -> nebius.common.v1.ListOperationsResponse
-	12, // [12:19] is the sub-list for method output_type
-	5,  // [5:12] is the sub-list for method input_type
+	2,  // 8: nebius.compute.v1.GpuClusterService.ListAggregated:input_type -> nebius.compute.v1.ListAggregatedGpuClustersRequest
+	3,  // 9: nebius.compute.v1.GpuClusterService.Create:input_type -> nebius.compute.v1.CreateGpuClusterRequest
+	4,  // 10: nebius.compute.v1.GpuClusterService.Update:input_type -> nebius.compute.v1.UpdateGpuClusterRequest
+	5,  // 11: nebius.compute.v1.GpuClusterService.Delete:input_type -> nebius.compute.v1.DeleteGpuClusterRequest
+	11, // 12: nebius.compute.v1.GpuClusterService.ListOperationsByParent:input_type -> nebius.compute.v1.ListOperationsByParentRequest
+	9,  // 13: nebius.compute.v1.GpuClusterService.Get:output_type -> nebius.compute.v1.GpuCluster
+	9,  // 14: nebius.compute.v1.GpuClusterService.GetByName:output_type -> nebius.compute.v1.GpuCluster
+	6,  // 15: nebius.compute.v1.GpuClusterService.List:output_type -> nebius.compute.v1.ListGpuClustersResponse
+	6,  // 16: nebius.compute.v1.GpuClusterService.ListAggregated:output_type -> nebius.compute.v1.ListGpuClustersResponse
+	12, // 17: nebius.compute.v1.GpuClusterService.Create:output_type -> nebius.common.v1.Operation
+	12, // 18: nebius.compute.v1.GpuClusterService.Update:output_type -> nebius.common.v1.Operation
+	12, // 19: nebius.compute.v1.GpuClusterService.Delete:output_type -> nebius.common.v1.Operation
+	13, // 20: nebius.compute.v1.GpuClusterService.ListOperationsByParent:output_type -> nebius.common.v1.ListOperationsResponse
+	13, // [13:21] is the sub-list for method output_type
+	5,  // [5:13] is the sub-list for method input_type
 	5,  // [5:5] is the sub-list for extension type_name
 	5,  // [5:5] is the sub-list for extension extendee
 	0,  // [0:5] is the sub-list for field type_name
@@ -447,7 +528,7 @@ func file_nebius_compute_v1_gpu_cluster_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nebius_compute_v1_gpu_cluster_service_proto_rawDesc), len(file_nebius_compute_v1_gpu_cluster_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

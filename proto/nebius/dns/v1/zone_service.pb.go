@@ -103,11 +103,12 @@ const file_nebius_dns_v1_zone_service_proto_rawDesc = "" +
 	"vpcnetworkR\tnetworkId\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
 	"\n" +
-	"page_token\x18\x03 \x01(\tR\tpageToken2\x9f\x04\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken2\xfe\x04\n" +
 	"\vZoneService\x129\n" +
 	"\x03Get\x12\x1d.nebius.dns.v1.GetZoneRequest\x1a\x13.nebius.dns.v1.Zone\x12D\n" +
 	"\tGetByName\x12\".nebius.common.v1.GetByNameRequest\x1a\x13.nebius.dns.v1.Zone\x12I\n" +
-	"\x04List\x12\x1f.nebius.dns.v1.ListZonesRequest\x1a .nebius.dns.v1.ListZonesResponse\x12a\n" +
+	"\x04List\x12\x1f.nebius.dns.v1.ListZonesRequest\x1a .nebius.dns.v1.ListZonesResponse\x12]\n" +
+	"\x0eListAggregated\x12).nebius.dns.v1.ListAggregatedZonesRequest\x1a .nebius.dns.v1.ListZonesResponse\x12a\n" +
 	"\rListByNetwork\x12(.nebius.dns.v1.ListZonesByNetworkRequest\x1a .nebius.dns.v1.ListZonesResponse\"\x04\xeaJ\x01\x03\x12G\n" +
 	"\x06Create\x12 .nebius.dns.v1.CreateZoneRequest\x1a\x1b.nebius.common.v1.Operation\x12G\n" +
 	"\x06Update\x12 .nebius.dns.v1.UpdateZoneRequest\x1a\x1b.nebius.common.v1.Operation\x12G\n" +
@@ -128,37 +129,40 @@ func file_nebius_dns_v1_zone_service_proto_rawDescGZIP() []byte {
 
 var file_nebius_dns_v1_zone_service_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_nebius_dns_v1_zone_service_proto_goTypes = []any{
-	(*ListZonesByNetworkRequest)(nil), // 0: nebius.dns.v1.ListZonesByNetworkRequest
-	(*GetZoneRequest)(nil),            // 1: nebius.dns.v1.GetZoneRequest
-	(*v1.GetByNameRequest)(nil),       // 2: nebius.common.v1.GetByNameRequest
-	(*ListZonesRequest)(nil),          // 3: nebius.dns.v1.ListZonesRequest
-	(*CreateZoneRequest)(nil),         // 4: nebius.dns.v1.CreateZoneRequest
-	(*UpdateZoneRequest)(nil),         // 5: nebius.dns.v1.UpdateZoneRequest
-	(*DeleteZoneRequest)(nil),         // 6: nebius.dns.v1.DeleteZoneRequest
-	(*Zone)(nil),                      // 7: nebius.dns.v1.Zone
-	(*ListZonesResponse)(nil),         // 8: nebius.dns.v1.ListZonesResponse
-	(*v1.Operation)(nil),              // 9: nebius.common.v1.Operation
+	(*ListZonesByNetworkRequest)(nil),  // 0: nebius.dns.v1.ListZonesByNetworkRequest
+	(*GetZoneRequest)(nil),             // 1: nebius.dns.v1.GetZoneRequest
+	(*v1.GetByNameRequest)(nil),        // 2: nebius.common.v1.GetByNameRequest
+	(*ListZonesRequest)(nil),           // 3: nebius.dns.v1.ListZonesRequest
+	(*ListAggregatedZonesRequest)(nil), // 4: nebius.dns.v1.ListAggregatedZonesRequest
+	(*CreateZoneRequest)(nil),          // 5: nebius.dns.v1.CreateZoneRequest
+	(*UpdateZoneRequest)(nil),          // 6: nebius.dns.v1.UpdateZoneRequest
+	(*DeleteZoneRequest)(nil),          // 7: nebius.dns.v1.DeleteZoneRequest
+	(*Zone)(nil),                       // 8: nebius.dns.v1.Zone
+	(*ListZonesResponse)(nil),          // 9: nebius.dns.v1.ListZonesResponse
+	(*v1.Operation)(nil),               // 10: nebius.common.v1.Operation
 }
 var file_nebius_dns_v1_zone_service_proto_depIdxs = []int32{
-	1, // 0: nebius.dns.v1.ZoneService.Get:input_type -> nebius.dns.v1.GetZoneRequest
-	2, // 1: nebius.dns.v1.ZoneService.GetByName:input_type -> nebius.common.v1.GetByNameRequest
-	3, // 2: nebius.dns.v1.ZoneService.List:input_type -> nebius.dns.v1.ListZonesRequest
-	0, // 3: nebius.dns.v1.ZoneService.ListByNetwork:input_type -> nebius.dns.v1.ListZonesByNetworkRequest
-	4, // 4: nebius.dns.v1.ZoneService.Create:input_type -> nebius.dns.v1.CreateZoneRequest
-	5, // 5: nebius.dns.v1.ZoneService.Update:input_type -> nebius.dns.v1.UpdateZoneRequest
-	6, // 6: nebius.dns.v1.ZoneService.Delete:input_type -> nebius.dns.v1.DeleteZoneRequest
-	7, // 7: nebius.dns.v1.ZoneService.Get:output_type -> nebius.dns.v1.Zone
-	7, // 8: nebius.dns.v1.ZoneService.GetByName:output_type -> nebius.dns.v1.Zone
-	8, // 9: nebius.dns.v1.ZoneService.List:output_type -> nebius.dns.v1.ListZonesResponse
-	8, // 10: nebius.dns.v1.ZoneService.ListByNetwork:output_type -> nebius.dns.v1.ListZonesResponse
-	9, // 11: nebius.dns.v1.ZoneService.Create:output_type -> nebius.common.v1.Operation
-	9, // 12: nebius.dns.v1.ZoneService.Update:output_type -> nebius.common.v1.Operation
-	9, // 13: nebius.dns.v1.ZoneService.Delete:output_type -> nebius.common.v1.Operation
-	7, // [7:14] is the sub-list for method output_type
-	0, // [0:7] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	1,  // 0: nebius.dns.v1.ZoneService.Get:input_type -> nebius.dns.v1.GetZoneRequest
+	2,  // 1: nebius.dns.v1.ZoneService.GetByName:input_type -> nebius.common.v1.GetByNameRequest
+	3,  // 2: nebius.dns.v1.ZoneService.List:input_type -> nebius.dns.v1.ListZonesRequest
+	4,  // 3: nebius.dns.v1.ZoneService.ListAggregated:input_type -> nebius.dns.v1.ListAggregatedZonesRequest
+	0,  // 4: nebius.dns.v1.ZoneService.ListByNetwork:input_type -> nebius.dns.v1.ListZonesByNetworkRequest
+	5,  // 5: nebius.dns.v1.ZoneService.Create:input_type -> nebius.dns.v1.CreateZoneRequest
+	6,  // 6: nebius.dns.v1.ZoneService.Update:input_type -> nebius.dns.v1.UpdateZoneRequest
+	7,  // 7: nebius.dns.v1.ZoneService.Delete:input_type -> nebius.dns.v1.DeleteZoneRequest
+	8,  // 8: nebius.dns.v1.ZoneService.Get:output_type -> nebius.dns.v1.Zone
+	8,  // 9: nebius.dns.v1.ZoneService.GetByName:output_type -> nebius.dns.v1.Zone
+	9,  // 10: nebius.dns.v1.ZoneService.List:output_type -> nebius.dns.v1.ListZonesResponse
+	9,  // 11: nebius.dns.v1.ZoneService.ListAggregated:output_type -> nebius.dns.v1.ListZonesResponse
+	9,  // 12: nebius.dns.v1.ZoneService.ListByNetwork:output_type -> nebius.dns.v1.ListZonesResponse
+	10, // 13: nebius.dns.v1.ZoneService.Create:output_type -> nebius.common.v1.Operation
+	10, // 14: nebius.dns.v1.ZoneService.Update:output_type -> nebius.common.v1.Operation
+	10, // 15: nebius.dns.v1.ZoneService.Delete:output_type -> nebius.common.v1.Operation
+	8,  // [8:16] is the sub-list for method output_type
+	0,  // [0:8] is the sub-list for method input_type
+	0,  // [0:0] is the sub-list for extension type_name
+	0,  // [0:0] is the sub-list for extension extendee
+	0,  // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_nebius_dns_v1_zone_service_proto_init() }

@@ -17,6 +17,9 @@ import (
 // func (x *ListEndpointsRequest) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListEndpointsRequest) LogValue() slog.Value // is not generated as no sensitive fields found
 
+// func (x *ListAggregatedEndpointsRequest) Sanitize()            // is not generated as no sensitive fields found
+// func (x *ListAggregatedEndpointsRequest) LogValue() slog.Value // is not generated as no sensitive fields found
+
 // Sanitize mutates [CreateEndpointRequest] to remove/mask all sensitive values.
 // Sensitive fields are marked with [(nebius.sensitive) = true].
 func (x *CreateEndpointRequest) Sanitize() {

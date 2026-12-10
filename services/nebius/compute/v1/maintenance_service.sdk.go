@@ -23,6 +23,7 @@ const MaintenanceServiceID conn.ServiceID = "nebius.compute.v1.MaintenanceServic
 type MaintenanceService interface {
 	GetByInstance(context.Context, *v1.GetMaintenanceEventByInstanceRequest, ...grpc.CallOption) (*v1.MaintenanceEvent, error)
 	ListActive(context.Context, *v1.ListMaintenanceEventsRequest, ...grpc.CallOption) (*v1.ListMaintenanceEventsResponse, error)
+	ListActiveAggregated(context.Context, *v1.ListActiveAggregatedMaintenanceEventsRequest, ...grpc.CallOption) (*v1.ListMaintenanceEventsResponse, error)
 }
 
 type maintenanceService struct {
@@ -63,4 +64,19 @@ func (s maintenanceService) ListActive(ctx context.Context, request *v1.ListMain
 		return nil, err
 	}
 	return v1.NewMaintenanceServiceClient(con).ListActive(ctx, request, opts...)
+}
+
+func (s maintenanceService) ListActiveAggregated(ctx context.Context, request *v1.ListActiveAggregatedMaintenanceEventsRequest, opts ...grpc.CallOption) (
+	*v1.ListMaintenanceEventsResponse,
+	error,
+) {
+	address, err := s.sdk.Resolve(ctx, MaintenanceServiceID)
+	if err != nil {
+		return nil, err
+	}
+	con, err := s.sdk.Dial(ctx, address)
+	if err != nil {
+		return nil, err
+	}
+	return v1.NewMaintenanceServiceClient(con).ListActiveAggregated(ctx, request, opts...)
 }

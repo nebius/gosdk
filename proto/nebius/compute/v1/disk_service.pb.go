@@ -73,7 +73,10 @@ type ListDisksRequest struct {
 	PageSize  int64                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	PageToken string                 `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	// Deprecated: Marked as deprecated in nebius/compute/v1/disk_service.proto.
-	Filter        string `protobuf:"bytes,4,opt,name=filter,proto3" json:"filter,omitempty"`
+	Filter string `protobuf:"bytes,4,opt,name=filter,proto3" json:"filter,omitempty"`
+	// Region in which to list resources, such as `eu-north1` or `us-central1`.
+	// If omitted, the default resource region is used.
+	Region        string `protobuf:"bytes,5,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -137,6 +140,73 @@ func (x *ListDisksRequest) GetFilter() string {
 	return ""
 }
 
+func (x *ListDisksRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+type ListAggregatedDisksRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ParentId      string                 `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	PageSize      int64                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken     string                 `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListAggregatedDisksRequest) Reset() {
+	*x = ListAggregatedDisksRequest{}
+	mi := &file_nebius_compute_v1_disk_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAggregatedDisksRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAggregatedDisksRequest) ProtoMessage() {}
+
+func (x *ListAggregatedDisksRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_compute_v1_disk_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAggregatedDisksRequest.ProtoReflect.Descriptor instead.
+func (*ListAggregatedDisksRequest) Descriptor() ([]byte, []int) {
+	return file_nebius_compute_v1_disk_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *ListAggregatedDisksRequest) GetParentId() string {
+	if x != nil {
+		return x.ParentId
+	}
+	return ""
+}
+
+func (x *ListAggregatedDisksRequest) GetPageSize() int64 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListAggregatedDisksRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
 type CreateDiskRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Metadata      *v1.ResourceMetadata   `protobuf:"bytes,1,opt,name=metadata,proto3" json:"metadata,omitempty"`
@@ -147,7 +217,7 @@ type CreateDiskRequest struct {
 
 func (x *CreateDiskRequest) Reset() {
 	*x = CreateDiskRequest{}
-	mi := &file_nebius_compute_v1_disk_service_proto_msgTypes[2]
+	mi := &file_nebius_compute_v1_disk_service_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -159,7 +229,7 @@ func (x *CreateDiskRequest) String() string {
 func (*CreateDiskRequest) ProtoMessage() {}
 
 func (x *CreateDiskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_disk_service_proto_msgTypes[2]
+	mi := &file_nebius_compute_v1_disk_service_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -172,7 +242,7 @@ func (x *CreateDiskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateDiskRequest.ProtoReflect.Descriptor instead.
 func (*CreateDiskRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_disk_service_proto_rawDescGZIP(), []int{2}
+	return file_nebius_compute_v1_disk_service_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *CreateDiskRequest) GetMetadata() *v1.ResourceMetadata {
@@ -199,7 +269,7 @@ type UpdateDiskRequest struct {
 
 func (x *UpdateDiskRequest) Reset() {
 	*x = UpdateDiskRequest{}
-	mi := &file_nebius_compute_v1_disk_service_proto_msgTypes[3]
+	mi := &file_nebius_compute_v1_disk_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -211,7 +281,7 @@ func (x *UpdateDiskRequest) String() string {
 func (*UpdateDiskRequest) ProtoMessage() {}
 
 func (x *UpdateDiskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_disk_service_proto_msgTypes[3]
+	mi := &file_nebius_compute_v1_disk_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -224,7 +294,7 @@ func (x *UpdateDiskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateDiskRequest.ProtoReflect.Descriptor instead.
 func (*UpdateDiskRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_disk_service_proto_rawDescGZIP(), []int{3}
+	return file_nebius_compute_v1_disk_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *UpdateDiskRequest) GetMetadata() *v1.ResourceMetadata {
@@ -250,7 +320,7 @@ type DeleteDiskRequest struct {
 
 func (x *DeleteDiskRequest) Reset() {
 	*x = DeleteDiskRequest{}
-	mi := &file_nebius_compute_v1_disk_service_proto_msgTypes[4]
+	mi := &file_nebius_compute_v1_disk_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -262,7 +332,7 @@ func (x *DeleteDiskRequest) String() string {
 func (*DeleteDiskRequest) ProtoMessage() {}
 
 func (x *DeleteDiskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_disk_service_proto_msgTypes[4]
+	mi := &file_nebius_compute_v1_disk_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -275,7 +345,7 @@ func (x *DeleteDiskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteDiskRequest.ProtoReflect.Descriptor instead.
 func (*DeleteDiskRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_disk_service_proto_rawDescGZIP(), []int{4}
+	return file_nebius_compute_v1_disk_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *DeleteDiskRequest) GetId() string {
@@ -295,7 +365,7 @@ type ListDisksResponse struct {
 
 func (x *ListDisksResponse) Reset() {
 	*x = ListDisksResponse{}
-	mi := &file_nebius_compute_v1_disk_service_proto_msgTypes[5]
+	mi := &file_nebius_compute_v1_disk_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -307,7 +377,7 @@ func (x *ListDisksResponse) String() string {
 func (*ListDisksResponse) ProtoMessage() {}
 
 func (x *ListDisksResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_disk_service_proto_msgTypes[5]
+	mi := &file_nebius_compute_v1_disk_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -320,7 +390,7 @@ func (x *ListDisksResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDisksResponse.ProtoReflect.Descriptor instead.
 func (*ListDisksResponse) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_disk_service_proto_rawDescGZIP(), []int{5}
+	return file_nebius_compute_v1_disk_service_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ListDisksResponse) GetItems() []*Disk {
@@ -344,7 +414,7 @@ const file_nebius_compute_v1_disk_service_proto_rawDesc = "" +
 	"$nebius/compute/v1/disk_service.proto\x12\x11nebius.compute.v1\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a(nebius/common/v1/operation_service.proto\x1a\x1cnebius/compute/v1/disk.proto\x1a)nebius/compute/v1/operation_service.proto\"2\n" +
 	"\x0eGetDiskRequest\x12 \n" +
 	"\x02id\x18\x01 \x01(\tB\x10\xe2J\r\n" +
-	"\vcomputediskR\x02id\"\xe3\x01\n" +
+	"\vcomputediskR\x02id\"\xfb\x01\n" +
 	"\x10ListDisksRequest\x12)\n" +
 	"\tparent_id\x18\x01 \x01(\tB\f\xe2J\t\n" +
 	"\aprojectR\bparentId\x12\x1b\n" +
@@ -353,7 +423,14 @@ const file_nebius_compute_v1_disk_service_proto_rawDesc = "" +
 	"page_token\x18\x03 \x01(\tR\tpageToken\x12h\n" +
 	"\x06filter\x18\x04 \x01(\tBP\xd2JK\n" +
 	"\n" +
-	"2025-06-16\x12=it is not implemented, filtering could be done on client side\x18\x01R\x06filter\"\x92\x01\n" +
+	"2025-06-16\x12=it is not implemented, filtering could be done on client side\x18\x01R\x06filter\x12\x16\n" +
+	"\x06region\x18\x05 \x01(\tR\x06region\"\x83\x01\n" +
+	"\x1aListAggregatedDisksRequest\x12)\n" +
+	"\tparent_id\x18\x01 \x01(\tB\f\xe2J\t\n" +
+	"\aprojectR\bparentId\x12\x1b\n" +
+	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\"\x92\x01\n" +
 	"\x11CreateDiskRequest\x12L\n" +
 	"\bmetadata\x18\x01 \x01(\v2\".nebius.common.v1.ResourceMetadataB\f\xe2J\t\x12\aprojectR\bmetadata\x12/\n" +
 	"\x04spec\x18\x02 \x01(\v2\x1b.nebius.compute.v1.DiskSpecR\x04spec\"\x92\x01\n" +
@@ -365,11 +442,12 @@ const file_nebius_compute_v1_disk_service_proto_rawDesc = "" +
 	"\vcomputediskR\x02id\"j\n" +
 	"\x11ListDisksResponse\x12-\n" +
 	"\x05items\x18\x01 \x03(\v2\x17.nebius.compute.v1.DiskR\x05items\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xec\x04\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xd3\x05\n" +
 	"\vDiskService\x12A\n" +
 	"\x03Get\x12!.nebius.compute.v1.GetDiskRequest\x1a\x17.nebius.compute.v1.Disk\x12H\n" +
 	"\tGetByName\x12\".nebius.common.v1.GetByNameRequest\x1a\x17.nebius.compute.v1.Disk\x12Q\n" +
-	"\x04List\x12#.nebius.compute.v1.ListDisksRequest\x1a$.nebius.compute.v1.ListDisksResponse\x12K\n" +
+	"\x04List\x12#.nebius.compute.v1.ListDisksRequest\x1a$.nebius.compute.v1.ListDisksResponse\x12e\n" +
+	"\x0eListAggregated\x12-.nebius.compute.v1.ListAggregatedDisksRequest\x1a$.nebius.compute.v1.ListDisksResponse\x12K\n" +
 	"\x06Create\x12$.nebius.compute.v1.CreateDiskRequest\x1a\x1b.nebius.common.v1.Operation\x12K\n" +
 	"\x06Update\x12$.nebius.compute.v1.UpdateDiskRequest\x1a\x1b.nebius.common.v1.Operation\x12K\n" +
 	"\x06Delete\x12$.nebius.compute.v1.DeleteDiskRequest\x1a\x1b.nebius.common.v1.Operation\x12\x89\x01\n" +
@@ -391,44 +469,47 @@ func file_nebius_compute_v1_disk_service_proto_rawDescGZIP() []byte {
 	return file_nebius_compute_v1_disk_service_proto_rawDescData
 }
 
-var file_nebius_compute_v1_disk_service_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_nebius_compute_v1_disk_service_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_nebius_compute_v1_disk_service_proto_goTypes = []any{
 	(*GetDiskRequest)(nil),                // 0: nebius.compute.v1.GetDiskRequest
 	(*ListDisksRequest)(nil),              // 1: nebius.compute.v1.ListDisksRequest
-	(*CreateDiskRequest)(nil),             // 2: nebius.compute.v1.CreateDiskRequest
-	(*UpdateDiskRequest)(nil),             // 3: nebius.compute.v1.UpdateDiskRequest
-	(*DeleteDiskRequest)(nil),             // 4: nebius.compute.v1.DeleteDiskRequest
-	(*ListDisksResponse)(nil),             // 5: nebius.compute.v1.ListDisksResponse
-	(*v1.ResourceMetadata)(nil),           // 6: nebius.common.v1.ResourceMetadata
-	(*DiskSpec)(nil),                      // 7: nebius.compute.v1.DiskSpec
-	(*Disk)(nil),                          // 8: nebius.compute.v1.Disk
-	(*v1.GetByNameRequest)(nil),           // 9: nebius.common.v1.GetByNameRequest
-	(*ListOperationsByParentRequest)(nil), // 10: nebius.compute.v1.ListOperationsByParentRequest
-	(*v1.Operation)(nil),                  // 11: nebius.common.v1.Operation
-	(*v1.ListOperationsResponse)(nil),     // 12: nebius.common.v1.ListOperationsResponse
+	(*ListAggregatedDisksRequest)(nil),    // 2: nebius.compute.v1.ListAggregatedDisksRequest
+	(*CreateDiskRequest)(nil),             // 3: nebius.compute.v1.CreateDiskRequest
+	(*UpdateDiskRequest)(nil),             // 4: nebius.compute.v1.UpdateDiskRequest
+	(*DeleteDiskRequest)(nil),             // 5: nebius.compute.v1.DeleteDiskRequest
+	(*ListDisksResponse)(nil),             // 6: nebius.compute.v1.ListDisksResponse
+	(*v1.ResourceMetadata)(nil),           // 7: nebius.common.v1.ResourceMetadata
+	(*DiskSpec)(nil),                      // 8: nebius.compute.v1.DiskSpec
+	(*Disk)(nil),                          // 9: nebius.compute.v1.Disk
+	(*v1.GetByNameRequest)(nil),           // 10: nebius.common.v1.GetByNameRequest
+	(*ListOperationsByParentRequest)(nil), // 11: nebius.compute.v1.ListOperationsByParentRequest
+	(*v1.Operation)(nil),                  // 12: nebius.common.v1.Operation
+	(*v1.ListOperationsResponse)(nil),     // 13: nebius.common.v1.ListOperationsResponse
 }
 var file_nebius_compute_v1_disk_service_proto_depIdxs = []int32{
-	6,  // 0: nebius.compute.v1.CreateDiskRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	7,  // 1: nebius.compute.v1.CreateDiskRequest.spec:type_name -> nebius.compute.v1.DiskSpec
-	6,  // 2: nebius.compute.v1.UpdateDiskRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	7,  // 3: nebius.compute.v1.UpdateDiskRequest.spec:type_name -> nebius.compute.v1.DiskSpec
-	8,  // 4: nebius.compute.v1.ListDisksResponse.items:type_name -> nebius.compute.v1.Disk
+	7,  // 0: nebius.compute.v1.CreateDiskRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	8,  // 1: nebius.compute.v1.CreateDiskRequest.spec:type_name -> nebius.compute.v1.DiskSpec
+	7,  // 2: nebius.compute.v1.UpdateDiskRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	8,  // 3: nebius.compute.v1.UpdateDiskRequest.spec:type_name -> nebius.compute.v1.DiskSpec
+	9,  // 4: nebius.compute.v1.ListDisksResponse.items:type_name -> nebius.compute.v1.Disk
 	0,  // 5: nebius.compute.v1.DiskService.Get:input_type -> nebius.compute.v1.GetDiskRequest
-	9,  // 6: nebius.compute.v1.DiskService.GetByName:input_type -> nebius.common.v1.GetByNameRequest
+	10, // 6: nebius.compute.v1.DiskService.GetByName:input_type -> nebius.common.v1.GetByNameRequest
 	1,  // 7: nebius.compute.v1.DiskService.List:input_type -> nebius.compute.v1.ListDisksRequest
-	2,  // 8: nebius.compute.v1.DiskService.Create:input_type -> nebius.compute.v1.CreateDiskRequest
-	3,  // 9: nebius.compute.v1.DiskService.Update:input_type -> nebius.compute.v1.UpdateDiskRequest
-	4,  // 10: nebius.compute.v1.DiskService.Delete:input_type -> nebius.compute.v1.DeleteDiskRequest
-	10, // 11: nebius.compute.v1.DiskService.ListOperationsByParent:input_type -> nebius.compute.v1.ListOperationsByParentRequest
-	8,  // 12: nebius.compute.v1.DiskService.Get:output_type -> nebius.compute.v1.Disk
-	8,  // 13: nebius.compute.v1.DiskService.GetByName:output_type -> nebius.compute.v1.Disk
-	5,  // 14: nebius.compute.v1.DiskService.List:output_type -> nebius.compute.v1.ListDisksResponse
-	11, // 15: nebius.compute.v1.DiskService.Create:output_type -> nebius.common.v1.Operation
-	11, // 16: nebius.compute.v1.DiskService.Update:output_type -> nebius.common.v1.Operation
-	11, // 17: nebius.compute.v1.DiskService.Delete:output_type -> nebius.common.v1.Operation
-	12, // 18: nebius.compute.v1.DiskService.ListOperationsByParent:output_type -> nebius.common.v1.ListOperationsResponse
-	12, // [12:19] is the sub-list for method output_type
-	5,  // [5:12] is the sub-list for method input_type
+	2,  // 8: nebius.compute.v1.DiskService.ListAggregated:input_type -> nebius.compute.v1.ListAggregatedDisksRequest
+	3,  // 9: nebius.compute.v1.DiskService.Create:input_type -> nebius.compute.v1.CreateDiskRequest
+	4,  // 10: nebius.compute.v1.DiskService.Update:input_type -> nebius.compute.v1.UpdateDiskRequest
+	5,  // 11: nebius.compute.v1.DiskService.Delete:input_type -> nebius.compute.v1.DeleteDiskRequest
+	11, // 12: nebius.compute.v1.DiskService.ListOperationsByParent:input_type -> nebius.compute.v1.ListOperationsByParentRequest
+	9,  // 13: nebius.compute.v1.DiskService.Get:output_type -> nebius.compute.v1.Disk
+	9,  // 14: nebius.compute.v1.DiskService.GetByName:output_type -> nebius.compute.v1.Disk
+	6,  // 15: nebius.compute.v1.DiskService.List:output_type -> nebius.compute.v1.ListDisksResponse
+	6,  // 16: nebius.compute.v1.DiskService.ListAggregated:output_type -> nebius.compute.v1.ListDisksResponse
+	12, // 17: nebius.compute.v1.DiskService.Create:output_type -> nebius.common.v1.Operation
+	12, // 18: nebius.compute.v1.DiskService.Update:output_type -> nebius.common.v1.Operation
+	12, // 19: nebius.compute.v1.DiskService.Delete:output_type -> nebius.common.v1.Operation
+	13, // 20: nebius.compute.v1.DiskService.ListOperationsByParent:output_type -> nebius.common.v1.ListOperationsResponse
+	13, // [13:21] is the sub-list for method output_type
+	5,  // [5:13] is the sub-list for method input_type
 	5,  // [5:5] is the sub-list for extension type_name
 	5,  // [5:5] is the sub-list for extension extendee
 	0,  // [0:5] is the sub-list for field type_name
@@ -447,7 +528,7 @@ func file_nebius_compute_v1_disk_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nebius_compute_v1_disk_service_proto_rawDesc), len(file_nebius_compute_v1_disk_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -32,6 +32,7 @@ type InstanceService interface {
 	BatchGet(context.Context, *v1.BatchGetRequest, ...grpc.CallOption) (*v1.BatchGetResponse, error)
 	List(context.Context, *v1.ListInstancesRequest, ...grpc.CallOption) (*v1.ListInstancesResponse, error)
 	Filter(context.Context, *v1.ListInstancesRequest, ...grpc.CallOption) iter.Seq2[*v1.Instance, error]
+	ListAggregated(context.Context, *v1.ListAggregatedInstancesRequest, ...grpc.CallOption) (*v1.ListInstancesResponse, error)
 	ListInstancesByNVLInstanceGroup(context.Context, *v1.ListInstancesByNVLInstanceGroupRequest, ...grpc.CallOption) (*v1.ListInstancesResponse, error)
 	Create(context.Context, *v1.CreateInstanceRequest, ...grpc.CallOption) (operations.Operation, error)
 	Update(context.Context, *v1.UpdateInstanceRequest, ...grpc.CallOption) (operations.Operation, error)
@@ -164,6 +165,35 @@ func (s instanceService) Filter(ctx context.Context, request *v1.ListInstancesRe
 			req.PageToken = res.GetNextPageToken()
 		}
 	}
+}
+
+func (s instanceService) ListAggregated(ctx context.Context, request *v1.ListAggregatedInstancesRequest, opts ...grpc.CallOption) (
+	*v1.ListInstancesResponse,
+	error,
+) {
+	if request.GetParentId() == "" {
+		if parentID := s.sdk.ParentID(); parentID != "" {
+			if check_nid.IsNIDAllowedForAutoFill(parentID, []string{"project"}) {
+				request.ParentId = parentID
+			}
+		}
+		if request.GetParentId() == "" {
+			if tenantID := s.sdk.TenantID(); tenantID != "" {
+				if check_nid.IsNIDAllowedForAutoFill(tenantID, []string{"project"}) {
+					request.ParentId = tenantID
+				}
+			}
+		}
+	}
+	address, err := s.sdk.Resolve(ctx, InstanceServiceID)
+	if err != nil {
+		return nil, err
+	}
+	con, err := s.sdk.Dial(ctx, address)
+	if err != nil {
+		return nil, err
+	}
+	return v1.NewInstanceServiceClient(con).ListAggregated(ctx, request, opts...)
 }
 
 func (s instanceService) ListInstancesByNVLInstanceGroup(ctx context.Context, request *v1.ListInstancesByNVLInstanceGroupRequest, opts ...grpc.CallOption) (

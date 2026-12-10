@@ -17,6 +17,9 @@ import (
 // func (x *ListClustersRequest) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListClustersRequest) LogValue() slog.Value // is not generated as no sensitive fields found
 
+// func (x *ListAggregatedClustersRequest) Sanitize()            // is not generated as no sensitive fields found
+// func (x *ListAggregatedClustersRequest) LogValue() slog.Value // is not generated as no sensitive fields found
+
 // Sanitize mutates [ListClustersResponse] to remove/mask all sensitive values.
 // Sensitive fields are marked with [(nebius.sensitive) = true].
 //

@@ -351,6 +351,50 @@ func (c *MockDiskSnapshotServiceListCall) DoAndReturn(f func(context.Context, *v
 	return c
 }
 
+// ListAggregated mocks base method.
+func (m *MockDiskSnapshotService) ListAggregated(arg0 context.Context, arg1 *v10.ListAggregatedDiskSnapshotsRequest, arg2 ...grpc.CallOption) (*v10.ListDiskSnapshotsResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{arg0, arg1}
+	for _, a := range arg2 {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "ListAggregated", varargs...)
+	ret0, _ := ret[0].(*v10.ListDiskSnapshotsResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListAggregated indicates an expected call of ListAggregated.
+func (mr *MockDiskSnapshotServiceMockRecorder) ListAggregated(arg0, arg1 any, arg2 ...any) *MockDiskSnapshotServiceListAggregatedCall {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{arg0, arg1}, arg2...)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListAggregated", reflect.TypeOf((*MockDiskSnapshotService)(nil).ListAggregated), varargs...)
+	return &MockDiskSnapshotServiceListAggregatedCall{Call: call}
+}
+
+// MockDiskSnapshotServiceListAggregatedCall wrap *gomock.Call
+type MockDiskSnapshotServiceListAggregatedCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockDiskSnapshotServiceListAggregatedCall) Return(arg0 *v10.ListDiskSnapshotsResponse, arg1 error) *MockDiskSnapshotServiceListAggregatedCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockDiskSnapshotServiceListAggregatedCall) Do(f func(context.Context, *v10.ListAggregatedDiskSnapshotsRequest, ...grpc.CallOption) (*v10.ListDiskSnapshotsResponse, error)) *MockDiskSnapshotServiceListAggregatedCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockDiskSnapshotServiceListAggregatedCall) DoAndReturn(f func(context.Context, *v10.ListAggregatedDiskSnapshotsRequest, ...grpc.CallOption) (*v10.ListDiskSnapshotsResponse, error)) *MockDiskSnapshotServiceListAggregatedCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
 // ListByDisk mocks base method.
 func (m *MockDiskSnapshotService) ListByDisk(arg0 context.Context, arg1 *v10.ListDiskSnapshotsByDiskRequest, arg2 ...grpc.CallOption) (*v10.ListDiskSnapshotsByDiskResponse, error) {
 	m.ctrl.T.Helper()

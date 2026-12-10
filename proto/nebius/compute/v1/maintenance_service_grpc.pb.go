@@ -19,8 +19,9 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	MaintenanceService_GetByInstance_FullMethodName = "/nebius.compute.v1.MaintenanceService/GetByInstance"
-	MaintenanceService_ListActive_FullMethodName    = "/nebius.compute.v1.MaintenanceService/ListActive"
+	MaintenanceService_GetByInstance_FullMethodName        = "/nebius.compute.v1.MaintenanceService/GetByInstance"
+	MaintenanceService_ListActive_FullMethodName           = "/nebius.compute.v1.MaintenanceService/ListActive"
+	MaintenanceService_ListActiveAggregated_FullMethodName = "/nebius.compute.v1.MaintenanceService/ListActiveAggregated"
 )
 
 // MaintenanceServiceClient is the client API for MaintenanceService service.
@@ -31,6 +32,8 @@ type MaintenanceServiceClient interface {
 	GetByInstance(ctx context.Context, in *GetMaintenanceEventByInstanceRequest, opts ...grpc.CallOption) (*MaintenanceEvent, error)
 	// Lists all unfinished maintenance events within the specified parent.
 	ListActive(ctx context.Context, in *ListMaintenanceEventsRequest, opts ...grpc.CallOption) (*ListMaintenanceEventsResponse, error)
+	// Lists unfinished maintenance events within the specified parent across available regions.
+	ListActiveAggregated(ctx context.Context, in *ListActiveAggregatedMaintenanceEventsRequest, opts ...grpc.CallOption) (*ListMaintenanceEventsResponse, error)
 }
 
 type maintenanceServiceClient struct {
@@ -59,6 +62,15 @@ func (c *maintenanceServiceClient) ListActive(ctx context.Context, in *ListMaint
 	return out, nil
 }
 
+func (c *maintenanceServiceClient) ListActiveAggregated(ctx context.Context, in *ListActiveAggregatedMaintenanceEventsRequest, opts ...grpc.CallOption) (*ListMaintenanceEventsResponse, error) {
+	out := new(ListMaintenanceEventsResponse)
+	err := c.cc.Invoke(ctx, MaintenanceService_ListActiveAggregated_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // MaintenanceServiceServer is the server API for MaintenanceService service.
 // All implementations should embed UnimplementedMaintenanceServiceServer
 // for forward compatibility
@@ -67,6 +79,8 @@ type MaintenanceServiceServer interface {
 	GetByInstance(context.Context, *GetMaintenanceEventByInstanceRequest) (*MaintenanceEvent, error)
 	// Lists all unfinished maintenance events within the specified parent.
 	ListActive(context.Context, *ListMaintenanceEventsRequest) (*ListMaintenanceEventsResponse, error)
+	// Lists unfinished maintenance events within the specified parent across available regions.
+	ListActiveAggregated(context.Context, *ListActiveAggregatedMaintenanceEventsRequest) (*ListMaintenanceEventsResponse, error)
 }
 
 // UnimplementedMaintenanceServiceServer should be embedded to have forward compatible implementations.
@@ -78,6 +92,9 @@ func (UnimplementedMaintenanceServiceServer) GetByInstance(context.Context, *Get
 }
 func (UnimplementedMaintenanceServiceServer) ListActive(context.Context, *ListMaintenanceEventsRequest) (*ListMaintenanceEventsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListActive not implemented")
+}
+func (UnimplementedMaintenanceServiceServer) ListActiveAggregated(context.Context, *ListActiveAggregatedMaintenanceEventsRequest) (*ListMaintenanceEventsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListActiveAggregated not implemented")
 }
 
 // UnsafeMaintenanceServiceServer may be embedded to opt out of forward compatibility for this service.
@@ -127,6 +144,24 @@ func _MaintenanceService_ListActive_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _MaintenanceService_ListActiveAggregated_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListActiveAggregatedMaintenanceEventsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MaintenanceServiceServer).ListActiveAggregated(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MaintenanceService_ListActiveAggregated_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MaintenanceServiceServer).ListActiveAggregated(ctx, req.(*ListActiveAggregatedMaintenanceEventsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // MaintenanceService_ServiceDesc is the grpc.ServiceDesc for MaintenanceService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -141,6 +176,10 @@ var MaintenanceService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListActive",
 			Handler:    _MaintenanceService_ListActive_Handler,
+		},
+		{
+			MethodName: "ListActiveAggregated",
+			Handler:    _MaintenanceService_ListActiveAggregated_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -23,6 +23,9 @@ import (
 // func (x *ListAsymmetricKeysRequest) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListAsymmetricKeysRequest) LogValue() slog.Value // is not generated as no sensitive fields found
 
+// func (x *ListAggregatedAsymmetricKeysRequest) Sanitize()            // is not generated as no sensitive fields found
+// func (x *ListAggregatedAsymmetricKeysRequest) LogValue() slog.Value // is not generated as no sensitive fields found
+
 // func (x *ListAsymmetricKeysResponse) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListAsymmetricKeysResponse) LogValue() slog.Value // is not generated as no sensitive fields found
 

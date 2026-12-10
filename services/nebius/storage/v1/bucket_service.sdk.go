@@ -31,7 +31,9 @@ type BucketService interface {
 	GetByName(context.Context, *v1.GetBucketByNameRequest, ...grpc.CallOption) (*v1.Bucket, error)
 	List(context.Context, *v1.ListBucketsRequest, ...grpc.CallOption) (*v1.ListBucketsResponse, error)
 	Filter(context.Context, *v1.ListBucketsRequest, ...grpc.CallOption) iter.Seq2[*v1.Bucket, error]
+	ListAggregated(context.Context, *v1.ListAggregatedBucketsRequest, ...grpc.CallOption) (*v1.ListBucketsResponse, error)
 	ListWithFilter(context.Context, *v1.ListBucketsWithFilterRequest, ...grpc.CallOption) (*v1.ListBucketsWithFilterResponse, error)
+	ListWithFilterAggregated(context.Context, *v1.ListBucketsWithFilterAggregatedRequest, ...grpc.CallOption) (*v1.ListBucketsWithFilterResponse, error)
 	Create(context.Context, *v1.CreateBucketRequest, ...grpc.CallOption) (operations.Operation, error)
 	Update(context.Context, *v1.UpdateBucketRequest, ...grpc.CallOption) (operations.Operation, error)
 	Delete(context.Context, *v1.DeleteBucketRequest, ...grpc.CallOption) (operations.Operation, error)
@@ -149,6 +151,35 @@ func (s bucketService) Filter(ctx context.Context, request *v1.ListBucketsReques
 	}
 }
 
+func (s bucketService) ListAggregated(ctx context.Context, request *v1.ListAggregatedBucketsRequest, opts ...grpc.CallOption) (
+	*v1.ListBucketsResponse,
+	error,
+) {
+	if request.GetParentId() == "" {
+		if parentID := s.sdk.ParentID(); parentID != "" {
+			if check_nid.IsNIDAllowedForAutoFill(parentID, []string{"project"}) {
+				request.ParentId = parentID
+			}
+		}
+		if request.GetParentId() == "" {
+			if tenantID := s.sdk.TenantID(); tenantID != "" {
+				if check_nid.IsNIDAllowedForAutoFill(tenantID, []string{"project"}) {
+					request.ParentId = tenantID
+				}
+			}
+		}
+	}
+	address, err := s.sdk.Resolve(ctx, BucketServiceID)
+	if err != nil {
+		return nil, err
+	}
+	con, err := s.sdk.Dial(ctx, address)
+	if err != nil {
+		return nil, err
+	}
+	return v1.NewBucketServiceClient(con).ListAggregated(ctx, request, opts...)
+}
+
 func (s bucketService) ListWithFilter(ctx context.Context, request *v1.ListBucketsWithFilterRequest, opts ...grpc.CallOption) (
 	*v1.ListBucketsWithFilterResponse,
 	error,
@@ -162,6 +193,21 @@ func (s bucketService) ListWithFilter(ctx context.Context, request *v1.ListBucke
 		return nil, err
 	}
 	return v1.NewBucketServiceClient(con).ListWithFilter(ctx, request, opts...)
+}
+
+func (s bucketService) ListWithFilterAggregated(ctx context.Context, request *v1.ListBucketsWithFilterAggregatedRequest, opts ...grpc.CallOption) (
+	*v1.ListBucketsWithFilterResponse,
+	error,
+) {
+	address, err := s.sdk.Resolve(ctx, BucketServiceID)
+	if err != nil {
+		return nil, err
+	}
+	con, err := s.sdk.Dial(ctx, address)
+	if err != nil {
+		return nil, err
+	}
+	return v1.NewBucketServiceClient(con).ListWithFilterAggregated(ctx, request, opts...)
 }
 
 func (s bucketService) Create(ctx context.Context, request *v1.CreateBucketRequest, opts ...grpc.CallOption) (

@@ -264,6 +264,50 @@ func (c *MockLogExportServiceListExportsCall) DoAndReturn(f func(context.Context
 	return c
 }
 
+// ListExportsAggregated mocks base method.
+func (m *MockLogExportService) ListExportsAggregated(arg0 context.Context, arg1 *v10.ListExportsAggregatedRequest, arg2 ...grpc.CallOption) (*v10.ListExportsResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{arg0, arg1}
+	for _, a := range arg2 {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "ListExportsAggregated", varargs...)
+	ret0, _ := ret[0].(*v10.ListExportsResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListExportsAggregated indicates an expected call of ListExportsAggregated.
+func (mr *MockLogExportServiceMockRecorder) ListExportsAggregated(arg0, arg1 any, arg2 ...any) *MockLogExportServiceListExportsAggregatedCall {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{arg0, arg1}, arg2...)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListExportsAggregated", reflect.TypeOf((*MockLogExportService)(nil).ListExportsAggregated), varargs...)
+	return &MockLogExportServiceListExportsAggregatedCall{Call: call}
+}
+
+// MockLogExportServiceListExportsAggregatedCall wrap *gomock.Call
+type MockLogExportServiceListExportsAggregatedCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockLogExportServiceListExportsAggregatedCall) Return(arg0 *v10.ListExportsResponse, arg1 error) *MockLogExportServiceListExportsAggregatedCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockLogExportServiceListExportsAggregatedCall) Do(f func(context.Context, *v10.ListExportsAggregatedRequest, ...grpc.CallOption) (*v10.ListExportsResponse, error)) *MockLogExportServiceListExportsAggregatedCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockLogExportServiceListExportsAggregatedCall) DoAndReturn(f func(context.Context, *v10.ListExportsAggregatedRequest, ...grpc.CallOption) (*v10.ListExportsResponse, error)) *MockLogExportServiceListExportsAggregatedCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
 // ListOperations mocks base method.
 func (m *MockLogExportService) ListOperations(arg0 context.Context, arg1 *v1.ListOperationsRequest, arg2 ...grpc.CallOption) (*v1.ListOperationsResponse, error) {
 	m.ctrl.T.Helper()

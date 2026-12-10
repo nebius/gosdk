@@ -409,7 +409,9 @@ type ListZonesRequest struct {
 	// An opaque listing continuation token
 	// - If not specified or empty, the first page of results will be returned
 	// - If specified, the next page of results (as identified by the token) will be returned
-	PageToken     string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	PageToken string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// Region in which to list DNS zones, such as `eu-north1` or `us-central1`.
+	Region        string `protobuf:"bytes,4,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -465,6 +467,80 @@ func (x *ListZonesRequest) GetPageToken() string {
 	return ""
 }
 
+func (x *ListZonesRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+// Request to aggregated list DNS zones in the specified parent IAM container
+type ListAggregatedZonesRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Parent IAM container ID
+	ParentId string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	// Page size
+	// If not specified or set to `0`, a default page size of `100` will be used
+	PageSize int64 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// An opaque listing continuation token
+	// - If not specified or empty, the first page of results will be returned
+	// - If specified, the next page of results (as identified by the token) will be returned
+	PageToken     string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListAggregatedZonesRequest) Reset() {
+	*x = ListAggregatedZonesRequest{}
+	mi := &file_nebius_dns_v1_zone_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAggregatedZonesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAggregatedZonesRequest) ProtoMessage() {}
+
+func (x *ListAggregatedZonesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_dns_v1_zone_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAggregatedZonesRequest.ProtoReflect.Descriptor instead.
+func (*ListAggregatedZonesRequest) Descriptor() ([]byte, []int) {
+	return file_nebius_dns_v1_zone_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *ListAggregatedZonesRequest) GetParentId() string {
+	if x != nil {
+		return x.ParentId
+	}
+	return ""
+}
+
+func (x *ListAggregatedZonesRequest) GetPageSize() int64 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListAggregatedZonesRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
 // Response with a single page of DNS zone listing results
 type ListZonesResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -479,7 +555,7 @@ type ListZonesResponse struct {
 
 func (x *ListZonesResponse) Reset() {
 	*x = ListZonesResponse{}
-	mi := &file_nebius_dns_v1_zone_proto_msgTypes[7]
+	mi := &file_nebius_dns_v1_zone_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -491,7 +567,7 @@ func (x *ListZonesResponse) String() string {
 func (*ListZonesResponse) ProtoMessage() {}
 
 func (x *ListZonesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_dns_v1_zone_proto_msgTypes[7]
+	mi := &file_nebius_dns_v1_zone_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -504,7 +580,7 @@ func (x *ListZonesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListZonesResponse.ProtoReflect.Descriptor instead.
 func (*ListZonesResponse) Descriptor() ([]byte, []int) {
-	return file_nebius_dns_v1_zone_proto_rawDescGZIP(), []int{7}
+	return file_nebius_dns_v1_zone_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ListZonesResponse) GetItems() []*Zone {
@@ -535,7 +611,7 @@ type CreateZoneRequest struct {
 
 func (x *CreateZoneRequest) Reset() {
 	*x = CreateZoneRequest{}
-	mi := &file_nebius_dns_v1_zone_proto_msgTypes[8]
+	mi := &file_nebius_dns_v1_zone_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -547,7 +623,7 @@ func (x *CreateZoneRequest) String() string {
 func (*CreateZoneRequest) ProtoMessage() {}
 
 func (x *CreateZoneRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_dns_v1_zone_proto_msgTypes[8]
+	mi := &file_nebius_dns_v1_zone_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -560,7 +636,7 @@ func (x *CreateZoneRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateZoneRequest.ProtoReflect.Descriptor instead.
 func (*CreateZoneRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_dns_v1_zone_proto_rawDescGZIP(), []int{8}
+	return file_nebius_dns_v1_zone_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *CreateZoneRequest) GetMetadata() *v1.ResourceMetadata {
@@ -593,7 +669,7 @@ type UpdateZoneRequest struct {
 
 func (x *UpdateZoneRequest) Reset() {
 	*x = UpdateZoneRequest{}
-	mi := &file_nebius_dns_v1_zone_proto_msgTypes[9]
+	mi := &file_nebius_dns_v1_zone_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -605,7 +681,7 @@ func (x *UpdateZoneRequest) String() string {
 func (*UpdateZoneRequest) ProtoMessage() {}
 
 func (x *UpdateZoneRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_dns_v1_zone_proto_msgTypes[9]
+	mi := &file_nebius_dns_v1_zone_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -618,7 +694,7 @@ func (x *UpdateZoneRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateZoneRequest.ProtoReflect.Descriptor instead.
 func (*UpdateZoneRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_dns_v1_zone_proto_rawDescGZIP(), []int{9}
+	return file_nebius_dns_v1_zone_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *UpdateZoneRequest) GetMetadata() *v1.ResourceMetadata {
@@ -649,7 +725,7 @@ type DeleteZoneRequest struct {
 
 func (x *DeleteZoneRequest) Reset() {
 	*x = DeleteZoneRequest{}
-	mi := &file_nebius_dns_v1_zone_proto_msgTypes[10]
+	mi := &file_nebius_dns_v1_zone_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -661,7 +737,7 @@ func (x *DeleteZoneRequest) String() string {
 func (*DeleteZoneRequest) ProtoMessage() {}
 
 func (x *DeleteZoneRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_dns_v1_zone_proto_msgTypes[10]
+	mi := &file_nebius_dns_v1_zone_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -674,7 +750,7 @@ func (x *DeleteZoneRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteZoneRequest.ProtoReflect.Descriptor instead.
 func (*DeleteZoneRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_dns_v1_zone_proto_rawDescGZIP(), []int{10}
+	return file_nebius_dns_v1_zone_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *DeleteZoneRequest) GetId() string {
@@ -720,8 +796,15 @@ const file_nebius_dns_v1_zone_proto_rawDesc = "" +
 	"\x0eGetZoneRequest\x12\"\n" +
 	"\x02id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
 	"\adnszoneR\x02id\x122\n" +
-	"\x10resource_version\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x0fresourceVersion\"\x7f\n" +
+	"\x10resource_version\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x0fresourceVersion\"\x97\x01\n" +
 	"\x10ListZonesRequest\x12/\n" +
+	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
+	"\aprojectR\bparentId\x12\x1b\n" +
+	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n" +
+	"\x06region\x18\x04 \x01(\tR\x06region\"\x89\x01\n" +
+	"\x1aListAggregatedZonesRequest\x12/\n" +
 	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
 	"\aprojectR\bparentId\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
@@ -756,31 +839,32 @@ func file_nebius_dns_v1_zone_proto_rawDescGZIP() []byte {
 	return file_nebius_dns_v1_zone_proto_rawDescData
 }
 
-var file_nebius_dns_v1_zone_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
+var file_nebius_dns_v1_zone_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
 var file_nebius_dns_v1_zone_proto_goTypes = []any{
-	(*Zone)(nil),                // 0: nebius.dns.v1.Zone
-	(*ZoneSpec)(nil),            // 1: nebius.dns.v1.ZoneSpec
-	(*VpcZoneScope)(nil),        // 2: nebius.dns.v1.VpcZoneScope
-	(*SoaSpec)(nil),             // 3: nebius.dns.v1.SoaSpec
-	(*ZoneStatus)(nil),          // 4: nebius.dns.v1.ZoneStatus
-	(*GetZoneRequest)(nil),      // 5: nebius.dns.v1.GetZoneRequest
-	(*ListZonesRequest)(nil),    // 6: nebius.dns.v1.ListZonesRequest
-	(*ListZonesResponse)(nil),   // 7: nebius.dns.v1.ListZonesResponse
-	(*CreateZoneRequest)(nil),   // 8: nebius.dns.v1.CreateZoneRequest
-	(*UpdateZoneRequest)(nil),   // 9: nebius.dns.v1.UpdateZoneRequest
-	(*DeleteZoneRequest)(nil),   // 10: nebius.dns.v1.DeleteZoneRequest
-	(*v1.ResourceMetadata)(nil), // 11: nebius.common.v1.ResourceMetadata
+	(*Zone)(nil),                       // 0: nebius.dns.v1.Zone
+	(*ZoneSpec)(nil),                   // 1: nebius.dns.v1.ZoneSpec
+	(*VpcZoneScope)(nil),               // 2: nebius.dns.v1.VpcZoneScope
+	(*SoaSpec)(nil),                    // 3: nebius.dns.v1.SoaSpec
+	(*ZoneStatus)(nil),                 // 4: nebius.dns.v1.ZoneStatus
+	(*GetZoneRequest)(nil),             // 5: nebius.dns.v1.GetZoneRequest
+	(*ListZonesRequest)(nil),           // 6: nebius.dns.v1.ListZonesRequest
+	(*ListAggregatedZonesRequest)(nil), // 7: nebius.dns.v1.ListAggregatedZonesRequest
+	(*ListZonesResponse)(nil),          // 8: nebius.dns.v1.ListZonesResponse
+	(*CreateZoneRequest)(nil),          // 9: nebius.dns.v1.CreateZoneRequest
+	(*UpdateZoneRequest)(nil),          // 10: nebius.dns.v1.UpdateZoneRequest
+	(*DeleteZoneRequest)(nil),          // 11: nebius.dns.v1.DeleteZoneRequest
+	(*v1.ResourceMetadata)(nil),        // 12: nebius.common.v1.ResourceMetadata
 }
 var file_nebius_dns_v1_zone_proto_depIdxs = []int32{
-	11, // 0: nebius.dns.v1.Zone.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	12, // 0: nebius.dns.v1.Zone.metadata:type_name -> nebius.common.v1.ResourceMetadata
 	1,  // 1: nebius.dns.v1.Zone.spec:type_name -> nebius.dns.v1.ZoneSpec
 	4,  // 2: nebius.dns.v1.Zone.status:type_name -> nebius.dns.v1.ZoneStatus
 	2,  // 3: nebius.dns.v1.ZoneSpec.vpc:type_name -> nebius.dns.v1.VpcZoneScope
 	3,  // 4: nebius.dns.v1.ZoneSpec.soa_spec:type_name -> nebius.dns.v1.SoaSpec
 	0,  // 5: nebius.dns.v1.ListZonesResponse.items:type_name -> nebius.dns.v1.Zone
-	11, // 6: nebius.dns.v1.CreateZoneRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	12, // 6: nebius.dns.v1.CreateZoneRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
 	1,  // 7: nebius.dns.v1.CreateZoneRequest.spec:type_name -> nebius.dns.v1.ZoneSpec
-	11, // 8: nebius.dns.v1.UpdateZoneRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	12, // 8: nebius.dns.v1.UpdateZoneRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
 	1,  // 9: nebius.dns.v1.UpdateZoneRequest.spec:type_name -> nebius.dns.v1.ZoneSpec
 	10, // [10:10] is the sub-list for method output_type
 	10, // [10:10] is the sub-list for method input_type
@@ -803,7 +887,7 @@ func file_nebius_dns_v1_zone_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nebius_dns_v1_zone_proto_rawDesc), len(file_nebius_dns_v1_zone_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   11,
+			NumMessages:   12,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

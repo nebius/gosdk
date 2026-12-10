@@ -23,6 +23,9 @@ package v1
 // func (x *ListZonesRequest) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListZonesRequest) LogValue() slog.Value // is not generated as no sensitive fields found
 
+// func (x *ListAggregatedZonesRequest) Sanitize()            // is not generated as no sensitive fields found
+// func (x *ListAggregatedZonesRequest) LogValue() slog.Value // is not generated as no sensitive fields found
+
 // func (x *ListZonesResponse) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListZonesResponse) LogValue() slog.Value // is not generated as no sensitive fields found
 

@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"slices"
 	"sync"
 	"time"
 
@@ -118,7 +119,8 @@ func (d *dialer) dial(ctx context.Context, address Address) (*grpc.ClientConn, e
 	res, err, _ := d.group.Do(string(address), func() (any, error) {
 		log.DebugContext(ctx, "connecting to grpc server")
 		start := time.Now()
-		opts := d.opts
+		// Different addresses can dial concurrently. Each dial owns its appended options.
+		opts := slices.Clip(d.opts)
 		for _, opt := range opts {
 			if c, ok := opt.(addressDialOption); ok {
 				if c.address == address {

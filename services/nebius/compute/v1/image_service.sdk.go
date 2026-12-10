@@ -32,6 +32,7 @@ type ImageService interface {
 	GetLatestByFamily(context.Context, *v1.GetImageLatestByFamilyRequest, ...grpc.CallOption) (*v1.Image, error)
 	List(context.Context, *v1.ListImagesRequest, ...grpc.CallOption) (*v1.ListImagesResponse, error)
 	Filter(context.Context, *v1.ListImagesRequest, ...grpc.CallOption) iter.Seq2[*v1.Image, error]
+	ListAggregated(context.Context, *v1.ListAggregatedImagesRequest, ...grpc.CallOption) (*v1.ListImagesResponse, error)
 	Create(context.Context, *v1.CreateImageRequest, ...grpc.CallOption) (operations.Operation, error)
 	Update(context.Context, *v1.UpdateImageRequest, ...grpc.CallOption) (operations.Operation, error)
 	Delete(context.Context, *v1.DeleteImageRequest, ...grpc.CallOption) (operations.Operation, error)
@@ -162,6 +163,35 @@ func (s imageService) Filter(ctx context.Context, request *v1.ListImagesRequest,
 			req.PageToken = res.GetNextPageToken()
 		}
 	}
+}
+
+func (s imageService) ListAggregated(ctx context.Context, request *v1.ListAggregatedImagesRequest, opts ...grpc.CallOption) (
+	*v1.ListImagesResponse,
+	error,
+) {
+	if request.GetParentId() == "" {
+		if parentID := s.sdk.ParentID(); parentID != "" {
+			if check_nid.IsNIDAllowedForAutoFill(parentID, []string{"project"}) {
+				request.ParentId = parentID
+			}
+		}
+		if request.GetParentId() == "" {
+			if tenantID := s.sdk.TenantID(); tenantID != "" {
+				if check_nid.IsNIDAllowedForAutoFill(tenantID, []string{"project"}) {
+					request.ParentId = tenantID
+				}
+			}
+		}
+	}
+	address, err := s.sdk.Resolve(ctx, ImageServiceID)
+	if err != nil {
+		return nil, err
+	}
+	con, err := s.sdk.Dial(ctx, address)
+	if err != nil {
+		return nil, err
+	}
+	return v1.NewImageServiceClient(con).ListAggregated(ctx, request, opts...)
 }
 
 func (s imageService) Create(ctx context.Context, request *v1.CreateImageRequest, opts ...grpc.CallOption) (

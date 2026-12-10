@@ -20,14 +20,15 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	EndpointService_Get_FullMethodName       = "/nebius.ai.v1.EndpointService/Get"
-	EndpointService_GetByName_FullMethodName = "/nebius.ai.v1.EndpointService/GetByName"
-	EndpointService_List_FullMethodName      = "/nebius.ai.v1.EndpointService/List"
-	EndpointService_Create_FullMethodName    = "/nebius.ai.v1.EndpointService/Create"
-	EndpointService_Delete_FullMethodName    = "/nebius.ai.v1.EndpointService/Delete"
-	EndpointService_Start_FullMethodName     = "/nebius.ai.v1.EndpointService/Start"
-	EndpointService_Restart_FullMethodName   = "/nebius.ai.v1.EndpointService/Restart"
-	EndpointService_Stop_FullMethodName      = "/nebius.ai.v1.EndpointService/Stop"
+	EndpointService_Get_FullMethodName            = "/nebius.ai.v1.EndpointService/Get"
+	EndpointService_GetByName_FullMethodName      = "/nebius.ai.v1.EndpointService/GetByName"
+	EndpointService_List_FullMethodName           = "/nebius.ai.v1.EndpointService/List"
+	EndpointService_ListAggregated_FullMethodName = "/nebius.ai.v1.EndpointService/ListAggregated"
+	EndpointService_Create_FullMethodName         = "/nebius.ai.v1.EndpointService/Create"
+	EndpointService_Delete_FullMethodName         = "/nebius.ai.v1.EndpointService/Delete"
+	EndpointService_Start_FullMethodName          = "/nebius.ai.v1.EndpointService/Start"
+	EndpointService_Restart_FullMethodName        = "/nebius.ai.v1.EndpointService/Restart"
+	EndpointService_Stop_FullMethodName           = "/nebius.ai.v1.EndpointService/Stop"
 )
 
 // EndpointServiceClient is the client API for EndpointService service.
@@ -43,6 +44,8 @@ type EndpointServiceClient interface {
 	GetByName(ctx context.Context, in *GetEndpointByNameRequest, opts ...grpc.CallOption) (*Endpoint, error)
 	// Lists endpoints.
 	List(ctx context.Context, in *ListEndpointsRequest, opts ...grpc.CallOption) (*ListEndpointsResponse, error)
+	// Lists endpoints across the project's available regions.
+	ListAggregated(ctx context.Context, in *ListAggregatedEndpointsRequest, opts ...grpc.CallOption) (*ListEndpointsResponse, error)
 	// Creates an endpoint.
 	Create(ctx context.Context, in *CreateEndpointRequest, opts ...grpc.CallOption) (*v1.Operation, error)
 	// Deletes an endpoint.
@@ -85,6 +88,15 @@ func (c *endpointServiceClient) GetByName(ctx context.Context, in *GetEndpointBy
 func (c *endpointServiceClient) List(ctx context.Context, in *ListEndpointsRequest, opts ...grpc.CallOption) (*ListEndpointsResponse, error) {
 	out := new(ListEndpointsResponse)
 	err := c.cc.Invoke(ctx, EndpointService_List_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *endpointServiceClient) ListAggregated(ctx context.Context, in *ListAggregatedEndpointsRequest, opts ...grpc.CallOption) (*ListEndpointsResponse, error) {
+	out := new(ListEndpointsResponse)
+	err := c.cc.Invoke(ctx, EndpointService_ListAggregated_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -149,6 +161,8 @@ type EndpointServiceServer interface {
 	GetByName(context.Context, *GetEndpointByNameRequest) (*Endpoint, error)
 	// Lists endpoints.
 	List(context.Context, *ListEndpointsRequest) (*ListEndpointsResponse, error)
+	// Lists endpoints across the project's available regions.
+	ListAggregated(context.Context, *ListAggregatedEndpointsRequest) (*ListEndpointsResponse, error)
 	// Creates an endpoint.
 	Create(context.Context, *CreateEndpointRequest) (*v1.Operation, error)
 	// Deletes an endpoint.
@@ -173,6 +187,9 @@ func (UnimplementedEndpointServiceServer) GetByName(context.Context, *GetEndpoin
 }
 func (UnimplementedEndpointServiceServer) List(context.Context, *ListEndpointsRequest) (*ListEndpointsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedEndpointServiceServer) ListAggregated(context.Context, *ListAggregatedEndpointsRequest) (*ListEndpointsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListAggregated not implemented")
 }
 func (UnimplementedEndpointServiceServer) Create(context.Context, *CreateEndpointRequest) (*v1.Operation, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Create not implemented")
@@ -251,6 +268,24 @@ func _EndpointService_List_Handler(srv interface{}, ctx context.Context, dec fun
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(EndpointServiceServer).List(ctx, req.(*ListEndpointsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _EndpointService_ListAggregated_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAggregatedEndpointsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(EndpointServiceServer).ListAggregated(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: EndpointService_ListAggregated_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(EndpointServiceServer).ListAggregated(ctx, req.(*ListAggregatedEndpointsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -363,6 +398,10 @@ var EndpointService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "List",
 			Handler:    _EndpointService_List_Handler,
+		},
+		{
+			MethodName: "ListAggregated",
+			Handler:    _EndpointService_ListAggregated_Handler,
 		},
 		{
 			MethodName: "Create",

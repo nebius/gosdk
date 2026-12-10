@@ -20,13 +20,14 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	DiskSnapshotService_Get_FullMethodName        = "/nebius.compute.v1.DiskSnapshotService/Get"
-	DiskSnapshotService_GetByName_FullMethodName  = "/nebius.compute.v1.DiskSnapshotService/GetByName"
-	DiskSnapshotService_List_FullMethodName       = "/nebius.compute.v1.DiskSnapshotService/List"
-	DiskSnapshotService_ListByDisk_FullMethodName = "/nebius.compute.v1.DiskSnapshotService/ListByDisk"
-	DiskSnapshotService_Create_FullMethodName     = "/nebius.compute.v1.DiskSnapshotService/Create"
-	DiskSnapshotService_Update_FullMethodName     = "/nebius.compute.v1.DiskSnapshotService/Update"
-	DiskSnapshotService_Delete_FullMethodName     = "/nebius.compute.v1.DiskSnapshotService/Delete"
+	DiskSnapshotService_Get_FullMethodName            = "/nebius.compute.v1.DiskSnapshotService/Get"
+	DiskSnapshotService_GetByName_FullMethodName      = "/nebius.compute.v1.DiskSnapshotService/GetByName"
+	DiskSnapshotService_List_FullMethodName           = "/nebius.compute.v1.DiskSnapshotService/List"
+	DiskSnapshotService_ListAggregated_FullMethodName = "/nebius.compute.v1.DiskSnapshotService/ListAggregated"
+	DiskSnapshotService_ListByDisk_FullMethodName     = "/nebius.compute.v1.DiskSnapshotService/ListByDisk"
+	DiskSnapshotService_Create_FullMethodName         = "/nebius.compute.v1.DiskSnapshotService/Create"
+	DiskSnapshotService_Update_FullMethodName         = "/nebius.compute.v1.DiskSnapshotService/Update"
+	DiskSnapshotService_Delete_FullMethodName         = "/nebius.compute.v1.DiskSnapshotService/Delete"
 )
 
 // DiskSnapshotServiceClient is the client API for DiskSnapshotService service.
@@ -39,6 +40,8 @@ type DiskSnapshotServiceClient interface {
 	GetByName(ctx context.Context, in *v1.GetByNameRequest, opts ...grpc.CallOption) (*DiskSnapshot, error)
 	// Lists all snapshots within the specified parent.
 	List(ctx context.Context, in *ListDiskSnapshotsRequest, opts ...grpc.CallOption) (*ListDiskSnapshotsResponse, error)
+	// Lists disk snapshots within the specified parent across available regions.
+	ListAggregated(ctx context.Context, in *ListAggregatedDiskSnapshotsRequest, opts ...grpc.CallOption) (*ListDiskSnapshotsResponse, error)
 	// Lists all snapshots with a specific source disk.
 	ListByDisk(ctx context.Context, in *ListDiskSnapshotsByDiskRequest, opts ...grpc.CallOption) (*ListDiskSnapshotsByDiskResponse, error)
 	// Creates a new snapshot resource of a disk.
@@ -78,6 +81,15 @@ func (c *diskSnapshotServiceClient) GetByName(ctx context.Context, in *v1.GetByN
 func (c *diskSnapshotServiceClient) List(ctx context.Context, in *ListDiskSnapshotsRequest, opts ...grpc.CallOption) (*ListDiskSnapshotsResponse, error) {
 	out := new(ListDiskSnapshotsResponse)
 	err := c.cc.Invoke(ctx, DiskSnapshotService_List_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *diskSnapshotServiceClient) ListAggregated(ctx context.Context, in *ListAggregatedDiskSnapshotsRequest, opts ...grpc.CallOption) (*ListDiskSnapshotsResponse, error) {
+	out := new(ListDiskSnapshotsResponse)
+	err := c.cc.Invoke(ctx, DiskSnapshotService_ListAggregated_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -130,6 +142,8 @@ type DiskSnapshotServiceServer interface {
 	GetByName(context.Context, *v1.GetByNameRequest) (*DiskSnapshot, error)
 	// Lists all snapshots within the specified parent.
 	List(context.Context, *ListDiskSnapshotsRequest) (*ListDiskSnapshotsResponse, error)
+	// Lists disk snapshots within the specified parent across available regions.
+	ListAggregated(context.Context, *ListAggregatedDiskSnapshotsRequest) (*ListDiskSnapshotsResponse, error)
 	// Lists all snapshots with a specific source disk.
 	ListByDisk(context.Context, *ListDiskSnapshotsByDiskRequest) (*ListDiskSnapshotsByDiskResponse, error)
 	// Creates a new snapshot resource of a disk.
@@ -152,6 +166,9 @@ func (UnimplementedDiskSnapshotServiceServer) GetByName(context.Context, *v1.Get
 }
 func (UnimplementedDiskSnapshotServiceServer) List(context.Context, *ListDiskSnapshotsRequest) (*ListDiskSnapshotsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedDiskSnapshotServiceServer) ListAggregated(context.Context, *ListAggregatedDiskSnapshotsRequest) (*ListDiskSnapshotsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListAggregated not implemented")
 }
 func (UnimplementedDiskSnapshotServiceServer) ListByDisk(context.Context, *ListDiskSnapshotsByDiskRequest) (*ListDiskSnapshotsByDiskResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListByDisk not implemented")
@@ -227,6 +244,24 @@ func _DiskSnapshotService_List_Handler(srv interface{}, ctx context.Context, dec
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(DiskSnapshotServiceServer).List(ctx, req.(*ListDiskSnapshotsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DiskSnapshotService_ListAggregated_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAggregatedDiskSnapshotsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DiskSnapshotServiceServer).ListAggregated(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DiskSnapshotService_ListAggregated_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DiskSnapshotServiceServer).ListAggregated(ctx, req.(*ListAggregatedDiskSnapshotsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -321,6 +356,10 @@ var DiskSnapshotService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "List",
 			Handler:    _DiskSnapshotService_List_Handler,
+		},
+		{
+			MethodName: "ListAggregated",
+			Handler:    _DiskSnapshotService_ListAggregated_Handler,
 		},
 		{
 			MethodName: "ListByDisk",

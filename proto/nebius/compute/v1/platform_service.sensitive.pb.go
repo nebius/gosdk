@@ -5,5 +5,8 @@ package v1
 // func (x *ListPlatformsRequest) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListPlatformsRequest) LogValue() slog.Value // is not generated as no sensitive fields found
 
+// func (x *ListAggregatedPlatformsRequest) Sanitize()            // is not generated as no sensitive fields found
+// func (x *ListAggregatedPlatformsRequest) LogValue() slog.Value // is not generated as no sensitive fields found
+
 // func (x *ListPlatformsResponse) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListPlatformsResponse) LogValue() slog.Value // is not generated as no sensitive fields found

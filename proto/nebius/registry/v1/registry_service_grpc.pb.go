@@ -20,12 +20,13 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	RegistryService_Get_FullMethodName       = "/nebius.registry.v1.RegistryService/Get"
-	RegistryService_GetByName_FullMethodName = "/nebius.registry.v1.RegistryService/GetByName"
-	RegistryService_List_FullMethodName      = "/nebius.registry.v1.RegistryService/List"
-	RegistryService_Create_FullMethodName    = "/nebius.registry.v1.RegistryService/Create"
-	RegistryService_Update_FullMethodName    = "/nebius.registry.v1.RegistryService/Update"
-	RegistryService_Delete_FullMethodName    = "/nebius.registry.v1.RegistryService/Delete"
+	RegistryService_Get_FullMethodName            = "/nebius.registry.v1.RegistryService/Get"
+	RegistryService_GetByName_FullMethodName      = "/nebius.registry.v1.RegistryService/GetByName"
+	RegistryService_List_FullMethodName           = "/nebius.registry.v1.RegistryService/List"
+	RegistryService_ListAggregated_FullMethodName = "/nebius.registry.v1.RegistryService/ListAggregated"
+	RegistryService_Create_FullMethodName         = "/nebius.registry.v1.RegistryService/Create"
+	RegistryService_Update_FullMethodName         = "/nebius.registry.v1.RegistryService/Update"
+	RegistryService_Delete_FullMethodName         = "/nebius.registry.v1.RegistryService/Delete"
 )
 
 // RegistryServiceClient is the client API for RegistryService service.
@@ -36,6 +37,8 @@ type RegistryServiceClient interface {
 	// Gets the Registry resource by its parent IAM container `parent_id` and `name`
 	GetByName(ctx context.Context, in *v1.GetByNameRequest, opts ...grpc.CallOption) (*Registry, error)
 	List(ctx context.Context, in *ListRegistriesRequest, opts ...grpc.CallOption) (*ListRegistriesResponse, error)
+	// Lists registries within the specified parent across available regions.
+	ListAggregated(ctx context.Context, in *ListAggregatedRegistriesRequest, opts ...grpc.CallOption) (*ListRegistriesResponse, error)
 	Create(ctx context.Context, in *CreateRegistryRequest, opts ...grpc.CallOption) (*v1.Operation, error)
 	Update(ctx context.Context, in *UpdateRegistryRequest, opts ...grpc.CallOption) (*v1.Operation, error)
 	Delete(ctx context.Context, in *DeleteRegistryRequest, opts ...grpc.CallOption) (*v1.Operation, error)
@@ -70,6 +73,15 @@ func (c *registryServiceClient) GetByName(ctx context.Context, in *v1.GetByNameR
 func (c *registryServiceClient) List(ctx context.Context, in *ListRegistriesRequest, opts ...grpc.CallOption) (*ListRegistriesResponse, error) {
 	out := new(ListRegistriesResponse)
 	err := c.cc.Invoke(ctx, RegistryService_List_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *registryServiceClient) ListAggregated(ctx context.Context, in *ListAggregatedRegistriesRequest, opts ...grpc.CallOption) (*ListRegistriesResponse, error) {
+	out := new(ListRegistriesResponse)
+	err := c.cc.Invoke(ctx, RegistryService_ListAggregated_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -111,6 +123,8 @@ type RegistryServiceServer interface {
 	// Gets the Registry resource by its parent IAM container `parent_id` and `name`
 	GetByName(context.Context, *v1.GetByNameRequest) (*Registry, error)
 	List(context.Context, *ListRegistriesRequest) (*ListRegistriesResponse, error)
+	// Lists registries within the specified parent across available regions.
+	ListAggregated(context.Context, *ListAggregatedRegistriesRequest) (*ListRegistriesResponse, error)
 	Create(context.Context, *CreateRegistryRequest) (*v1.Operation, error)
 	Update(context.Context, *UpdateRegistryRequest) (*v1.Operation, error)
 	Delete(context.Context, *DeleteRegistryRequest) (*v1.Operation, error)
@@ -128,6 +142,9 @@ func (UnimplementedRegistryServiceServer) GetByName(context.Context, *v1.GetByNa
 }
 func (UnimplementedRegistryServiceServer) List(context.Context, *ListRegistriesRequest) (*ListRegistriesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedRegistryServiceServer) ListAggregated(context.Context, *ListAggregatedRegistriesRequest) (*ListRegistriesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListAggregated not implemented")
 }
 func (UnimplementedRegistryServiceServer) Create(context.Context, *CreateRegistryRequest) (*v1.Operation, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Create not implemented")
@@ -204,6 +221,24 @@ func _RegistryService_List_Handler(srv interface{}, ctx context.Context, dec fun
 	return interceptor(ctx, in, info, handler)
 }
 
+func _RegistryService_ListAggregated_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAggregatedRegistriesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RegistryServiceServer).ListAggregated(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RegistryService_ListAggregated_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RegistryServiceServer).ListAggregated(ctx, req.(*ListAggregatedRegistriesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _RegistryService_Create_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CreateRegistryRequest)
 	if err := dec(in); err != nil {
@@ -276,6 +311,10 @@ var RegistryService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "List",
 			Handler:    _RegistryService_List_Handler,
+		},
+		{
+			MethodName: "ListAggregated",
+			Handler:    _RegistryService_ListAggregated_Handler,
 		},
 		{
 			MethodName: "Create",

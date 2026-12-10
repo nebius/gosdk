@@ -26,11 +26,17 @@ package v1
 // func (x *ListBucketsRequest) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListBucketsRequest) LogValue() slog.Value // is not generated as no sensitive fields found
 
+// func (x *ListAggregatedBucketsRequest) Sanitize()            // is not generated as no sensitive fields found
+// func (x *ListAggregatedBucketsRequest) LogValue() slog.Value // is not generated as no sensitive fields found
+
 // func (x *ListBucketsResponse) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListBucketsResponse) LogValue() slog.Value // is not generated as no sensitive fields found
 
 // func (x *ListBucketsWithFilterRequest) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListBucketsWithFilterRequest) LogValue() slog.Value // is not generated as no sensitive fields found
+
+// func (x *ListBucketsWithFilterAggregatedRequest) Sanitize()            // is not generated as no sensitive fields found
+// func (x *ListBucketsWithFilterAggregatedRequest) LogValue() slog.Value // is not generated as no sensitive fields found
 
 // func (x *ListBucketsWithFilterResponse) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListBucketsWithFilterResponse) LogValue() slog.Value // is not generated as no sensitive fields found

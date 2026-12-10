@@ -351,6 +351,50 @@ func (c *MockEndpointServiceListCall) DoAndReturn(f func(context.Context, *v1.Li
 	return c
 }
 
+// ListAggregated mocks base method.
+func (m *MockEndpointService) ListAggregated(arg0 context.Context, arg1 *v1.ListAggregatedEndpointsRequest, arg2 ...grpc.CallOption) (*v1.ListEndpointsResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{arg0, arg1}
+	for _, a := range arg2 {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "ListAggregated", varargs...)
+	ret0, _ := ret[0].(*v1.ListEndpointsResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListAggregated indicates an expected call of ListAggregated.
+func (mr *MockEndpointServiceMockRecorder) ListAggregated(arg0, arg1 any, arg2 ...any) *MockEndpointServiceListAggregatedCall {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{arg0, arg1}, arg2...)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListAggregated", reflect.TypeOf((*MockEndpointService)(nil).ListAggregated), varargs...)
+	return &MockEndpointServiceListAggregatedCall{Call: call}
+}
+
+// MockEndpointServiceListAggregatedCall wrap *gomock.Call
+type MockEndpointServiceListAggregatedCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockEndpointServiceListAggregatedCall) Return(arg0 *v1.ListEndpointsResponse, arg1 error) *MockEndpointServiceListAggregatedCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockEndpointServiceListAggregatedCall) Do(f func(context.Context, *v1.ListAggregatedEndpointsRequest, ...grpc.CallOption) (*v1.ListEndpointsResponse, error)) *MockEndpointServiceListAggregatedCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockEndpointServiceListAggregatedCall) DoAndReturn(f func(context.Context, *v1.ListAggregatedEndpointsRequest, ...grpc.CallOption) (*v1.ListEndpointsResponse, error)) *MockEndpointServiceListAggregatedCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
 // ListOperations mocks base method.
 func (m *MockEndpointService) ListOperations(arg0 context.Context, arg1 *v10.ListOperationsRequest, arg2 ...grpc.CallOption) (*v10.ListOperationsResponse, error) {
 	m.ctrl.T.Helper()

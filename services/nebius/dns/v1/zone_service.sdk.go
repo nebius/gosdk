@@ -31,6 +31,7 @@ type ZoneService interface {
 	GetByName(context.Context, *v11.GetByNameRequest, ...grpc.CallOption) (*v1.Zone, error)
 	List(context.Context, *v1.ListZonesRequest, ...grpc.CallOption) (*v1.ListZonesResponse, error)
 	Filter(context.Context, *v1.ListZonesRequest, ...grpc.CallOption) iter.Seq2[*v1.Zone, error]
+	ListAggregated(context.Context, *v1.ListAggregatedZonesRequest, ...grpc.CallOption) (*v1.ListZonesResponse, error)
 	ListByNetwork(context.Context, *v1.ListZonesByNetworkRequest, ...grpc.CallOption) (*v1.ListZonesResponse, error)
 	Create(context.Context, *v1.CreateZoneRequest, ...grpc.CallOption) (operations.Operation, error)
 	Update(context.Context, *v1.UpdateZoneRequest, ...grpc.CallOption) (operations.Operation, error)
@@ -145,6 +146,35 @@ func (s zoneService) Filter(ctx context.Context, request *v1.ListZonesRequest, o
 			req.PageToken = res.GetNextPageToken()
 		}
 	}
+}
+
+func (s zoneService) ListAggregated(ctx context.Context, request *v1.ListAggregatedZonesRequest, opts ...grpc.CallOption) (
+	*v1.ListZonesResponse,
+	error,
+) {
+	if request.GetParentId() == "" {
+		if parentID := s.sdk.ParentID(); parentID != "" {
+			if check_nid.IsNIDAllowedForAutoFill(parentID, []string{"project"}) {
+				request.ParentId = parentID
+			}
+		}
+		if request.GetParentId() == "" {
+			if tenantID := s.sdk.TenantID(); tenantID != "" {
+				if check_nid.IsNIDAllowedForAutoFill(tenantID, []string{"project"}) {
+					request.ParentId = tenantID
+				}
+			}
+		}
+	}
+	address, err := s.sdk.Resolve(ctx, ZoneServiceID)
+	if err != nil {
+		return nil, err
+	}
+	con, err := s.sdk.Dial(ctx, address)
+	if err != nil {
+		return nil, err
+	}
+	return v1.NewZoneServiceClient(con).ListAggregated(ctx, request, opts...)
 }
 
 func (s zoneService) ListByNetwork(ctx context.Context, request *v1.ListZonesByNetworkRequest, opts ...grpc.CallOption) (

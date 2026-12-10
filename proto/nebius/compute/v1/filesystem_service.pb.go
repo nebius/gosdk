@@ -73,7 +73,10 @@ type ListFilesystemsRequest struct {
 	PageSize  int64                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	PageToken string                 `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	// Deprecated: Marked as deprecated in nebius/compute/v1/filesystem_service.proto.
-	Filter        string `protobuf:"bytes,4,opt,name=filter,proto3" json:"filter,omitempty"`
+	Filter string `protobuf:"bytes,4,opt,name=filter,proto3" json:"filter,omitempty"`
+	// Region in which to list resources, such as `eu-north1` or `us-central1`.
+	// If omitted, the default resource region is used.
+	Region        string `protobuf:"bytes,5,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -137,6 +140,73 @@ func (x *ListFilesystemsRequest) GetFilter() string {
 	return ""
 }
 
+func (x *ListFilesystemsRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+type ListAggregatedFilesystemsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ParentId      string                 `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	PageSize      int64                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken     string                 `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListAggregatedFilesystemsRequest) Reset() {
+	*x = ListAggregatedFilesystemsRequest{}
+	mi := &file_nebius_compute_v1_filesystem_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAggregatedFilesystemsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAggregatedFilesystemsRequest) ProtoMessage() {}
+
+func (x *ListAggregatedFilesystemsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_compute_v1_filesystem_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAggregatedFilesystemsRequest.ProtoReflect.Descriptor instead.
+func (*ListAggregatedFilesystemsRequest) Descriptor() ([]byte, []int) {
+	return file_nebius_compute_v1_filesystem_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *ListAggregatedFilesystemsRequest) GetParentId() string {
+	if x != nil {
+		return x.ParentId
+	}
+	return ""
+}
+
+func (x *ListAggregatedFilesystemsRequest) GetPageSize() int64 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListAggregatedFilesystemsRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
 type CreateFilesystemRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Metadata      *v1.ResourceMetadata   `protobuf:"bytes,1,opt,name=metadata,proto3" json:"metadata,omitempty"`
@@ -147,7 +217,7 @@ type CreateFilesystemRequest struct {
 
 func (x *CreateFilesystemRequest) Reset() {
 	*x = CreateFilesystemRequest{}
-	mi := &file_nebius_compute_v1_filesystem_service_proto_msgTypes[2]
+	mi := &file_nebius_compute_v1_filesystem_service_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -159,7 +229,7 @@ func (x *CreateFilesystemRequest) String() string {
 func (*CreateFilesystemRequest) ProtoMessage() {}
 
 func (x *CreateFilesystemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_filesystem_service_proto_msgTypes[2]
+	mi := &file_nebius_compute_v1_filesystem_service_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -172,7 +242,7 @@ func (x *CreateFilesystemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateFilesystemRequest.ProtoReflect.Descriptor instead.
 func (*CreateFilesystemRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_filesystem_service_proto_rawDescGZIP(), []int{2}
+	return file_nebius_compute_v1_filesystem_service_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *CreateFilesystemRequest) GetMetadata() *v1.ResourceMetadata {
@@ -199,7 +269,7 @@ type UpdateFilesystemRequest struct {
 
 func (x *UpdateFilesystemRequest) Reset() {
 	*x = UpdateFilesystemRequest{}
-	mi := &file_nebius_compute_v1_filesystem_service_proto_msgTypes[3]
+	mi := &file_nebius_compute_v1_filesystem_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -211,7 +281,7 @@ func (x *UpdateFilesystemRequest) String() string {
 func (*UpdateFilesystemRequest) ProtoMessage() {}
 
 func (x *UpdateFilesystemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_filesystem_service_proto_msgTypes[3]
+	mi := &file_nebius_compute_v1_filesystem_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -224,7 +294,7 @@ func (x *UpdateFilesystemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateFilesystemRequest.ProtoReflect.Descriptor instead.
 func (*UpdateFilesystemRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_filesystem_service_proto_rawDescGZIP(), []int{3}
+	return file_nebius_compute_v1_filesystem_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *UpdateFilesystemRequest) GetMetadata() *v1.ResourceMetadata {
@@ -250,7 +320,7 @@ type DeleteFilesystemRequest struct {
 
 func (x *DeleteFilesystemRequest) Reset() {
 	*x = DeleteFilesystemRequest{}
-	mi := &file_nebius_compute_v1_filesystem_service_proto_msgTypes[4]
+	mi := &file_nebius_compute_v1_filesystem_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -262,7 +332,7 @@ func (x *DeleteFilesystemRequest) String() string {
 func (*DeleteFilesystemRequest) ProtoMessage() {}
 
 func (x *DeleteFilesystemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_filesystem_service_proto_msgTypes[4]
+	mi := &file_nebius_compute_v1_filesystem_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -275,7 +345,7 @@ func (x *DeleteFilesystemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteFilesystemRequest.ProtoReflect.Descriptor instead.
 func (*DeleteFilesystemRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_filesystem_service_proto_rawDescGZIP(), []int{4}
+	return file_nebius_compute_v1_filesystem_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *DeleteFilesystemRequest) GetId() string {
@@ -295,7 +365,7 @@ type ListFilesystemsResponse struct {
 
 func (x *ListFilesystemsResponse) Reset() {
 	*x = ListFilesystemsResponse{}
-	mi := &file_nebius_compute_v1_filesystem_service_proto_msgTypes[5]
+	mi := &file_nebius_compute_v1_filesystem_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -307,7 +377,7 @@ func (x *ListFilesystemsResponse) String() string {
 func (*ListFilesystemsResponse) ProtoMessage() {}
 
 func (x *ListFilesystemsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_filesystem_service_proto_msgTypes[5]
+	mi := &file_nebius_compute_v1_filesystem_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -320,7 +390,7 @@ func (x *ListFilesystemsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFilesystemsResponse.ProtoReflect.Descriptor instead.
 func (*ListFilesystemsResponse) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_filesystem_service_proto_rawDescGZIP(), []int{5}
+	return file_nebius_compute_v1_filesystem_service_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ListFilesystemsResponse) GetItems() []*Filesystem {
@@ -344,7 +414,7 @@ const file_nebius_compute_v1_filesystem_service_proto_rawDesc = "" +
 	"*nebius/compute/v1/filesystem_service.proto\x12\x11nebius.compute.v1\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a(nebius/common/v1/operation_service.proto\x1a\"nebius/compute/v1/filesystem.proto\x1a)nebius/compute/v1/operation_service.proto\">\n" +
 	"\x14GetFilesystemRequest\x12&\n" +
 	"\x02id\x18\x01 \x01(\tB\x16\xe2J\x13\n" +
-	"\x11computefilesystemR\x02id\"\xe9\x01\n" +
+	"\x11computefilesystemR\x02id\"\x81\x02\n" +
 	"\x16ListFilesystemsRequest\x12)\n" +
 	"\tparent_id\x18\x01 \x01(\tB\f\xe2J\t\n" +
 	"\aprojectR\bparentId\x12\x1b\n" +
@@ -353,7 +423,14 @@ const file_nebius_compute_v1_filesystem_service_proto_rawDesc = "" +
 	"page_token\x18\x03 \x01(\tR\tpageToken\x12h\n" +
 	"\x06filter\x18\x04 \x01(\tBP\xd2JK\n" +
 	"\n" +
-	"2025-06-16\x12=it is not implemented, filtering could be done on client side\x18\x01R\x06filter\"\x9e\x01\n" +
+	"2025-06-16\x12=it is not implemented, filtering could be done on client side\x18\x01R\x06filter\x12\x16\n" +
+	"\x06region\x18\x05 \x01(\tR\x06region\"\x89\x01\n" +
+	" ListAggregatedFilesystemsRequest\x12)\n" +
+	"\tparent_id\x18\x01 \x01(\tB\f\xe2J\t\n" +
+	"\aprojectR\bparentId\x12\x1b\n" +
+	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\"\x9e\x01\n" +
 	"\x17CreateFilesystemRequest\x12L\n" +
 	"\bmetadata\x18\x01 \x01(\v2\".nebius.common.v1.ResourceMetadataB\f\xe2J\t\x12\aprojectR\bmetadata\x125\n" +
 	"\x04spec\x18\x02 \x01(\v2!.nebius.compute.v1.FilesystemSpecR\x04spec\"\x9e\x01\n" +
@@ -365,11 +442,12 @@ const file_nebius_compute_v1_filesystem_service_proto_rawDesc = "" +
 	"\x11computefilesystemR\x02id\"v\n" +
 	"\x17ListFilesystemsResponse\x123\n" +
 	"\x05items\x18\x01 \x03(\v2\x1d.nebius.compute.v1.FilesystemR\x05items\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xa2\x05\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\x95\x06\n" +
 	"\x11FilesystemService\x12M\n" +
 	"\x03Get\x12'.nebius.compute.v1.GetFilesystemRequest\x1a\x1d.nebius.compute.v1.Filesystem\x12N\n" +
 	"\tGetByName\x12\".nebius.common.v1.GetByNameRequest\x1a\x1d.nebius.compute.v1.Filesystem\x12]\n" +
-	"\x04List\x12).nebius.compute.v1.ListFilesystemsRequest\x1a*.nebius.compute.v1.ListFilesystemsResponse\x12Q\n" +
+	"\x04List\x12).nebius.compute.v1.ListFilesystemsRequest\x1a*.nebius.compute.v1.ListFilesystemsResponse\x12q\n" +
+	"\x0eListAggregated\x123.nebius.compute.v1.ListAggregatedFilesystemsRequest\x1a*.nebius.compute.v1.ListFilesystemsResponse\x12Q\n" +
 	"\x06Create\x12*.nebius.compute.v1.CreateFilesystemRequest\x1a\x1b.nebius.common.v1.Operation\x12Q\n" +
 	"\x06Update\x12*.nebius.compute.v1.UpdateFilesystemRequest\x1a\x1b.nebius.common.v1.Operation\x12Q\n" +
 	"\x06Delete\x12*.nebius.compute.v1.DeleteFilesystemRequest\x1a\x1b.nebius.common.v1.Operation\x12\x89\x01\n" +
@@ -391,44 +469,47 @@ func file_nebius_compute_v1_filesystem_service_proto_rawDescGZIP() []byte {
 	return file_nebius_compute_v1_filesystem_service_proto_rawDescData
 }
 
-var file_nebius_compute_v1_filesystem_service_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_nebius_compute_v1_filesystem_service_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_nebius_compute_v1_filesystem_service_proto_goTypes = []any{
-	(*GetFilesystemRequest)(nil),          // 0: nebius.compute.v1.GetFilesystemRequest
-	(*ListFilesystemsRequest)(nil),        // 1: nebius.compute.v1.ListFilesystemsRequest
-	(*CreateFilesystemRequest)(nil),       // 2: nebius.compute.v1.CreateFilesystemRequest
-	(*UpdateFilesystemRequest)(nil),       // 3: nebius.compute.v1.UpdateFilesystemRequest
-	(*DeleteFilesystemRequest)(nil),       // 4: nebius.compute.v1.DeleteFilesystemRequest
-	(*ListFilesystemsResponse)(nil),       // 5: nebius.compute.v1.ListFilesystemsResponse
-	(*v1.ResourceMetadata)(nil),           // 6: nebius.common.v1.ResourceMetadata
-	(*FilesystemSpec)(nil),                // 7: nebius.compute.v1.FilesystemSpec
-	(*Filesystem)(nil),                    // 8: nebius.compute.v1.Filesystem
-	(*v1.GetByNameRequest)(nil),           // 9: nebius.common.v1.GetByNameRequest
-	(*ListOperationsByParentRequest)(nil), // 10: nebius.compute.v1.ListOperationsByParentRequest
-	(*v1.Operation)(nil),                  // 11: nebius.common.v1.Operation
-	(*v1.ListOperationsResponse)(nil),     // 12: nebius.common.v1.ListOperationsResponse
+	(*GetFilesystemRequest)(nil),             // 0: nebius.compute.v1.GetFilesystemRequest
+	(*ListFilesystemsRequest)(nil),           // 1: nebius.compute.v1.ListFilesystemsRequest
+	(*ListAggregatedFilesystemsRequest)(nil), // 2: nebius.compute.v1.ListAggregatedFilesystemsRequest
+	(*CreateFilesystemRequest)(nil),          // 3: nebius.compute.v1.CreateFilesystemRequest
+	(*UpdateFilesystemRequest)(nil),          // 4: nebius.compute.v1.UpdateFilesystemRequest
+	(*DeleteFilesystemRequest)(nil),          // 5: nebius.compute.v1.DeleteFilesystemRequest
+	(*ListFilesystemsResponse)(nil),          // 6: nebius.compute.v1.ListFilesystemsResponse
+	(*v1.ResourceMetadata)(nil),              // 7: nebius.common.v1.ResourceMetadata
+	(*FilesystemSpec)(nil),                   // 8: nebius.compute.v1.FilesystemSpec
+	(*Filesystem)(nil),                       // 9: nebius.compute.v1.Filesystem
+	(*v1.GetByNameRequest)(nil),              // 10: nebius.common.v1.GetByNameRequest
+	(*ListOperationsByParentRequest)(nil),    // 11: nebius.compute.v1.ListOperationsByParentRequest
+	(*v1.Operation)(nil),                     // 12: nebius.common.v1.Operation
+	(*v1.ListOperationsResponse)(nil),        // 13: nebius.common.v1.ListOperationsResponse
 }
 var file_nebius_compute_v1_filesystem_service_proto_depIdxs = []int32{
-	6,  // 0: nebius.compute.v1.CreateFilesystemRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	7,  // 1: nebius.compute.v1.CreateFilesystemRequest.spec:type_name -> nebius.compute.v1.FilesystemSpec
-	6,  // 2: nebius.compute.v1.UpdateFilesystemRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	7,  // 3: nebius.compute.v1.UpdateFilesystemRequest.spec:type_name -> nebius.compute.v1.FilesystemSpec
-	8,  // 4: nebius.compute.v1.ListFilesystemsResponse.items:type_name -> nebius.compute.v1.Filesystem
+	7,  // 0: nebius.compute.v1.CreateFilesystemRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	8,  // 1: nebius.compute.v1.CreateFilesystemRequest.spec:type_name -> nebius.compute.v1.FilesystemSpec
+	7,  // 2: nebius.compute.v1.UpdateFilesystemRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	8,  // 3: nebius.compute.v1.UpdateFilesystemRequest.spec:type_name -> nebius.compute.v1.FilesystemSpec
+	9,  // 4: nebius.compute.v1.ListFilesystemsResponse.items:type_name -> nebius.compute.v1.Filesystem
 	0,  // 5: nebius.compute.v1.FilesystemService.Get:input_type -> nebius.compute.v1.GetFilesystemRequest
-	9,  // 6: nebius.compute.v1.FilesystemService.GetByName:input_type -> nebius.common.v1.GetByNameRequest
+	10, // 6: nebius.compute.v1.FilesystemService.GetByName:input_type -> nebius.common.v1.GetByNameRequest
 	1,  // 7: nebius.compute.v1.FilesystemService.List:input_type -> nebius.compute.v1.ListFilesystemsRequest
-	2,  // 8: nebius.compute.v1.FilesystemService.Create:input_type -> nebius.compute.v1.CreateFilesystemRequest
-	3,  // 9: nebius.compute.v1.FilesystemService.Update:input_type -> nebius.compute.v1.UpdateFilesystemRequest
-	4,  // 10: nebius.compute.v1.FilesystemService.Delete:input_type -> nebius.compute.v1.DeleteFilesystemRequest
-	10, // 11: nebius.compute.v1.FilesystemService.ListOperationsByParent:input_type -> nebius.compute.v1.ListOperationsByParentRequest
-	8,  // 12: nebius.compute.v1.FilesystemService.Get:output_type -> nebius.compute.v1.Filesystem
-	8,  // 13: nebius.compute.v1.FilesystemService.GetByName:output_type -> nebius.compute.v1.Filesystem
-	5,  // 14: nebius.compute.v1.FilesystemService.List:output_type -> nebius.compute.v1.ListFilesystemsResponse
-	11, // 15: nebius.compute.v1.FilesystemService.Create:output_type -> nebius.common.v1.Operation
-	11, // 16: nebius.compute.v1.FilesystemService.Update:output_type -> nebius.common.v1.Operation
-	11, // 17: nebius.compute.v1.FilesystemService.Delete:output_type -> nebius.common.v1.Operation
-	12, // 18: nebius.compute.v1.FilesystemService.ListOperationsByParent:output_type -> nebius.common.v1.ListOperationsResponse
-	12, // [12:19] is the sub-list for method output_type
-	5,  // [5:12] is the sub-list for method input_type
+	2,  // 8: nebius.compute.v1.FilesystemService.ListAggregated:input_type -> nebius.compute.v1.ListAggregatedFilesystemsRequest
+	3,  // 9: nebius.compute.v1.FilesystemService.Create:input_type -> nebius.compute.v1.CreateFilesystemRequest
+	4,  // 10: nebius.compute.v1.FilesystemService.Update:input_type -> nebius.compute.v1.UpdateFilesystemRequest
+	5,  // 11: nebius.compute.v1.FilesystemService.Delete:input_type -> nebius.compute.v1.DeleteFilesystemRequest
+	11, // 12: nebius.compute.v1.FilesystemService.ListOperationsByParent:input_type -> nebius.compute.v1.ListOperationsByParentRequest
+	9,  // 13: nebius.compute.v1.FilesystemService.Get:output_type -> nebius.compute.v1.Filesystem
+	9,  // 14: nebius.compute.v1.FilesystemService.GetByName:output_type -> nebius.compute.v1.Filesystem
+	6,  // 15: nebius.compute.v1.FilesystemService.List:output_type -> nebius.compute.v1.ListFilesystemsResponse
+	6,  // 16: nebius.compute.v1.FilesystemService.ListAggregated:output_type -> nebius.compute.v1.ListFilesystemsResponse
+	12, // 17: nebius.compute.v1.FilesystemService.Create:output_type -> nebius.common.v1.Operation
+	12, // 18: nebius.compute.v1.FilesystemService.Update:output_type -> nebius.common.v1.Operation
+	12, // 19: nebius.compute.v1.FilesystemService.Delete:output_type -> nebius.common.v1.Operation
+	13, // 20: nebius.compute.v1.FilesystemService.ListOperationsByParent:output_type -> nebius.common.v1.ListOperationsResponse
+	13, // [13:21] is the sub-list for method output_type
+	5,  // [5:13] is the sub-list for method input_type
 	5,  // [5:5] is the sub-list for extension type_name
 	5,  // [5:5] is the sub-list for extension extendee
 	0,  // [0:5] is the sub-list for field type_name
@@ -447,7 +528,7 @@ func file_nebius_compute_v1_filesystem_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nebius_compute_v1_filesystem_service_proto_rawDesc), len(file_nebius_compute_v1_filesystem_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

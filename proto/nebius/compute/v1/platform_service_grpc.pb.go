@@ -20,8 +20,9 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	PlatformService_GetByName_FullMethodName = "/nebius.compute.v1.PlatformService/GetByName"
-	PlatformService_List_FullMethodName      = "/nebius.compute.v1.PlatformService/List"
+	PlatformService_GetByName_FullMethodName      = "/nebius.compute.v1.PlatformService/GetByName"
+	PlatformService_List_FullMethodName           = "/nebius.compute.v1.PlatformService/List"
+	PlatformService_ListAggregated_FullMethodName = "/nebius.compute.v1.PlatformService/ListAggregated"
 )
 
 // PlatformServiceClient is the client API for PlatformService service.
@@ -32,6 +33,8 @@ type PlatformServiceClient interface {
 	GetByName(ctx context.Context, in *v1.GetByNameRequest, opts ...grpc.CallOption) (*Platform, error)
 	// Lists all compute platforms within the specified parent.
 	List(ctx context.Context, in *ListPlatformsRequest, opts ...grpc.CallOption) (*ListPlatformsResponse, error)
+	// Lists compute platforms within the specified parent across available regions.
+	ListAggregated(ctx context.Context, in *ListAggregatedPlatformsRequest, opts ...grpc.CallOption) (*ListPlatformsResponse, error)
 }
 
 type platformServiceClient struct {
@@ -60,6 +63,15 @@ func (c *platformServiceClient) List(ctx context.Context, in *ListPlatformsReque
 	return out, nil
 }
 
+func (c *platformServiceClient) ListAggregated(ctx context.Context, in *ListAggregatedPlatformsRequest, opts ...grpc.CallOption) (*ListPlatformsResponse, error) {
+	out := new(ListPlatformsResponse)
+	err := c.cc.Invoke(ctx, PlatformService_ListAggregated_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // PlatformServiceServer is the server API for PlatformService service.
 // All implementations should embed UnimplementedPlatformServiceServer
 // for forward compatibility
@@ -68,6 +80,8 @@ type PlatformServiceServer interface {
 	GetByName(context.Context, *v1.GetByNameRequest) (*Platform, error)
 	// Lists all compute platforms within the specified parent.
 	List(context.Context, *ListPlatformsRequest) (*ListPlatformsResponse, error)
+	// Lists compute platforms within the specified parent across available regions.
+	ListAggregated(context.Context, *ListAggregatedPlatformsRequest) (*ListPlatformsResponse, error)
 }
 
 // UnimplementedPlatformServiceServer should be embedded to have forward compatible implementations.
@@ -79,6 +93,9 @@ func (UnimplementedPlatformServiceServer) GetByName(context.Context, *v1.GetByNa
 }
 func (UnimplementedPlatformServiceServer) List(context.Context, *ListPlatformsRequest) (*ListPlatformsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedPlatformServiceServer) ListAggregated(context.Context, *ListAggregatedPlatformsRequest) (*ListPlatformsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListAggregated not implemented")
 }
 
 // UnsafePlatformServiceServer may be embedded to opt out of forward compatibility for this service.
@@ -128,6 +145,24 @@ func _PlatformService_List_Handler(srv interface{}, ctx context.Context, dec fun
 	return interceptor(ctx, in, info, handler)
 }
 
+func _PlatformService_ListAggregated_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAggregatedPlatformsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PlatformServiceServer).ListAggregated(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PlatformService_ListAggregated_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PlatformServiceServer).ListAggregated(ctx, req.(*ListAggregatedPlatformsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // PlatformService_ServiceDesc is the grpc.ServiceDesc for PlatformService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -142,6 +177,10 @@ var PlatformService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "List",
 			Handler:    _PlatformService_List_Handler,
+		},
+		{
+			MethodName: "ListAggregated",
+			Handler:    _PlatformService_ListAggregated_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -395,6 +395,50 @@ func (c *MockClusterServiceListCall) DoAndReturn(f func(context.Context, *v10.Li
 	return c
 }
 
+// ListAggregated mocks base method.
+func (m *MockClusterService) ListAggregated(arg0 context.Context, arg1 *v10.ListAggregatedClustersRequest, arg2 ...grpc.CallOption) (*v10.ListClustersResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{arg0, arg1}
+	for _, a := range arg2 {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "ListAggregated", varargs...)
+	ret0, _ := ret[0].(*v10.ListClustersResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListAggregated indicates an expected call of ListAggregated.
+func (mr *MockClusterServiceMockRecorder) ListAggregated(arg0, arg1 any, arg2 ...any) *MockClusterServiceListAggregatedCall {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{arg0, arg1}, arg2...)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListAggregated", reflect.TypeOf((*MockClusterService)(nil).ListAggregated), varargs...)
+	return &MockClusterServiceListAggregatedCall{Call: call}
+}
+
+// MockClusterServiceListAggregatedCall wrap *gomock.Call
+type MockClusterServiceListAggregatedCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockClusterServiceListAggregatedCall) Return(arg0 *v10.ListClustersResponse, arg1 error) *MockClusterServiceListAggregatedCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockClusterServiceListAggregatedCall) Do(f func(context.Context, *v10.ListAggregatedClustersRequest, ...grpc.CallOption) (*v10.ListClustersResponse, error)) *MockClusterServiceListAggregatedCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockClusterServiceListAggregatedCall) DoAndReturn(f func(context.Context, *v10.ListAggregatedClustersRequest, ...grpc.CallOption) (*v10.ListClustersResponse, error)) *MockClusterServiceListAggregatedCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
 // ListControlPlaneVersions mocks base method.
 func (m *MockClusterService) ListControlPlaneVersions(arg0 context.Context, arg1 *v10.ListClusterControlPlaneVersionsRequest, arg2 ...grpc.CallOption) (*v10.ListClusterControlPlaneVersionsResponse, error) {
 	m.ctrl.T.Helper()

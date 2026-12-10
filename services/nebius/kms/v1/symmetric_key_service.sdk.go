@@ -37,6 +37,7 @@ type SymmetricKeyService interface {
 	GetByName(context.Context, *v1.GetSymmetricKeyByNameRequest, ...grpc.CallOption) (*v1.SymmetricKey, error)
 	List(context.Context, *v1.ListSymmetricKeysRequest, ...grpc.CallOption) (*v1.ListSymmetricKeysResponse, error)
 	Filter(context.Context, *v1.ListSymmetricKeysRequest, ...grpc.CallOption) iter.Seq2[*v1.SymmetricKey, error]
+	ListAggregated(context.Context, *v1.ListAggregatedSymmetricKeysRequest, ...grpc.CallOption) (*v1.ListSymmetricKeysResponse, error)
 	Delete(context.Context, *v1.DeleteSymmetricKeyRequest, ...grpc.CallOption) (operations.Operation, error)
 	UpdateDeletionDelay(context.Context, *v1.UpdateSymmetricKeyDeletionDelayRequest, ...grpc.CallOption) (operations.Operation, error)
 	Undelete(context.Context, *v1.UndeleteSymmetricKeyRequest, ...grpc.CallOption) (operations.Operation, error)
@@ -286,6 +287,35 @@ func (s symmetricKeyService) Filter(ctx context.Context, request *v1.ListSymmetr
 			req.PageToken = res.GetNextPageToken()
 		}
 	}
+}
+
+func (s symmetricKeyService) ListAggregated(ctx context.Context, request *v1.ListAggregatedSymmetricKeysRequest, opts ...grpc.CallOption) (
+	*v1.ListSymmetricKeysResponse,
+	error,
+) {
+	if request.GetParentId() == "" {
+		if parentID := s.sdk.ParentID(); parentID != "" {
+			if check_nid.IsNIDAllowedForAutoFill(parentID, []string{"project"}) {
+				request.ParentId = parentID
+			}
+		}
+		if request.GetParentId() == "" {
+			if tenantID := s.sdk.TenantID(); tenantID != "" {
+				if check_nid.IsNIDAllowedForAutoFill(tenantID, []string{"project"}) {
+					request.ParentId = tenantID
+				}
+			}
+		}
+	}
+	address, err := s.sdk.Resolve(ctx, SymmetricKeyServiceID)
+	if err != nil {
+		return nil, err
+	}
+	con, err := s.sdk.Dial(ctx, address)
+	if err != nil {
+		return nil, err
+	}
+	return v1.NewSymmetricKeyServiceClient(con).ListAggregated(ctx, request, opts...)
 }
 
 func (s symmetricKeyService) Delete(ctx context.Context, request *v1.DeleteSymmetricKeyRequest, opts ...grpc.CallOption) (

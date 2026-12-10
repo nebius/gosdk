@@ -174,9 +174,12 @@ func (x *GetNVLInstanceGroupRequest) GetId() string {
 type ListNVLInstanceGroupsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Identifier of the parent project for the NVL InstanceGroup.
-	ParentId      string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
-	PageSize      int64  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	PageToken     string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	ParentId  string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	PageSize  int64  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// Region in which to list resources, such as `eu-north1` or `us-central1`.
+	// If omitted, the default resource region is used.
+	Region        string `protobuf:"bytes,4,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -232,6 +235,74 @@ func (x *ListNVLInstanceGroupsRequest) GetPageToken() string {
 	return ""
 }
 
+func (x *ListNVLInstanceGroupsRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+type ListAggregatedNVLInstanceGroupsRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Identifier of the parent project for the NVL InstanceGroup.
+	ParentId      string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	PageSize      int64  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken     string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListAggregatedNVLInstanceGroupsRequest) Reset() {
+	*x = ListAggregatedNVLInstanceGroupsRequest{}
+	mi := &file_nebius_compute_v1_nvlinstancegroup_service_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAggregatedNVLInstanceGroupsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAggregatedNVLInstanceGroupsRequest) ProtoMessage() {}
+
+func (x *ListAggregatedNVLInstanceGroupsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_compute_v1_nvlinstancegroup_service_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAggregatedNVLInstanceGroupsRequest.ProtoReflect.Descriptor instead.
+func (*ListAggregatedNVLInstanceGroupsRequest) Descriptor() ([]byte, []int) {
+	return file_nebius_compute_v1_nvlinstancegroup_service_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *ListAggregatedNVLInstanceGroupsRequest) GetParentId() string {
+	if x != nil {
+		return x.ParentId
+	}
+	return ""
+}
+
+func (x *ListAggregatedNVLInstanceGroupsRequest) GetPageSize() int64 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListAggregatedNVLInstanceGroupsRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
 type ListNVLInstanceGroupsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Items         []*NVLInstanceGroup    `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
@@ -242,7 +313,7 @@ type ListNVLInstanceGroupsResponse struct {
 
 func (x *ListNVLInstanceGroupsResponse) Reset() {
 	*x = ListNVLInstanceGroupsResponse{}
-	mi := &file_nebius_compute_v1_nvlinstancegroup_service_proto_msgTypes[4]
+	mi := &file_nebius_compute_v1_nvlinstancegroup_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -254,7 +325,7 @@ func (x *ListNVLInstanceGroupsResponse) String() string {
 func (*ListNVLInstanceGroupsResponse) ProtoMessage() {}
 
 func (x *ListNVLInstanceGroupsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_nvlinstancegroup_service_proto_msgTypes[4]
+	mi := &file_nebius_compute_v1_nvlinstancegroup_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -267,7 +338,7 @@ func (x *ListNVLInstanceGroupsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNVLInstanceGroupsResponse.ProtoReflect.Descriptor instead.
 func (*ListNVLInstanceGroupsResponse) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_nvlinstancegroup_service_proto_rawDescGZIP(), []int{4}
+	return file_nebius_compute_v1_nvlinstancegroup_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *ListNVLInstanceGroupsResponse) GetItems() []*NVLInstanceGroup {
@@ -293,7 +364,7 @@ type DeleteNVLInstanceGroupRequest struct {
 
 func (x *DeleteNVLInstanceGroupRequest) Reset() {
 	*x = DeleteNVLInstanceGroupRequest{}
-	mi := &file_nebius_compute_v1_nvlinstancegroup_service_proto_msgTypes[5]
+	mi := &file_nebius_compute_v1_nvlinstancegroup_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -305,7 +376,7 @@ func (x *DeleteNVLInstanceGroupRequest) String() string {
 func (*DeleteNVLInstanceGroupRequest) ProtoMessage() {}
 
 func (x *DeleteNVLInstanceGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_nvlinstancegroup_service_proto_msgTypes[5]
+	mi := &file_nebius_compute_v1_nvlinstancegroup_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -318,7 +389,7 @@ func (x *DeleteNVLInstanceGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteNVLInstanceGroupRequest.ProtoReflect.Descriptor instead.
 func (*DeleteNVLInstanceGroupRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_nvlinstancegroup_service_proto_rawDescGZIP(), []int{5}
+	return file_nebius_compute_v1_nvlinstancegroup_service_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *DeleteNVLInstanceGroupRequest) GetId() string {
@@ -341,8 +412,15 @@ const file_nebius_compute_v1_nvlinstancegroup_service_proto_rawDesc = "" +
 	"\x04spec\x18\x02 \x01(\v2'.nebius.compute.v1.NVLInstanceGroupSpecR\x04spec\"J\n" +
 	"\x1aGetNVLInstanceGroupRequest\x12,\n" +
 	"\x02id\x18\x01 \x01(\tB\x1c\xe2J\x19\n" +
-	"\x17computenvlinstancegroupR\x02id\"\x85\x01\n" +
+	"\x17computenvlinstancegroupR\x02id\"\x9d\x01\n" +
 	"\x1cListNVLInstanceGroupsRequest\x12)\n" +
+	"\tparent_id\x18\x01 \x01(\tB\f\xe2J\t\n" +
+	"\aprojectR\bparentId\x12\x1b\n" +
+	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n" +
+	"\x06region\x18\x04 \x01(\tR\x06region\"\x8f\x01\n" +
+	"&ListAggregatedNVLInstanceGroupsRequest\x12)\n" +
 	"\tparent_id\x18\x01 \x01(\tB\f\xe2J\t\n" +
 	"\aprojectR\bparentId\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
@@ -353,12 +431,13 @@ const file_nebius_compute_v1_nvlinstancegroup_service_proto_rawDesc = "" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"M\n" +
 	"\x1dDeleteNVLInstanceGroupRequest\x12,\n" +
 	"\x02id\x18\x01 \x01(\tB\x1c\xe2J\x19\n" +
-	"\x17computenvlinstancegroupR\x02id2\xcc\x04\n" +
+	"\x17computenvlinstancegroupR\x02id2\xcb\x05\n" +
 	"\x17NVLInstanceGroupService\x12W\n" +
 	"\x06Create\x120.nebius.compute.v1.CreateNVLInstanceGroupRequest\x1a\x1b.nebius.common.v1.Operation\x12Y\n" +
 	"\x03Get\x12-.nebius.compute.v1.GetNVLInstanceGroupRequest\x1a#.nebius.compute.v1.NVLInstanceGroup\x12T\n" +
 	"\tGetByName\x12\".nebius.common.v1.GetByNameRequest\x1a#.nebius.compute.v1.NVLInstanceGroup\x12i\n" +
-	"\x04List\x12/.nebius.compute.v1.ListNVLInstanceGroupsRequest\x1a0.nebius.compute.v1.ListNVLInstanceGroupsResponse\x12W\n" +
+	"\x04List\x12/.nebius.compute.v1.ListNVLInstanceGroupsRequest\x1a0.nebius.compute.v1.ListNVLInstanceGroupsResponse\x12}\n" +
+	"\x0eListAggregated\x129.nebius.compute.v1.ListAggregatedNVLInstanceGroupsRequest\x1a0.nebius.compute.v1.ListNVLInstanceGroupsResponse\x12W\n" +
 	"\x06Update\x120.nebius.compute.v1.UpdateNVLInstanceGroupRequest\x1a\x1b.nebius.common.v1.Operation\x12W\n" +
 	"\x06Delete\x120.nebius.compute.v1.DeleteNVLInstanceGroupRequest\x1a\x1b.nebius.common.v1.Operation\x1a\n" +
 	"\xbaJ\acomputeBk\n" +
@@ -376,40 +455,43 @@ func file_nebius_compute_v1_nvlinstancegroup_service_proto_rawDescGZIP() []byte 
 	return file_nebius_compute_v1_nvlinstancegroup_service_proto_rawDescData
 }
 
-var file_nebius_compute_v1_nvlinstancegroup_service_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_nebius_compute_v1_nvlinstancegroup_service_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_nebius_compute_v1_nvlinstancegroup_service_proto_goTypes = []any{
-	(*CreateNVLInstanceGroupRequest)(nil), // 0: nebius.compute.v1.CreateNVLInstanceGroupRequest
-	(*UpdateNVLInstanceGroupRequest)(nil), // 1: nebius.compute.v1.UpdateNVLInstanceGroupRequest
-	(*GetNVLInstanceGroupRequest)(nil),    // 2: nebius.compute.v1.GetNVLInstanceGroupRequest
-	(*ListNVLInstanceGroupsRequest)(nil),  // 3: nebius.compute.v1.ListNVLInstanceGroupsRequest
-	(*ListNVLInstanceGroupsResponse)(nil), // 4: nebius.compute.v1.ListNVLInstanceGroupsResponse
-	(*DeleteNVLInstanceGroupRequest)(nil), // 5: nebius.compute.v1.DeleteNVLInstanceGroupRequest
-	(*v1.ResourceMetadata)(nil),           // 6: nebius.common.v1.ResourceMetadata
-	(*NVLInstanceGroupSpec)(nil),          // 7: nebius.compute.v1.NVLInstanceGroupSpec
-	(*NVLInstanceGroup)(nil),              // 8: nebius.compute.v1.NVLInstanceGroup
-	(*v1.GetByNameRequest)(nil),           // 9: nebius.common.v1.GetByNameRequest
-	(*v1.Operation)(nil),                  // 10: nebius.common.v1.Operation
+	(*CreateNVLInstanceGroupRequest)(nil),          // 0: nebius.compute.v1.CreateNVLInstanceGroupRequest
+	(*UpdateNVLInstanceGroupRequest)(nil),          // 1: nebius.compute.v1.UpdateNVLInstanceGroupRequest
+	(*GetNVLInstanceGroupRequest)(nil),             // 2: nebius.compute.v1.GetNVLInstanceGroupRequest
+	(*ListNVLInstanceGroupsRequest)(nil),           // 3: nebius.compute.v1.ListNVLInstanceGroupsRequest
+	(*ListAggregatedNVLInstanceGroupsRequest)(nil), // 4: nebius.compute.v1.ListAggregatedNVLInstanceGroupsRequest
+	(*ListNVLInstanceGroupsResponse)(nil),          // 5: nebius.compute.v1.ListNVLInstanceGroupsResponse
+	(*DeleteNVLInstanceGroupRequest)(nil),          // 6: nebius.compute.v1.DeleteNVLInstanceGroupRequest
+	(*v1.ResourceMetadata)(nil),                    // 7: nebius.common.v1.ResourceMetadata
+	(*NVLInstanceGroupSpec)(nil),                   // 8: nebius.compute.v1.NVLInstanceGroupSpec
+	(*NVLInstanceGroup)(nil),                       // 9: nebius.compute.v1.NVLInstanceGroup
+	(*v1.GetByNameRequest)(nil),                    // 10: nebius.common.v1.GetByNameRequest
+	(*v1.Operation)(nil),                           // 11: nebius.common.v1.Operation
 }
 var file_nebius_compute_v1_nvlinstancegroup_service_proto_depIdxs = []int32{
-	6,  // 0: nebius.compute.v1.CreateNVLInstanceGroupRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	7,  // 1: nebius.compute.v1.CreateNVLInstanceGroupRequest.spec:type_name -> nebius.compute.v1.NVLInstanceGroupSpec
-	6,  // 2: nebius.compute.v1.UpdateNVLInstanceGroupRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	7,  // 3: nebius.compute.v1.UpdateNVLInstanceGroupRequest.spec:type_name -> nebius.compute.v1.NVLInstanceGroupSpec
-	8,  // 4: nebius.compute.v1.ListNVLInstanceGroupsResponse.items:type_name -> nebius.compute.v1.NVLInstanceGroup
+	7,  // 0: nebius.compute.v1.CreateNVLInstanceGroupRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	8,  // 1: nebius.compute.v1.CreateNVLInstanceGroupRequest.spec:type_name -> nebius.compute.v1.NVLInstanceGroupSpec
+	7,  // 2: nebius.compute.v1.UpdateNVLInstanceGroupRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	8,  // 3: nebius.compute.v1.UpdateNVLInstanceGroupRequest.spec:type_name -> nebius.compute.v1.NVLInstanceGroupSpec
+	9,  // 4: nebius.compute.v1.ListNVLInstanceGroupsResponse.items:type_name -> nebius.compute.v1.NVLInstanceGroup
 	0,  // 5: nebius.compute.v1.NVLInstanceGroupService.Create:input_type -> nebius.compute.v1.CreateNVLInstanceGroupRequest
 	2,  // 6: nebius.compute.v1.NVLInstanceGroupService.Get:input_type -> nebius.compute.v1.GetNVLInstanceGroupRequest
-	9,  // 7: nebius.compute.v1.NVLInstanceGroupService.GetByName:input_type -> nebius.common.v1.GetByNameRequest
+	10, // 7: nebius.compute.v1.NVLInstanceGroupService.GetByName:input_type -> nebius.common.v1.GetByNameRequest
 	3,  // 8: nebius.compute.v1.NVLInstanceGroupService.List:input_type -> nebius.compute.v1.ListNVLInstanceGroupsRequest
-	1,  // 9: nebius.compute.v1.NVLInstanceGroupService.Update:input_type -> nebius.compute.v1.UpdateNVLInstanceGroupRequest
-	5,  // 10: nebius.compute.v1.NVLInstanceGroupService.Delete:input_type -> nebius.compute.v1.DeleteNVLInstanceGroupRequest
-	10, // 11: nebius.compute.v1.NVLInstanceGroupService.Create:output_type -> nebius.common.v1.Operation
-	8,  // 12: nebius.compute.v1.NVLInstanceGroupService.Get:output_type -> nebius.compute.v1.NVLInstanceGroup
-	8,  // 13: nebius.compute.v1.NVLInstanceGroupService.GetByName:output_type -> nebius.compute.v1.NVLInstanceGroup
-	4,  // 14: nebius.compute.v1.NVLInstanceGroupService.List:output_type -> nebius.compute.v1.ListNVLInstanceGroupsResponse
-	10, // 15: nebius.compute.v1.NVLInstanceGroupService.Update:output_type -> nebius.common.v1.Operation
-	10, // 16: nebius.compute.v1.NVLInstanceGroupService.Delete:output_type -> nebius.common.v1.Operation
-	11, // [11:17] is the sub-list for method output_type
-	5,  // [5:11] is the sub-list for method input_type
+	4,  // 9: nebius.compute.v1.NVLInstanceGroupService.ListAggregated:input_type -> nebius.compute.v1.ListAggregatedNVLInstanceGroupsRequest
+	1,  // 10: nebius.compute.v1.NVLInstanceGroupService.Update:input_type -> nebius.compute.v1.UpdateNVLInstanceGroupRequest
+	6,  // 11: nebius.compute.v1.NVLInstanceGroupService.Delete:input_type -> nebius.compute.v1.DeleteNVLInstanceGroupRequest
+	11, // 12: nebius.compute.v1.NVLInstanceGroupService.Create:output_type -> nebius.common.v1.Operation
+	9,  // 13: nebius.compute.v1.NVLInstanceGroupService.Get:output_type -> nebius.compute.v1.NVLInstanceGroup
+	9,  // 14: nebius.compute.v1.NVLInstanceGroupService.GetByName:output_type -> nebius.compute.v1.NVLInstanceGroup
+	5,  // 15: nebius.compute.v1.NVLInstanceGroupService.List:output_type -> nebius.compute.v1.ListNVLInstanceGroupsResponse
+	5,  // 16: nebius.compute.v1.NVLInstanceGroupService.ListAggregated:output_type -> nebius.compute.v1.ListNVLInstanceGroupsResponse
+	11, // 17: nebius.compute.v1.NVLInstanceGroupService.Update:output_type -> nebius.common.v1.Operation
+	11, // 18: nebius.compute.v1.NVLInstanceGroupService.Delete:output_type -> nebius.common.v1.Operation
+	12, // [12:19] is the sub-list for method output_type
+	5,  // [5:12] is the sub-list for method input_type
 	5,  // [5:5] is the sub-list for extension type_name
 	5,  // [5:5] is the sub-list for extension extendee
 	0,  // [0:5] is the sub-list for field type_name
@@ -427,7 +509,7 @@ func file_nebius_compute_v1_nvlinstancegroup_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nebius_compute_v1_nvlinstancegroup_service_proto_rawDesc), len(file_nebius_compute_v1_nvlinstancegroup_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

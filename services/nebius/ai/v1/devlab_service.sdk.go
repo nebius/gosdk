@@ -30,6 +30,7 @@ type DevlabService interface {
 	GetByName(context.Context, *v11.GetByNameRequest, ...grpc.CallOption) (*v1.Devlab, error)
 	List(context.Context, *v1.ListDevlabsRequest, ...grpc.CallOption) (*v1.ListDevlabsResponse, error)
 	Filter(context.Context, *v1.ListDevlabsRequest, ...grpc.CallOption) iter.Seq2[*v1.Devlab, error]
+	ListAggregated(context.Context, *v1.ListAggregatedDevlabsRequest, ...grpc.CallOption) (*v1.ListDevlabsResponse, error)
 	Create(context.Context, *v1.CreateDevlabRequest, ...grpc.CallOption) (operations.Operation, error)
 	Delete(context.Context, *v1.DeleteDevlabRequest, ...grpc.CallOption) (operations.Operation, error)
 	Restart(context.Context, *v1.RestartDevlabRequest, ...grpc.CallOption) (operations.Operation, error)
@@ -144,6 +145,35 @@ func (s devlabService) Filter(ctx context.Context, request *v1.ListDevlabsReques
 			req.PageToken = res.GetNextPageToken()
 		}
 	}
+}
+
+func (s devlabService) ListAggregated(ctx context.Context, request *v1.ListAggregatedDevlabsRequest, opts ...grpc.CallOption) (
+	*v1.ListDevlabsResponse,
+	error,
+) {
+	if request.GetParentId() == "" {
+		if parentID := s.sdk.ParentID(); parentID != "" {
+			if check_nid.IsNIDAllowedForAutoFill(parentID, []string{"project"}) {
+				request.ParentId = parentID
+			}
+		}
+		if request.GetParentId() == "" {
+			if tenantID := s.sdk.TenantID(); tenantID != "" {
+				if check_nid.IsNIDAllowedForAutoFill(tenantID, []string{"project"}) {
+					request.ParentId = tenantID
+				}
+			}
+		}
+	}
+	address, err := s.sdk.Resolve(ctx, DevlabServiceID)
+	if err != nil {
+		return nil, err
+	}
+	con, err := s.sdk.Dial(ctx, address)
+	if err != nil {
+		return nil, err
+	}
+	return v1.NewDevlabServiceClient(con).ListAggregated(ctx, request, opts...)
 }
 
 func (s devlabService) Create(ctx context.Context, request *v1.CreateDevlabRequest, opts ...grpc.CallOption) (

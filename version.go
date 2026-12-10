@@ -1,3 +1,3 @@
 package gosdk
 
-const Version = "0.2.104"
+const Version = "0.2.105"

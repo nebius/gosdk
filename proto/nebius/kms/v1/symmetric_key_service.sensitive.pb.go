@@ -23,6 +23,9 @@ import (
 // func (x *ListSymmetricKeysRequest) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListSymmetricKeysRequest) LogValue() slog.Value // is not generated as no sensitive fields found
 
+// func (x *ListAggregatedSymmetricKeysRequest) Sanitize()            // is not generated as no sensitive fields found
+// func (x *ListAggregatedSymmetricKeysRequest) LogValue() slog.Value // is not generated as no sensitive fields found
+
 // func (x *ListSymmetricKeysResponse) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListSymmetricKeysResponse) LogValue() slog.Value // is not generated as no sensitive fields found
 

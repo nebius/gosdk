@@ -23,6 +23,7 @@ const (
 	TransferService_Get_FullMethodName                 = "/nebius.storage.v1.TransferService/Get"
 	TransferService_GetByName_FullMethodName           = "/nebius.storage.v1.TransferService/GetByName"
 	TransferService_List_FullMethodName                = "/nebius.storage.v1.TransferService/List"
+	TransferService_ListAggregated_FullMethodName      = "/nebius.storage.v1.TransferService/ListAggregated"
 	TransferService_Create_FullMethodName              = "/nebius.storage.v1.TransferService/Create"
 	TransferService_Update_FullMethodName              = "/nebius.storage.v1.TransferService/Update"
 	TransferService_Stop_FullMethodName                = "/nebius.storage.v1.TransferService/Stop"
@@ -38,6 +39,8 @@ type TransferServiceClient interface {
 	Get(ctx context.Context, in *GetTransferRequest, opts ...grpc.CallOption) (*Transfer, error)
 	GetByName(ctx context.Context, in *v1.GetByNameRequest, opts ...grpc.CallOption) (*Transfer, error)
 	List(ctx context.Context, in *ListTransfersRequest, opts ...grpc.CallOption) (*ListTransfersResponse, error)
+	// Lists transfers within the specified parent across available regions.
+	ListAggregated(ctx context.Context, in *ListAggregatedTransfersRequest, opts ...grpc.CallOption) (*ListTransfersResponse, error)
 	Create(ctx context.Context, in *CreateTransferRequest, opts ...grpc.CallOption) (*v1.Operation, error)
 	Update(ctx context.Context, in *UpdateTransferRequest, opts ...grpc.CallOption) (*v1.Operation, error)
 	// Stop active transfer. If the transfer is currently moving data,
@@ -82,6 +85,15 @@ func (c *transferServiceClient) GetByName(ctx context.Context, in *v1.GetByNameR
 func (c *transferServiceClient) List(ctx context.Context, in *ListTransfersRequest, opts ...grpc.CallOption) (*ListTransfersResponse, error) {
 	out := new(ListTransfersResponse)
 	err := c.cc.Invoke(ctx, TransferService_List_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *transferServiceClient) ListAggregated(ctx context.Context, in *ListAggregatedTransfersRequest, opts ...grpc.CallOption) (*ListTransfersResponse, error) {
+	out := new(ListTransfersResponse)
+	err := c.cc.Invoke(ctx, TransferService_ListAggregated_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -149,6 +161,8 @@ type TransferServiceServer interface {
 	Get(context.Context, *GetTransferRequest) (*Transfer, error)
 	GetByName(context.Context, *v1.GetByNameRequest) (*Transfer, error)
 	List(context.Context, *ListTransfersRequest) (*ListTransfersResponse, error)
+	// Lists transfers within the specified parent across available regions.
+	ListAggregated(context.Context, *ListAggregatedTransfersRequest) (*ListTransfersResponse, error)
 	Create(context.Context, *CreateTransferRequest) (*v1.Operation, error)
 	Update(context.Context, *UpdateTransferRequest) (*v1.Operation, error)
 	// Stop active transfer. If the transfer is currently moving data,
@@ -176,6 +190,9 @@ func (UnimplementedTransferServiceServer) GetByName(context.Context, *v1.GetByNa
 }
 func (UnimplementedTransferServiceServer) List(context.Context, *ListTransfersRequest) (*ListTransfersResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedTransferServiceServer) ListAggregated(context.Context, *ListAggregatedTransfersRequest) (*ListTransfersResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListAggregated not implemented")
 }
 func (UnimplementedTransferServiceServer) Create(context.Context, *CreateTransferRequest) (*v1.Operation, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Create not implemented")
@@ -257,6 +274,24 @@ func _TransferService_List_Handler(srv interface{}, ctx context.Context, dec fun
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(TransferServiceServer).List(ctx, req.(*ListTransfersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _TransferService_ListAggregated_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAggregatedTransfersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TransferServiceServer).ListAggregated(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TransferService_ListAggregated_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TransferServiceServer).ListAggregated(ctx, req.(*ListAggregatedTransfersRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -387,6 +422,10 @@ var TransferService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "List",
 			Handler:    _TransferService_List_Handler,
+		},
+		{
+			MethodName: "ListAggregated",
+			Handler:    _TransferService_ListAggregated_Handler,
 		},
 		{
 			MethodName: "Create",

@@ -307,6 +307,50 @@ func (c *MockBackupServiceListCall) DoAndReturn(f func(context.Context, *v1alpha
 	return c
 }
 
+// ListAggregated mocks base method.
+func (m *MockBackupService) ListAggregated(arg0 context.Context, arg1 *v1alpha10.ListAggregatedBackupsRequest, arg2 ...grpc.CallOption) (*v1alpha10.ListBackupsResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{arg0, arg1}
+	for _, a := range arg2 {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "ListAggregated", varargs...)
+	ret0, _ := ret[0].(*v1alpha10.ListBackupsResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListAggregated indicates an expected call of ListAggregated.
+func (mr *MockBackupServiceMockRecorder) ListAggregated(arg0, arg1 any, arg2 ...any) *MockBackupServiceListAggregatedCall {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{arg0, arg1}, arg2...)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListAggregated", reflect.TypeOf((*MockBackupService)(nil).ListAggregated), varargs...)
+	return &MockBackupServiceListAggregatedCall{Call: call}
+}
+
+// MockBackupServiceListAggregatedCall wrap *gomock.Call
+type MockBackupServiceListAggregatedCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockBackupServiceListAggregatedCall) Return(arg0 *v1alpha10.ListBackupsResponse, arg1 error) *MockBackupServiceListAggregatedCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockBackupServiceListAggregatedCall) Do(f func(context.Context, *v1alpha10.ListAggregatedBackupsRequest, ...grpc.CallOption) (*v1alpha10.ListBackupsResponse, error)) *MockBackupServiceListAggregatedCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockBackupServiceListAggregatedCall) DoAndReturn(f func(context.Context, *v1alpha10.ListAggregatedBackupsRequest, ...grpc.CallOption) (*v1alpha10.ListBackupsResponse, error)) *MockBackupServiceListAggregatedCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
 // ListByCluster mocks base method.
 func (m *MockBackupService) ListByCluster(arg0 context.Context, arg1 *v1alpha10.ListBackupsByClusterRequest, arg2 ...grpc.CallOption) (*v1alpha10.ListBackupsResponse, error) {
 	m.ctrl.T.Helper()

@@ -173,3 +173,47 @@ func (c *MockPlatformServiceListCall) DoAndReturn(f func(context.Context, *v10.L
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
+
+// ListAggregated mocks base method.
+func (m *MockPlatformService) ListAggregated(arg0 context.Context, arg1 *v10.ListAggregatedPlatformsRequest, arg2 ...grpc.CallOption) (*v10.ListPlatformsResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{arg0, arg1}
+	for _, a := range arg2 {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "ListAggregated", varargs...)
+	ret0, _ := ret[0].(*v10.ListPlatformsResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListAggregated indicates an expected call of ListAggregated.
+func (mr *MockPlatformServiceMockRecorder) ListAggregated(arg0, arg1 any, arg2 ...any) *MockPlatformServiceListAggregatedCall {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{arg0, arg1}, arg2...)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListAggregated", reflect.TypeOf((*MockPlatformService)(nil).ListAggregated), varargs...)
+	return &MockPlatformServiceListAggregatedCall{Call: call}
+}
+
+// MockPlatformServiceListAggregatedCall wrap *gomock.Call
+type MockPlatformServiceListAggregatedCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockPlatformServiceListAggregatedCall) Return(arg0 *v10.ListPlatformsResponse, arg1 error) *MockPlatformServiceListAggregatedCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockPlatformServiceListAggregatedCall) Do(f func(context.Context, *v10.ListAggregatedPlatformsRequest, ...grpc.CallOption) (*v10.ListPlatformsResponse, error)) *MockPlatformServiceListAggregatedCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockPlatformServiceListAggregatedCall) DoAndReturn(f func(context.Context, *v10.ListAggregatedPlatformsRequest, ...grpc.CallOption) (*v10.ListPlatformsResponse, error)) *MockPlatformServiceListAggregatedCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}

@@ -29,7 +29,10 @@ type ListPlatformsRequest struct {
 	PageSize  int64                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	PageToken string                 `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	// ID of the parent project for the platform request.
-	ParentId      string `protobuf:"bytes,3,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	ParentId string `protobuf:"bytes,3,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	// Region in which to list resources, such as `eu-north1` or `us-central1`.
+	// If omitted, the default resource region is used.
+	Region        string `protobuf:"bytes,4,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -85,6 +88,74 @@ func (x *ListPlatformsRequest) GetParentId() string {
 	return ""
 }
 
+func (x *ListPlatformsRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+type ListAggregatedPlatformsRequest struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	PageSize  int64                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken string                 `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// ID of the parent project for the platform request.
+	ParentId      string `protobuf:"bytes,3,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListAggregatedPlatformsRequest) Reset() {
+	*x = ListAggregatedPlatformsRequest{}
+	mi := &file_nebius_compute_v1_platform_service_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAggregatedPlatformsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAggregatedPlatformsRequest) ProtoMessage() {}
+
+func (x *ListAggregatedPlatformsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_compute_v1_platform_service_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAggregatedPlatformsRequest.ProtoReflect.Descriptor instead.
+func (*ListAggregatedPlatformsRequest) Descriptor() ([]byte, []int) {
+	return file_nebius_compute_v1_platform_service_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *ListAggregatedPlatformsRequest) GetPageSize() int64 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListAggregatedPlatformsRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
+func (x *ListAggregatedPlatformsRequest) GetParentId() string {
+	if x != nil {
+		return x.ParentId
+	}
+	return ""
+}
+
 type ListPlatformsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Items         []*Platform            `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
@@ -95,7 +166,7 @@ type ListPlatformsResponse struct {
 
 func (x *ListPlatformsResponse) Reset() {
 	*x = ListPlatformsResponse{}
-	mi := &file_nebius_compute_v1_platform_service_proto_msgTypes[1]
+	mi := &file_nebius_compute_v1_platform_service_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -107,7 +178,7 @@ func (x *ListPlatformsResponse) String() string {
 func (*ListPlatformsResponse) ProtoMessage() {}
 
 func (x *ListPlatformsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_platform_service_proto_msgTypes[1]
+	mi := &file_nebius_compute_v1_platform_service_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -120,7 +191,7 @@ func (x *ListPlatformsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPlatformsResponse.ProtoReflect.Descriptor instead.
 func (*ListPlatformsResponse) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_platform_service_proto_rawDescGZIP(), []int{1}
+	return file_nebius_compute_v1_platform_service_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *ListPlatformsResponse) GetItems() []*Platform {
@@ -141,8 +212,15 @@ var File_nebius_compute_v1_platform_service_proto protoreflect.FileDescriptor
 
 const file_nebius_compute_v1_platform_service_proto_rawDesc = "" +
 	"\n" +
-	"(nebius/compute/v1/platform_service.proto\x12\x11nebius.compute.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/compute/v1/platform.proto\"\x83\x01\n" +
+	"(nebius/compute/v1/platform_service.proto\x12\x11nebius.compute.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/compute/v1/platform.proto\"\x9b\x01\n" +
 	"\x14ListPlatformsRequest\x12\x1b\n" +
+	"\tpage_size\x18\x01 \x01(\x03R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x02 \x01(\tR\tpageToken\x12/\n" +
+	"\tparent_id\x18\x03 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
+	"\aprojectR\bparentId\x12\x16\n" +
+	"\x06region\x18\x04 \x01(\tR\x06region\"\x8d\x01\n" +
+	"\x1eListAggregatedPlatformsRequest\x12\x1b\n" +
 	"\tpage_size\x18\x01 \x01(\x03R\bpageSize\x12\x1d\n" +
 	"\n" +
 	"page_token\x18\x02 \x01(\tR\tpageToken\x12/\n" +
@@ -150,10 +228,11 @@ const file_nebius_compute_v1_platform_service_proto_rawDesc = "" +
 	"\aprojectR\bparentId\"r\n" +
 	"\x15ListPlatformsResponse\x121\n" +
 	"\x05items\x18\x01 \x03(\v2\x1b.nebius.compute.v1.PlatformR\x05items\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xc6\x01\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xb5\x02\n" +
 	"\x0fPlatformService\x12L\n" +
 	"\tGetByName\x12\".nebius.common.v1.GetByNameRequest\x1a\x1b.nebius.compute.v1.Platform\x12Y\n" +
-	"\x04List\x12'.nebius.compute.v1.ListPlatformsRequest\x1a(.nebius.compute.v1.ListPlatformsResponse\x1a\n" +
+	"\x04List\x12'.nebius.compute.v1.ListPlatformsRequest\x1a(.nebius.compute.v1.ListPlatformsResponse\x12m\n" +
+	"\x0eListAggregated\x121.nebius.compute.v1.ListAggregatedPlatformsRequest\x1a(.nebius.compute.v1.ListPlatformsResponse\x1a\n" +
 	"\xbaJ\acomputeBc\n" +
 	"\x18ai.nebius.pub.compute.v1B\x14PlatformServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/compute/v1b\x06proto3"
 
@@ -169,21 +248,24 @@ func file_nebius_compute_v1_platform_service_proto_rawDescGZIP() []byte {
 	return file_nebius_compute_v1_platform_service_proto_rawDescData
 }
 
-var file_nebius_compute_v1_platform_service_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_nebius_compute_v1_platform_service_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
 var file_nebius_compute_v1_platform_service_proto_goTypes = []any{
-	(*ListPlatformsRequest)(nil),  // 0: nebius.compute.v1.ListPlatformsRequest
-	(*ListPlatformsResponse)(nil), // 1: nebius.compute.v1.ListPlatformsResponse
-	(*Platform)(nil),              // 2: nebius.compute.v1.Platform
-	(*v1.GetByNameRequest)(nil),   // 3: nebius.common.v1.GetByNameRequest
+	(*ListPlatformsRequest)(nil),           // 0: nebius.compute.v1.ListPlatformsRequest
+	(*ListAggregatedPlatformsRequest)(nil), // 1: nebius.compute.v1.ListAggregatedPlatformsRequest
+	(*ListPlatformsResponse)(nil),          // 2: nebius.compute.v1.ListPlatformsResponse
+	(*Platform)(nil),                       // 3: nebius.compute.v1.Platform
+	(*v1.GetByNameRequest)(nil),            // 4: nebius.common.v1.GetByNameRequest
 }
 var file_nebius_compute_v1_platform_service_proto_depIdxs = []int32{
-	2, // 0: nebius.compute.v1.ListPlatformsResponse.items:type_name -> nebius.compute.v1.Platform
-	3, // 1: nebius.compute.v1.PlatformService.GetByName:input_type -> nebius.common.v1.GetByNameRequest
+	3, // 0: nebius.compute.v1.ListPlatformsResponse.items:type_name -> nebius.compute.v1.Platform
+	4, // 1: nebius.compute.v1.PlatformService.GetByName:input_type -> nebius.common.v1.GetByNameRequest
 	0, // 2: nebius.compute.v1.PlatformService.List:input_type -> nebius.compute.v1.ListPlatformsRequest
-	2, // 3: nebius.compute.v1.PlatformService.GetByName:output_type -> nebius.compute.v1.Platform
-	1, // 4: nebius.compute.v1.PlatformService.List:output_type -> nebius.compute.v1.ListPlatformsResponse
-	3, // [3:5] is the sub-list for method output_type
-	1, // [1:3] is the sub-list for method input_type
+	1, // 3: nebius.compute.v1.PlatformService.ListAggregated:input_type -> nebius.compute.v1.ListAggregatedPlatformsRequest
+	3, // 4: nebius.compute.v1.PlatformService.GetByName:output_type -> nebius.compute.v1.Platform
+	2, // 5: nebius.compute.v1.PlatformService.List:output_type -> nebius.compute.v1.ListPlatformsResponse
+	2, // 6: nebius.compute.v1.PlatformService.ListAggregated:output_type -> nebius.compute.v1.ListPlatformsResponse
+	4, // [4:7] is the sub-list for method output_type
+	1, // [1:4] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name
 	1, // [1:1] is the sub-list for extension extendee
 	0, // [0:1] is the sub-list for field type_name
@@ -201,7 +283,7 @@ func file_nebius_compute_v1_platform_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nebius_compute_v1_platform_service_proto_rawDesc), len(file_nebius_compute_v1_platform_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   3,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
