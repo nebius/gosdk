@@ -31,6 +31,7 @@ type DiskService interface {
 	GetByName(context.Context, *v11.GetByNameRequest, ...grpc.CallOption) (*v1.Disk, error)
 	List(context.Context, *v1.ListDisksRequest, ...grpc.CallOption) (*v1.ListDisksResponse, error)
 	Filter(context.Context, *v1.ListDisksRequest, ...grpc.CallOption) iter.Seq2[*v1.Disk, error]
+	ListAggregated(context.Context, *v1.ListAggregatedDisksRequest, ...grpc.CallOption) (*v1.ListDisksResponse, error)
 	Create(context.Context, *v1.CreateDiskRequest, ...grpc.CallOption) (operations.Operation, error)
 	Update(context.Context, *v1.UpdateDiskRequest, ...grpc.CallOption) (operations.Operation, error)
 	Delete(context.Context, *v1.DeleteDiskRequest, ...grpc.CallOption) (operations.Operation, error)
@@ -145,6 +146,35 @@ func (s diskService) Filter(ctx context.Context, request *v1.ListDisksRequest, o
 			req.PageToken = res.GetNextPageToken()
 		}
 	}
+}
+
+func (s diskService) ListAggregated(ctx context.Context, request *v1.ListAggregatedDisksRequest, opts ...grpc.CallOption) (
+	*v1.ListDisksResponse,
+	error,
+) {
+	if request.GetParentId() == "" {
+		if parentID := s.sdk.ParentID(); parentID != "" {
+			if check_nid.IsNIDAllowedForAutoFill(parentID, []string{"project"}) {
+				request.ParentId = parentID
+			}
+		}
+		if request.GetParentId() == "" {
+			if tenantID := s.sdk.TenantID(); tenantID != "" {
+				if check_nid.IsNIDAllowedForAutoFill(tenantID, []string{"project"}) {
+					request.ParentId = tenantID
+				}
+			}
+		}
+	}
+	address, err := s.sdk.Resolve(ctx, DiskServiceID)
+	if err != nil {
+		return nil, err
+	}
+	con, err := s.sdk.Dial(ctx, address)
+	if err != nil {
+		return nil, err
+	}
+	return v1.NewDiskServiceClient(con).ListAggregated(ctx, request, opts...)
 }
 
 func (s diskService) Create(ctx context.Context, request *v1.CreateDiskRequest, opts ...grpc.CallOption) (

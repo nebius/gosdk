@@ -14,6 +14,9 @@ import (
 // func (x *ListTransfersRequest) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListTransfersRequest) LogValue() slog.Value // is not generated as no sensitive fields found
 
+// func (x *ListAggregatedTransfersRequest) Sanitize()            // is not generated as no sensitive fields found
+// func (x *ListAggregatedTransfersRequest) LogValue() slog.Value // is not generated as no sensitive fields found
+
 // Sanitize mutates [ListTransfersResponse] to remove/mask all sensitive values.
 // Sensitive fields are marked with [(nebius.sensitive) = true].
 func (x *ListTransfersResponse) Sanitize() {

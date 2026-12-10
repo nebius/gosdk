@@ -20,11 +20,12 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	TunnelService_Get_FullMethodName    = "/nebius.tunnel.v1.TunnelService/Get"
-	TunnelService_List_FullMethodName   = "/nebius.tunnel.v1.TunnelService/List"
-	TunnelService_Create_FullMethodName = "/nebius.tunnel.v1.TunnelService/Create"
-	TunnelService_Update_FullMethodName = "/nebius.tunnel.v1.TunnelService/Update"
-	TunnelService_Delete_FullMethodName = "/nebius.tunnel.v1.TunnelService/Delete"
+	TunnelService_Get_FullMethodName            = "/nebius.tunnel.v1.TunnelService/Get"
+	TunnelService_List_FullMethodName           = "/nebius.tunnel.v1.TunnelService/List"
+	TunnelService_ListAggregated_FullMethodName = "/nebius.tunnel.v1.TunnelService/ListAggregated"
+	TunnelService_Create_FullMethodName         = "/nebius.tunnel.v1.TunnelService/Create"
+	TunnelService_Update_FullMethodName         = "/nebius.tunnel.v1.TunnelService/Update"
+	TunnelService_Delete_FullMethodName         = "/nebius.tunnel.v1.TunnelService/Delete"
 )
 
 // TunnelServiceClient is the client API for TunnelService service.
@@ -35,6 +36,8 @@ type TunnelServiceClient interface {
 	Get(ctx context.Context, in *GetTunnelRequest, opts ...grpc.CallOption) (*Tunnel, error)
 	// Lists all tunnels within a parent.
 	List(ctx context.Context, in *ListTunnelRequest, opts ...grpc.CallOption) (*ListTunnelsResponse, error)
+	// Lists tunnels within a parent across available regions.
+	ListAggregated(ctx context.Context, in *ListAggregatedTunnelsRequest, opts ...grpc.CallOption) (*ListTunnelsResponse, error)
 	// Creates a new tunnel.
 	Create(ctx context.Context, in *CreateTunnelRequest, opts ...grpc.CallOption) (*v1.Operation, error)
 	// Updates an existing tunnel.
@@ -63,6 +66,15 @@ func (c *tunnelServiceClient) Get(ctx context.Context, in *GetTunnelRequest, opt
 func (c *tunnelServiceClient) List(ctx context.Context, in *ListTunnelRequest, opts ...grpc.CallOption) (*ListTunnelsResponse, error) {
 	out := new(ListTunnelsResponse)
 	err := c.cc.Invoke(ctx, TunnelService_List_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *tunnelServiceClient) ListAggregated(ctx context.Context, in *ListAggregatedTunnelsRequest, opts ...grpc.CallOption) (*ListTunnelsResponse, error) {
+	out := new(ListTunnelsResponse)
+	err := c.cc.Invoke(ctx, TunnelService_ListAggregated_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -104,6 +116,8 @@ type TunnelServiceServer interface {
 	Get(context.Context, *GetTunnelRequest) (*Tunnel, error)
 	// Lists all tunnels within a parent.
 	List(context.Context, *ListTunnelRequest) (*ListTunnelsResponse, error)
+	// Lists tunnels within a parent across available regions.
+	ListAggregated(context.Context, *ListAggregatedTunnelsRequest) (*ListTunnelsResponse, error)
 	// Creates a new tunnel.
 	Create(context.Context, *CreateTunnelRequest) (*v1.Operation, error)
 	// Updates an existing tunnel.
@@ -121,6 +135,9 @@ func (UnimplementedTunnelServiceServer) Get(context.Context, *GetTunnelRequest) 
 }
 func (UnimplementedTunnelServiceServer) List(context.Context, *ListTunnelRequest) (*ListTunnelsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedTunnelServiceServer) ListAggregated(context.Context, *ListAggregatedTunnelsRequest) (*ListTunnelsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListAggregated not implemented")
 }
 func (UnimplementedTunnelServiceServer) Create(context.Context, *CreateTunnelRequest) (*v1.Operation, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Create not implemented")
@@ -175,6 +192,24 @@ func _TunnelService_List_Handler(srv interface{}, ctx context.Context, dec func(
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(TunnelServiceServer).List(ctx, req.(*ListTunnelRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _TunnelService_ListAggregated_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAggregatedTunnelsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TunnelServiceServer).ListAggregated(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TunnelService_ListAggregated_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TunnelServiceServer).ListAggregated(ctx, req.(*ListAggregatedTunnelsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -247,6 +282,10 @@ var TunnelService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "List",
 			Handler:    _TunnelService_List_Handler,
+		},
+		{
+			MethodName: "ListAggregated",
+			Handler:    _TunnelService_ListAggregated_Handler,
 		},
 		{
 			MethodName: "Create",

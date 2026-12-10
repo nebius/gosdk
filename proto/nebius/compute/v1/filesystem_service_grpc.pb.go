@@ -23,6 +23,7 @@ const (
 	FilesystemService_Get_FullMethodName                    = "/nebius.compute.v1.FilesystemService/Get"
 	FilesystemService_GetByName_FullMethodName              = "/nebius.compute.v1.FilesystemService/GetByName"
 	FilesystemService_List_FullMethodName                   = "/nebius.compute.v1.FilesystemService/List"
+	FilesystemService_ListAggregated_FullMethodName         = "/nebius.compute.v1.FilesystemService/ListAggregated"
 	FilesystemService_Create_FullMethodName                 = "/nebius.compute.v1.FilesystemService/Create"
 	FilesystemService_Update_FullMethodName                 = "/nebius.compute.v1.FilesystemService/Update"
 	FilesystemService_Delete_FullMethodName                 = "/nebius.compute.v1.FilesystemService/Delete"
@@ -39,6 +40,8 @@ type FilesystemServiceClient interface {
 	GetByName(ctx context.Context, in *v1.GetByNameRequest, opts ...grpc.CallOption) (*Filesystem, error)
 	// Lists all filesystems within the specified parent.
 	List(ctx context.Context, in *ListFilesystemsRequest, opts ...grpc.CallOption) (*ListFilesystemsResponse, error)
+	// Lists filesystems within the specified parent across available regions.
+	ListAggregated(ctx context.Context, in *ListAggregatedFilesystemsRequest, opts ...grpc.CallOption) (*ListFilesystemsResponse, error)
 	// Creates a new filesystem with the specified configuration.
 	// For details, see https://docs.nebius.com/compute/storage/manage
 	Create(ctx context.Context, in *CreateFilesystemRequest, opts ...grpc.CallOption) (*v1.Operation, error)
@@ -80,6 +83,15 @@ func (c *filesystemServiceClient) GetByName(ctx context.Context, in *v1.GetByNam
 func (c *filesystemServiceClient) List(ctx context.Context, in *ListFilesystemsRequest, opts ...grpc.CallOption) (*ListFilesystemsResponse, error) {
 	out := new(ListFilesystemsResponse)
 	err := c.cc.Invoke(ctx, FilesystemService_List_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *filesystemServiceClient) ListAggregated(ctx context.Context, in *ListAggregatedFilesystemsRequest, opts ...grpc.CallOption) (*ListFilesystemsResponse, error) {
+	out := new(ListFilesystemsResponse)
+	err := c.cc.Invoke(ctx, FilesystemService_ListAggregated_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -132,6 +144,8 @@ type FilesystemServiceServer interface {
 	GetByName(context.Context, *v1.GetByNameRequest) (*Filesystem, error)
 	// Lists all filesystems within the specified parent.
 	List(context.Context, *ListFilesystemsRequest) (*ListFilesystemsResponse, error)
+	// Lists filesystems within the specified parent across available regions.
+	ListAggregated(context.Context, *ListAggregatedFilesystemsRequest) (*ListFilesystemsResponse, error)
 	// Creates a new filesystem with the specified configuration.
 	// For details, see https://docs.nebius.com/compute/storage/manage
 	Create(context.Context, *CreateFilesystemRequest) (*v1.Operation, error)
@@ -156,6 +170,9 @@ func (UnimplementedFilesystemServiceServer) GetByName(context.Context, *v1.GetBy
 }
 func (UnimplementedFilesystemServiceServer) List(context.Context, *ListFilesystemsRequest) (*ListFilesystemsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedFilesystemServiceServer) ListAggregated(context.Context, *ListAggregatedFilesystemsRequest) (*ListFilesystemsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListAggregated not implemented")
 }
 func (UnimplementedFilesystemServiceServer) Create(context.Context, *CreateFilesystemRequest) (*v1.Operation, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Create not implemented")
@@ -231,6 +248,24 @@ func _FilesystemService_List_Handler(srv interface{}, ctx context.Context, dec f
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(FilesystemServiceServer).List(ctx, req.(*ListFilesystemsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FilesystemService_ListAggregated_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAggregatedFilesystemsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FilesystemServiceServer).ListAggregated(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FilesystemService_ListAggregated_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FilesystemServiceServer).ListAggregated(ctx, req.(*ListAggregatedFilesystemsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -325,6 +360,10 @@ var FilesystemService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "List",
 			Handler:    _FilesystemService_List_Handler,
+		},
+		{
+			MethodName: "ListAggregated",
+			Handler:    _FilesystemService_ListAggregated_Handler,
 		},
 		{
 			MethodName: "Create",

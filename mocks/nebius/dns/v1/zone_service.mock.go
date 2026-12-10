@@ -351,6 +351,50 @@ func (c *MockZoneServiceListCall) DoAndReturn(f func(context.Context, *v10.ListZ
 	return c
 }
 
+// ListAggregated mocks base method.
+func (m *MockZoneService) ListAggregated(arg0 context.Context, arg1 *v10.ListAggregatedZonesRequest, arg2 ...grpc.CallOption) (*v10.ListZonesResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{arg0, arg1}
+	for _, a := range arg2 {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "ListAggregated", varargs...)
+	ret0, _ := ret[0].(*v10.ListZonesResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListAggregated indicates an expected call of ListAggregated.
+func (mr *MockZoneServiceMockRecorder) ListAggregated(arg0, arg1 any, arg2 ...any) *MockZoneServiceListAggregatedCall {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{arg0, arg1}, arg2...)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListAggregated", reflect.TypeOf((*MockZoneService)(nil).ListAggregated), varargs...)
+	return &MockZoneServiceListAggregatedCall{Call: call}
+}
+
+// MockZoneServiceListAggregatedCall wrap *gomock.Call
+type MockZoneServiceListAggregatedCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockZoneServiceListAggregatedCall) Return(arg0 *v10.ListZonesResponse, arg1 error) *MockZoneServiceListAggregatedCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockZoneServiceListAggregatedCall) Do(f func(context.Context, *v10.ListAggregatedZonesRequest, ...grpc.CallOption) (*v10.ListZonesResponse, error)) *MockZoneServiceListAggregatedCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockZoneServiceListAggregatedCall) DoAndReturn(f func(context.Context, *v10.ListAggregatedZonesRequest, ...grpc.CallOption) (*v10.ListZonesResponse, error)) *MockZoneServiceListAggregatedCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
 // ListByNetwork mocks base method.
 func (m *MockZoneService) ListByNetwork(arg0 context.Context, arg1 *v10.ListZonesByNetworkRequest, arg2 ...grpc.CallOption) (*v10.ListZonesResponse, error) {
 	m.ctrl.T.Helper()

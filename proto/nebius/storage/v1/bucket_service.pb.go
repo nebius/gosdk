@@ -71,9 +71,12 @@ func (x *GetBucketRequest) GetId() string {
 }
 
 type GetBucketByNameRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ParentId      string                 `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	ParentId string                 `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	Name     string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// Region in which to search for the bucket, such as `eu-north1` or `us-central1`.
+	// If omitted, the default resource region is used.
+	Region        string `protobuf:"bytes,4,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -118,6 +121,13 @@ func (x *GetBucketByNameRequest) GetParentId() string {
 func (x *GetBucketByNameRequest) GetName() string {
 	if x != nil {
 		return x.Name
+	}
+	return ""
+}
+
+func (x *GetBucketByNameRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
 	}
 	return ""
 }
@@ -418,7 +428,10 @@ type ListBucketsRequest struct {
 	// Token for pagination, allowing the retrieval of the next set of results.
 	PageToken string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	// A filter to narrow down the results based on specific criteria.
-	Filter        string `protobuf:"bytes,4,opt,name=filter,proto3" json:"filter,omitempty"`
+	Filter string `protobuf:"bytes,4,opt,name=filter,proto3" json:"filter,omitempty"`
+	// Region in which to list resources, such as `eu-north1` or `us-central1`.
+	// If omitted, the default resource region is used.
+	Region        string `protobuf:"bytes,6,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -481,6 +494,85 @@ func (x *ListBucketsRequest) GetFilter() string {
 	return ""
 }
 
+func (x *ListBucketsRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+type ListAggregatedBucketsRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Represents the container ID.
+	ParentId string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	// Specifies the maximum number of items to return in the response.
+	PageSize int64 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// Token for pagination, allowing the retrieval of the next set of results.
+	PageToken string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// Filters the buckets by the specified criteria.
+	Filter        string `protobuf:"bytes,4,opt,name=filter,proto3" json:"filter,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListAggregatedBucketsRequest) Reset() {
+	*x = ListAggregatedBucketsRequest{}
+	mi := &file_nebius_storage_v1_bucket_service_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAggregatedBucketsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAggregatedBucketsRequest) ProtoMessage() {}
+
+func (x *ListAggregatedBucketsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_storage_v1_bucket_service_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAggregatedBucketsRequest.ProtoReflect.Descriptor instead.
+func (*ListAggregatedBucketsRequest) Descriptor() ([]byte, []int) {
+	return file_nebius_storage_v1_bucket_service_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *ListAggregatedBucketsRequest) GetParentId() string {
+	if x != nil {
+		return x.ParentId
+	}
+	return ""
+}
+
+func (x *ListAggregatedBucketsRequest) GetPageSize() int64 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListAggregatedBucketsRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
+func (x *ListAggregatedBucketsRequest) GetFilter() string {
+	if x != nil {
+		return x.Filter
+	}
+	return ""
+}
+
 type ListBucketsResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// List of buckets returned in the response. The field should be named as `items` for consistency.
@@ -493,7 +585,7 @@ type ListBucketsResponse struct {
 
 func (x *ListBucketsResponse) Reset() {
 	*x = ListBucketsResponse{}
-	mi := &file_nebius_storage_v1_bucket_service_proto_msgTypes[8]
+	mi := &file_nebius_storage_v1_bucket_service_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -505,7 +597,7 @@ func (x *ListBucketsResponse) String() string {
 func (*ListBucketsResponse) ProtoMessage() {}
 
 func (x *ListBucketsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_storage_v1_bucket_service_proto_msgTypes[8]
+	mi := &file_nebius_storage_v1_bucket_service_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -518,7 +610,7 @@ func (x *ListBucketsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListBucketsResponse.ProtoReflect.Descriptor instead.
 func (*ListBucketsResponse) Descriptor() ([]byte, []int) {
-	return file_nebius_storage_v1_bucket_service_proto_rawDescGZIP(), []int{8}
+	return file_nebius_storage_v1_bucket_service_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ListBucketsResponse) GetItems() []*Bucket {
@@ -544,14 +636,17 @@ type ListBucketsWithFilterRequest struct {
 	// Token for pagination, allowing the retrieval of the next set of results.
 	PageToken string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	// Additional filters for buckets.
-	Filters       *ListBucketsWithFilterRequest_Filters `protobuf:"bytes,4,opt,name=filters,proto3" json:"filters,omitempty"`
+	Filters *ListBucketsWithFilterRequest_Filters `protobuf:"bytes,4,opt,name=filters,proto3" json:"filters,omitempty"`
+	// Region in which to list resources, such as `eu-north1` or `us-central1`.
+	// If omitted, the default resource region is used.
+	Region        string `protobuf:"bytes,5,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ListBucketsWithFilterRequest) Reset() {
 	*x = ListBucketsWithFilterRequest{}
-	mi := &file_nebius_storage_v1_bucket_service_proto_msgTypes[9]
+	mi := &file_nebius_storage_v1_bucket_service_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -563,7 +658,7 @@ func (x *ListBucketsWithFilterRequest) String() string {
 func (*ListBucketsWithFilterRequest) ProtoMessage() {}
 
 func (x *ListBucketsWithFilterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_storage_v1_bucket_service_proto_msgTypes[9]
+	mi := &file_nebius_storage_v1_bucket_service_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -576,7 +671,7 @@ func (x *ListBucketsWithFilterRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListBucketsWithFilterRequest.ProtoReflect.Descriptor instead.
 func (*ListBucketsWithFilterRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_storage_v1_bucket_service_proto_rawDescGZIP(), []int{9}
+	return file_nebius_storage_v1_bucket_service_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ListBucketsWithFilterRequest) GetParentId() string {
@@ -607,6 +702,85 @@ func (x *ListBucketsWithFilterRequest) GetFilters() *ListBucketsWithFilterReques
 	return nil
 }
 
+func (x *ListBucketsWithFilterRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+type ListBucketsWithFilterAggregatedRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Represents the container ID.
+	ParentId string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	// Specifies the maximum number of items to return in the response.
+	PageSize int64 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// Token for pagination, allowing the retrieval of the next set of results.
+	PageToken string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// Filters the buckets by type and filesystem.
+	Filters       *ListBucketsWithFilterRequest_Filters `protobuf:"bytes,4,opt,name=filters,proto3" json:"filters,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListBucketsWithFilterAggregatedRequest) Reset() {
+	*x = ListBucketsWithFilterAggregatedRequest{}
+	mi := &file_nebius_storage_v1_bucket_service_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListBucketsWithFilterAggregatedRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListBucketsWithFilterAggregatedRequest) ProtoMessage() {}
+
+func (x *ListBucketsWithFilterAggregatedRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_storage_v1_bucket_service_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListBucketsWithFilterAggregatedRequest.ProtoReflect.Descriptor instead.
+func (*ListBucketsWithFilterAggregatedRequest) Descriptor() ([]byte, []int) {
+	return file_nebius_storage_v1_bucket_service_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *ListBucketsWithFilterAggregatedRequest) GetParentId() string {
+	if x != nil {
+		return x.ParentId
+	}
+	return ""
+}
+
+func (x *ListBucketsWithFilterAggregatedRequest) GetPageSize() int64 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListBucketsWithFilterAggregatedRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
+func (x *ListBucketsWithFilterAggregatedRequest) GetFilters() *ListBucketsWithFilterRequest_Filters {
+	if x != nil {
+		return x.Filters
+	}
+	return nil
+}
+
 type ListBucketsWithFilterResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// List of buckets returned in the response. The field should be named as `items` for consistency.
@@ -619,7 +793,7 @@ type ListBucketsWithFilterResponse struct {
 
 func (x *ListBucketsWithFilterResponse) Reset() {
 	*x = ListBucketsWithFilterResponse{}
-	mi := &file_nebius_storage_v1_bucket_service_proto_msgTypes[10]
+	mi := &file_nebius_storage_v1_bucket_service_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -631,7 +805,7 @@ func (x *ListBucketsWithFilterResponse) String() string {
 func (*ListBucketsWithFilterResponse) ProtoMessage() {}
 
 func (x *ListBucketsWithFilterResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_storage_v1_bucket_service_proto_msgTypes[10]
+	mi := &file_nebius_storage_v1_bucket_service_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -644,7 +818,7 @@ func (x *ListBucketsWithFilterResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListBucketsWithFilterResponse.ProtoReflect.Descriptor instead.
 func (*ListBucketsWithFilterResponse) Descriptor() ([]byte, []int) {
-	return file_nebius_storage_v1_bucket_service_proto_rawDescGZIP(), []int{10}
+	return file_nebius_storage_v1_bucket_service_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ListBucketsWithFilterResponse) GetItems() []*Bucket {
@@ -673,7 +847,7 @@ type ListBucketsWithFilterRequest_Filters struct {
 
 func (x *ListBucketsWithFilterRequest_Filters) Reset() {
 	*x = ListBucketsWithFilterRequest_Filters{}
-	mi := &file_nebius_storage_v1_bucket_service_proto_msgTypes[11]
+	mi := &file_nebius_storage_v1_bucket_service_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -685,7 +859,7 @@ func (x *ListBucketsWithFilterRequest_Filters) String() string {
 func (*ListBucketsWithFilterRequest_Filters) ProtoMessage() {}
 
 func (x *ListBucketsWithFilterRequest_Filters) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_storage_v1_bucket_service_proto_msgTypes[11]
+	mi := &file_nebius_storage_v1_bucket_service_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -698,7 +872,7 @@ func (x *ListBucketsWithFilterRequest_Filters) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use ListBucketsWithFilterRequest_Filters.ProtoReflect.Descriptor instead.
 func (*ListBucketsWithFilterRequest_Filters) Descriptor() ([]byte, []int) {
-	return file_nebius_storage_v1_bucket_service_proto_rawDescGZIP(), []int{9, 0}
+	return file_nebius_storage_v1_bucket_service_proto_rawDescGZIP(), []int{10, 0}
 }
 
 func (x *ListBucketsWithFilterRequest_Filters) GetBucketType() BucketStatus_BucketType {
@@ -722,11 +896,12 @@ const file_nebius_storage_v1_bucket_service_proto_rawDesc = "" +
 	"&nebius/storage/v1/bucket_service.proto\x12\x11nebius.storage.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a\x1enebius/storage/v1/bucket.proto\"<\n" +
 	"\x10GetBucketRequest\x12(\n" +
 	"\x02id\x18\x01 \x01(\tB\x18\xbaH\x03\xc8\x01\x01\xe2J\x0f\n" +
-	"\rstoragebucketR\x02id\"_\n" +
+	"\rstoragebucketR\x02id\"w\n" +
 	"\x16GetBucketByNameRequest\x12)\n" +
 	"\tparent_id\x18\x01 \x01(\tB\f\xe2J\t\n" +
 	"\aprojectR\bparentId\x12\x1a\n" +
-	"\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name\"\xa2\x01\n" +
+	"\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name\x12\x16\n" +
+	"\x06region\x18\x04 \x01(\tR\x06region\"\xa2\x01\n" +
 	"\x13CreateBucketRequest\x12R\n" +
 	"\bmetadata\x18\x01 \x01(\v2\".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\aprojectR\bmetadata\x127\n" +
 	"\x04spec\x18\x02 \x01(\v2\x1d.nebius.storage.v1.BucketSpecB\x04\xbaJ\x01\aR\x04spec\"\x9c\x01\n" +
@@ -744,8 +919,16 @@ const file_nebius_storage_v1_bucket_service_proto_rawDesc = "" +
 	"\rstoragebucketR\x02id\"A\n" +
 	"\x15UndeleteBucketRequest\x12(\n" +
 	"\x02id\x18\x01 \x01(\tB\x18\xbaH\x03\xc8\x01\x01\xe2J\x0f\n" +
-	"\rstoragebucketR\x02id\"\x99\x01\n" +
+	"\rstoragebucketR\x02id\"\xb1\x01\n" +
 	"\x12ListBucketsRequest\x12/\n" +
+	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
+	"\aprojectR\bparentId\x12\x1b\n" +
+	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n" +
+	"\x06filter\x18\x04 \x01(\tR\x06filter\x12\x16\n" +
+	"\x06region\x18\x06 \x01(\tR\x06region\"\xa3\x01\n" +
+	"\x1cListAggregatedBucketsRequest\x12/\n" +
 	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
 	"\aprojectR\bparentId\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
@@ -754,27 +937,37 @@ const file_nebius_storage_v1_bucket_service_proto_rawDesc = "" +
 	"\x06filter\x18\x04 \x01(\tR\x06filter\"n\n" +
 	"\x13ListBucketsResponse\x12/\n" +
 	"\x05items\x18\x01 \x03(\v2\x19.nebius.storage.v1.BucketR\x05items\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\xf4\x02\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\x8c\x03\n" +
 	"\x1cListBucketsWithFilterRequest\x12/\n" +
 	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
 	"\aprojectR\bparentId\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
 	"\n" +
 	"page_token\x18\x03 \x01(\tR\tpageToken\x12Q\n" +
-	"\afilters\x18\x04 \x01(\v27.nebius.storage.v1.ListBucketsWithFilterRequest.FiltersR\afilters\x1a\x93\x01\n" +
+	"\afilters\x18\x04 \x01(\v27.nebius.storage.v1.ListBucketsWithFilterRequest.FiltersR\afilters\x12\x16\n" +
+	"\x06region\x18\x05 \x01(\tR\x06region\x1a\x93\x01\n" +
 	"\aFilters\x12K\n" +
 	"\vbucket_type\x18\x01 \x01(\x0e2*.nebius.storage.v1.BucketStatus.BucketTypeR\n" +
 	"bucketType\x12;\n" +
 	"\rfilesystem_id\x18\x02 \x01(\tB\x16\xe2J\x13\n" +
-	"\x11computefilesystemR\ffilesystemId\"x\n" +
+	"\x11computefilesystemR\ffilesystemId\"\xe8\x01\n" +
+	"&ListBucketsWithFilterAggregatedRequest\x12/\n" +
+	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
+	"\aprojectR\bparentId\x12\x1b\n" +
+	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\x12Q\n" +
+	"\afilters\x18\x04 \x01(\v27.nebius.storage.v1.ListBucketsWithFilterRequest.FiltersR\afilters\"x\n" +
 	"\x1dListBucketsWithFilterResponse\x12/\n" +
 	"\x05items\x18\x01 \x03(\v2\x19.nebius.storage.v1.BucketR\x05items\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\x92\x06\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\x87\b\n" +
 	"\rBucketService\x12E\n" +
 	"\x03Get\x12#.nebius.storage.v1.GetBucketRequest\x1a\x19.nebius.storage.v1.Bucket\x12Q\n" +
 	"\tGetByName\x12).nebius.storage.v1.GetBucketByNameRequest\x1a\x19.nebius.storage.v1.Bucket\x12U\n" +
-	"\x04List\x12%.nebius.storage.v1.ListBucketsRequest\x1a&.nebius.storage.v1.ListBucketsResponse\x12s\n" +
-	"\x0eListWithFilter\x12/.nebius.storage.v1.ListBucketsWithFilterRequest\x1a0.nebius.storage.v1.ListBucketsWithFilterResponse\x12M\n" +
+	"\x04List\x12%.nebius.storage.v1.ListBucketsRequest\x1a&.nebius.storage.v1.ListBucketsResponse\x12i\n" +
+	"\x0eListAggregated\x12/.nebius.storage.v1.ListAggregatedBucketsRequest\x1a&.nebius.storage.v1.ListBucketsResponse\x12s\n" +
+	"\x0eListWithFilter\x12/.nebius.storage.v1.ListBucketsWithFilterRequest\x1a0.nebius.storage.v1.ListBucketsWithFilterResponse\x12\x87\x01\n" +
+	"\x18ListWithFilterAggregated\x129.nebius.storage.v1.ListBucketsWithFilterAggregatedRequest\x1a0.nebius.storage.v1.ListBucketsWithFilterResponse\x12M\n" +
 	"\x06Create\x12&.nebius.storage.v1.CreateBucketRequest\x1a\x1b.nebius.common.v1.Operation\x12M\n" +
 	"\x06Update\x12&.nebius.storage.v1.UpdateBucketRequest\x1a\x1b.nebius.common.v1.Operation\x12M\n" +
 	"\x06Delete\x12&.nebius.storage.v1.DeleteBucketRequest\x1a\x1b.nebius.common.v1.Operation\x12K\n" +
@@ -794,62 +987,69 @@ func file_nebius_storage_v1_bucket_service_proto_rawDescGZIP() []byte {
 	return file_nebius_storage_v1_bucket_service_proto_rawDescData
 }
 
-var file_nebius_storage_v1_bucket_service_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_nebius_storage_v1_bucket_service_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
 var file_nebius_storage_v1_bucket_service_proto_goTypes = []any{
-	(*GetBucketRequest)(nil),                     // 0: nebius.storage.v1.GetBucketRequest
-	(*GetBucketByNameRequest)(nil),               // 1: nebius.storage.v1.GetBucketByNameRequest
-	(*CreateBucketRequest)(nil),                  // 2: nebius.storage.v1.CreateBucketRequest
-	(*UpdateBucketRequest)(nil),                  // 3: nebius.storage.v1.UpdateBucketRequest
-	(*DeleteBucketRequest)(nil),                  // 4: nebius.storage.v1.DeleteBucketRequest
-	(*PurgeBucketRequest)(nil),                   // 5: nebius.storage.v1.PurgeBucketRequest
-	(*UndeleteBucketRequest)(nil),                // 6: nebius.storage.v1.UndeleteBucketRequest
-	(*ListBucketsRequest)(nil),                   // 7: nebius.storage.v1.ListBucketsRequest
-	(*ListBucketsResponse)(nil),                  // 8: nebius.storage.v1.ListBucketsResponse
-	(*ListBucketsWithFilterRequest)(nil),         // 9: nebius.storage.v1.ListBucketsWithFilterRequest
-	(*ListBucketsWithFilterResponse)(nil),        // 10: nebius.storage.v1.ListBucketsWithFilterResponse
-	(*ListBucketsWithFilterRequest_Filters)(nil), // 11: nebius.storage.v1.ListBucketsWithFilterRequest.Filters
-	(*v1.ResourceMetadata)(nil),                  // 12: nebius.common.v1.ResourceMetadata
-	(*BucketSpec)(nil),                           // 13: nebius.storage.v1.BucketSpec
-	(*timestamppb.Timestamp)(nil),                // 14: google.protobuf.Timestamp
-	(*durationpb.Duration)(nil),                  // 15: google.protobuf.Duration
-	(*Bucket)(nil),                               // 16: nebius.storage.v1.Bucket
-	(BucketStatus_BucketType)(0),                 // 17: nebius.storage.v1.BucketStatus.BucketType
-	(*v1.Operation)(nil),                         // 18: nebius.common.v1.Operation
+	(*GetBucketRequest)(nil),                       // 0: nebius.storage.v1.GetBucketRequest
+	(*GetBucketByNameRequest)(nil),                 // 1: nebius.storage.v1.GetBucketByNameRequest
+	(*CreateBucketRequest)(nil),                    // 2: nebius.storage.v1.CreateBucketRequest
+	(*UpdateBucketRequest)(nil),                    // 3: nebius.storage.v1.UpdateBucketRequest
+	(*DeleteBucketRequest)(nil),                    // 4: nebius.storage.v1.DeleteBucketRequest
+	(*PurgeBucketRequest)(nil),                     // 5: nebius.storage.v1.PurgeBucketRequest
+	(*UndeleteBucketRequest)(nil),                  // 6: nebius.storage.v1.UndeleteBucketRequest
+	(*ListBucketsRequest)(nil),                     // 7: nebius.storage.v1.ListBucketsRequest
+	(*ListAggregatedBucketsRequest)(nil),           // 8: nebius.storage.v1.ListAggregatedBucketsRequest
+	(*ListBucketsResponse)(nil),                    // 9: nebius.storage.v1.ListBucketsResponse
+	(*ListBucketsWithFilterRequest)(nil),           // 10: nebius.storage.v1.ListBucketsWithFilterRequest
+	(*ListBucketsWithFilterAggregatedRequest)(nil), // 11: nebius.storage.v1.ListBucketsWithFilterAggregatedRequest
+	(*ListBucketsWithFilterResponse)(nil),          // 12: nebius.storage.v1.ListBucketsWithFilterResponse
+	(*ListBucketsWithFilterRequest_Filters)(nil),   // 13: nebius.storage.v1.ListBucketsWithFilterRequest.Filters
+	(*v1.ResourceMetadata)(nil),                    // 14: nebius.common.v1.ResourceMetadata
+	(*BucketSpec)(nil),                             // 15: nebius.storage.v1.BucketSpec
+	(*timestamppb.Timestamp)(nil),                  // 16: google.protobuf.Timestamp
+	(*durationpb.Duration)(nil),                    // 17: google.protobuf.Duration
+	(*Bucket)(nil),                                 // 18: nebius.storage.v1.Bucket
+	(BucketStatus_BucketType)(0),                   // 19: nebius.storage.v1.BucketStatus.BucketType
+	(*v1.Operation)(nil),                           // 20: nebius.common.v1.Operation
 }
 var file_nebius_storage_v1_bucket_service_proto_depIdxs = []int32{
-	12, // 0: nebius.storage.v1.CreateBucketRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	13, // 1: nebius.storage.v1.CreateBucketRequest.spec:type_name -> nebius.storage.v1.BucketSpec
-	12, // 2: nebius.storage.v1.UpdateBucketRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	13, // 3: nebius.storage.v1.UpdateBucketRequest.spec:type_name -> nebius.storage.v1.BucketSpec
-	14, // 4: nebius.storage.v1.DeleteBucketRequest.purge_at:type_name -> google.protobuf.Timestamp
-	15, // 5: nebius.storage.v1.DeleteBucketRequest.ttl:type_name -> google.protobuf.Duration
-	16, // 6: nebius.storage.v1.ListBucketsResponse.items:type_name -> nebius.storage.v1.Bucket
-	11, // 7: nebius.storage.v1.ListBucketsWithFilterRequest.filters:type_name -> nebius.storage.v1.ListBucketsWithFilterRequest.Filters
-	16, // 8: nebius.storage.v1.ListBucketsWithFilterResponse.items:type_name -> nebius.storage.v1.Bucket
-	17, // 9: nebius.storage.v1.ListBucketsWithFilterRequest.Filters.bucket_type:type_name -> nebius.storage.v1.BucketStatus.BucketType
-	0,  // 10: nebius.storage.v1.BucketService.Get:input_type -> nebius.storage.v1.GetBucketRequest
-	1,  // 11: nebius.storage.v1.BucketService.GetByName:input_type -> nebius.storage.v1.GetBucketByNameRequest
-	7,  // 12: nebius.storage.v1.BucketService.List:input_type -> nebius.storage.v1.ListBucketsRequest
-	9,  // 13: nebius.storage.v1.BucketService.ListWithFilter:input_type -> nebius.storage.v1.ListBucketsWithFilterRequest
-	2,  // 14: nebius.storage.v1.BucketService.Create:input_type -> nebius.storage.v1.CreateBucketRequest
-	3,  // 15: nebius.storage.v1.BucketService.Update:input_type -> nebius.storage.v1.UpdateBucketRequest
-	4,  // 16: nebius.storage.v1.BucketService.Delete:input_type -> nebius.storage.v1.DeleteBucketRequest
-	5,  // 17: nebius.storage.v1.BucketService.Purge:input_type -> nebius.storage.v1.PurgeBucketRequest
-	6,  // 18: nebius.storage.v1.BucketService.Undelete:input_type -> nebius.storage.v1.UndeleteBucketRequest
-	16, // 19: nebius.storage.v1.BucketService.Get:output_type -> nebius.storage.v1.Bucket
-	16, // 20: nebius.storage.v1.BucketService.GetByName:output_type -> nebius.storage.v1.Bucket
-	8,  // 21: nebius.storage.v1.BucketService.List:output_type -> nebius.storage.v1.ListBucketsResponse
-	10, // 22: nebius.storage.v1.BucketService.ListWithFilter:output_type -> nebius.storage.v1.ListBucketsWithFilterResponse
-	18, // 23: nebius.storage.v1.BucketService.Create:output_type -> nebius.common.v1.Operation
-	18, // 24: nebius.storage.v1.BucketService.Update:output_type -> nebius.common.v1.Operation
-	18, // 25: nebius.storage.v1.BucketService.Delete:output_type -> nebius.common.v1.Operation
-	18, // 26: nebius.storage.v1.BucketService.Purge:output_type -> nebius.common.v1.Operation
-	18, // 27: nebius.storage.v1.BucketService.Undelete:output_type -> nebius.common.v1.Operation
-	19, // [19:28] is the sub-list for method output_type
-	10, // [10:19] is the sub-list for method input_type
-	10, // [10:10] is the sub-list for extension type_name
-	10, // [10:10] is the sub-list for extension extendee
-	0,  // [0:10] is the sub-list for field type_name
+	14, // 0: nebius.storage.v1.CreateBucketRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	15, // 1: nebius.storage.v1.CreateBucketRequest.spec:type_name -> nebius.storage.v1.BucketSpec
+	14, // 2: nebius.storage.v1.UpdateBucketRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	15, // 3: nebius.storage.v1.UpdateBucketRequest.spec:type_name -> nebius.storage.v1.BucketSpec
+	16, // 4: nebius.storage.v1.DeleteBucketRequest.purge_at:type_name -> google.protobuf.Timestamp
+	17, // 5: nebius.storage.v1.DeleteBucketRequest.ttl:type_name -> google.protobuf.Duration
+	18, // 6: nebius.storage.v1.ListBucketsResponse.items:type_name -> nebius.storage.v1.Bucket
+	13, // 7: nebius.storage.v1.ListBucketsWithFilterRequest.filters:type_name -> nebius.storage.v1.ListBucketsWithFilterRequest.Filters
+	13, // 8: nebius.storage.v1.ListBucketsWithFilterAggregatedRequest.filters:type_name -> nebius.storage.v1.ListBucketsWithFilterRequest.Filters
+	18, // 9: nebius.storage.v1.ListBucketsWithFilterResponse.items:type_name -> nebius.storage.v1.Bucket
+	19, // 10: nebius.storage.v1.ListBucketsWithFilterRequest.Filters.bucket_type:type_name -> nebius.storage.v1.BucketStatus.BucketType
+	0,  // 11: nebius.storage.v1.BucketService.Get:input_type -> nebius.storage.v1.GetBucketRequest
+	1,  // 12: nebius.storage.v1.BucketService.GetByName:input_type -> nebius.storage.v1.GetBucketByNameRequest
+	7,  // 13: nebius.storage.v1.BucketService.List:input_type -> nebius.storage.v1.ListBucketsRequest
+	8,  // 14: nebius.storage.v1.BucketService.ListAggregated:input_type -> nebius.storage.v1.ListAggregatedBucketsRequest
+	10, // 15: nebius.storage.v1.BucketService.ListWithFilter:input_type -> nebius.storage.v1.ListBucketsWithFilterRequest
+	11, // 16: nebius.storage.v1.BucketService.ListWithFilterAggregated:input_type -> nebius.storage.v1.ListBucketsWithFilterAggregatedRequest
+	2,  // 17: nebius.storage.v1.BucketService.Create:input_type -> nebius.storage.v1.CreateBucketRequest
+	3,  // 18: nebius.storage.v1.BucketService.Update:input_type -> nebius.storage.v1.UpdateBucketRequest
+	4,  // 19: nebius.storage.v1.BucketService.Delete:input_type -> nebius.storage.v1.DeleteBucketRequest
+	5,  // 20: nebius.storage.v1.BucketService.Purge:input_type -> nebius.storage.v1.PurgeBucketRequest
+	6,  // 21: nebius.storage.v1.BucketService.Undelete:input_type -> nebius.storage.v1.UndeleteBucketRequest
+	18, // 22: nebius.storage.v1.BucketService.Get:output_type -> nebius.storage.v1.Bucket
+	18, // 23: nebius.storage.v1.BucketService.GetByName:output_type -> nebius.storage.v1.Bucket
+	9,  // 24: nebius.storage.v1.BucketService.List:output_type -> nebius.storage.v1.ListBucketsResponse
+	9,  // 25: nebius.storage.v1.BucketService.ListAggregated:output_type -> nebius.storage.v1.ListBucketsResponse
+	12, // 26: nebius.storage.v1.BucketService.ListWithFilter:output_type -> nebius.storage.v1.ListBucketsWithFilterResponse
+	12, // 27: nebius.storage.v1.BucketService.ListWithFilterAggregated:output_type -> nebius.storage.v1.ListBucketsWithFilterResponse
+	20, // 28: nebius.storage.v1.BucketService.Create:output_type -> nebius.common.v1.Operation
+	20, // 29: nebius.storage.v1.BucketService.Update:output_type -> nebius.common.v1.Operation
+	20, // 30: nebius.storage.v1.BucketService.Delete:output_type -> nebius.common.v1.Operation
+	20, // 31: nebius.storage.v1.BucketService.Purge:output_type -> nebius.common.v1.Operation
+	20, // 32: nebius.storage.v1.BucketService.Undelete:output_type -> nebius.common.v1.Operation
+	22, // [22:33] is the sub-list for method output_type
+	11, // [11:22] is the sub-list for method input_type
+	11, // [11:11] is the sub-list for extension type_name
+	11, // [11:11] is the sub-list for extension extendee
+	0,  // [0:11] is the sub-list for field type_name
 }
 
 func init() { file_nebius_storage_v1_bucket_service_proto_init() }
@@ -868,7 +1068,7 @@ func file_nebius_storage_v1_bucket_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nebius_storage_v1_bucket_service_proto_rawDesc), len(file_nebius_storage_v1_bucket_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   12,
+			NumMessages:   14,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

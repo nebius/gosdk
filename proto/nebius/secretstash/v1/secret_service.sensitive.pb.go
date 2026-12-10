@@ -105,6 +105,9 @@ func (w *wrapperUpdateSecretRequest) ProtoReflect() protoreflect.Message {
 // func (x *ListSecretsRequest) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListSecretsRequest) LogValue() slog.Value // is not generated as no sensitive fields found
 
+// func (x *ListAggregatedSecretsRequest) Sanitize()            // is not generated as no sensitive fields found
+// func (x *ListAggregatedSecretsRequest) LogValue() slog.Value // is not generated as no sensitive fields found
+
 // Sanitize mutates [ListSecretsResponse] to remove/mask all sensitive values.
 // Sensitive fields are marked with [(nebius.sensitive) = true].
 func (x *ListSecretsResponse) Sanitize() {

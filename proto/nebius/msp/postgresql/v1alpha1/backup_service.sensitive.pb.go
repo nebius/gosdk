@@ -8,6 +8,9 @@ package v1alpha1
 // func (x *ListBackupsRequest) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListBackupsRequest) LogValue() slog.Value // is not generated as no sensitive fields found
 
+// func (x *ListAggregatedBackupsRequest) Sanitize()            // is not generated as no sensitive fields found
+// func (x *ListAggregatedBackupsRequest) LogValue() slog.Value // is not generated as no sensitive fields found
+
 // func (x *ListBackupsByClusterRequest) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListBackupsByClusterRequest) LogValue() slog.Value // is not generated as no sensitive fields found
 

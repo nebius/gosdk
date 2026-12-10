@@ -14,6 +14,9 @@ package v1
 // func (x *ListNVLInstanceGroupsRequest) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListNVLInstanceGroupsRequest) LogValue() slog.Value // is not generated as no sensitive fields found
 
+// func (x *ListAggregatedNVLInstanceGroupsRequest) Sanitize()            // is not generated as no sensitive fields found
+// func (x *ListAggregatedNVLInstanceGroupsRequest) LogValue() slog.Value // is not generated as no sensitive fields found
+
 // func (x *ListNVLInstanceGroupsResponse) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListNVLInstanceGroupsResponse) LogValue() slog.Value // is not generated as no sensitive fields found
 

@@ -31,6 +31,7 @@ type RegistryService interface {
 	GetByName(context.Context, *v11.GetByNameRequest, ...grpc.CallOption) (*v1.Registry, error)
 	List(context.Context, *v1.ListRegistriesRequest, ...grpc.CallOption) (*v1.ListRegistriesResponse, error)
 	Filter(context.Context, *v1.ListRegistriesRequest, ...grpc.CallOption) iter.Seq2[*v1.Registry, error]
+	ListAggregated(context.Context, *v1.ListAggregatedRegistriesRequest, ...grpc.CallOption) (*v1.ListRegistriesResponse, error)
 	Create(context.Context, *v1.CreateRegistryRequest, ...grpc.CallOption) (operations.Operation, error)
 	Update(context.Context, *v1.UpdateRegistryRequest, ...grpc.CallOption) (operations.Operation, error)
 	Delete(context.Context, *v1.DeleteRegistryRequest, ...grpc.CallOption) (operations.Operation, error)
@@ -144,6 +145,35 @@ func (s registryService) Filter(ctx context.Context, request *v1.ListRegistriesR
 			req.PageToken = res.GetNextPageToken()
 		}
 	}
+}
+
+func (s registryService) ListAggregated(ctx context.Context, request *v1.ListAggregatedRegistriesRequest, opts ...grpc.CallOption) (
+	*v1.ListRegistriesResponse,
+	error,
+) {
+	if request.GetParentId() == "" {
+		if parentID := s.sdk.ParentID(); parentID != "" {
+			if check_nid.IsNIDAllowedForAutoFill(parentID, []string{"project"}) {
+				request.ParentId = parentID
+			}
+		}
+		if request.GetParentId() == "" {
+			if tenantID := s.sdk.TenantID(); tenantID != "" {
+				if check_nid.IsNIDAllowedForAutoFill(tenantID, []string{"project"}) {
+					request.ParentId = tenantID
+				}
+			}
+		}
+	}
+	address, err := s.sdk.Resolve(ctx, RegistryServiceID)
+	if err != nil {
+		return nil, err
+	}
+	con, err := s.sdk.Dial(ctx, address)
+	if err != nil {
+		return nil, err
+	}
+	return v1.NewRegistryServiceClient(con).ListAggregated(ctx, request, opts...)
 }
 
 func (s registryService) Create(ctx context.Context, request *v1.CreateRegistryRequest, opts ...grpc.CallOption) (

@@ -17,6 +17,9 @@ import (
 // func (x *ListJobsRequest) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListJobsRequest) LogValue() slog.Value // is not generated as no sensitive fields found
 
+// func (x *ListAggregatedJobsRequest) Sanitize()            // is not generated as no sensitive fields found
+// func (x *ListAggregatedJobsRequest) LogValue() slog.Value // is not generated as no sensitive fields found
+
 // Sanitize mutates [CreateJobRequest] to remove/mask all sensitive values.
 // Sensitive fields are marked with [(nebius.sensitive) = true].
 func (x *CreateJobRequest) Sanitize() {

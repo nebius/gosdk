@@ -23,6 +23,7 @@ const (
 	ClusterService_Get_FullMethodName                      = "/nebius.mk8s.v1.ClusterService/Get"
 	ClusterService_GetByName_FullMethodName                = "/nebius.mk8s.v1.ClusterService/GetByName"
 	ClusterService_List_FullMethodName                     = "/nebius.mk8s.v1.ClusterService/List"
+	ClusterService_ListAggregated_FullMethodName           = "/nebius.mk8s.v1.ClusterService/ListAggregated"
 	ClusterService_Create_FullMethodName                   = "/nebius.mk8s.v1.ClusterService/Create"
 	ClusterService_Update_FullMethodName                   = "/nebius.mk8s.v1.ClusterService/Update"
 	ClusterService_Delete_FullMethodName                   = "/nebius.mk8s.v1.ClusterService/Delete"
@@ -40,6 +41,8 @@ type ClusterServiceClient interface {
 	GetByName(ctx context.Context, in *v1.GetByNameRequest, opts ...grpc.CallOption) (*Cluster, error)
 	// Lists all mk8s clusters within the specified parent.
 	List(ctx context.Context, in *ListClustersRequest, opts ...grpc.CallOption) (*ListClustersResponse, error)
+	// Lists all mk8s clusters within the specified parent across available regions.
+	ListAggregated(ctx context.Context, in *ListAggregatedClustersRequest, opts ...grpc.CallOption) (*ListClustersResponse, error)
 	// Creates a new mk8s cluster.
 	Create(ctx context.Context, in *CreateClusterRequest, opts ...grpc.CallOption) (*v1.Operation, error)
 	// Modifies an existing mk8s cluster.
@@ -82,6 +85,15 @@ func (c *clusterServiceClient) GetByName(ctx context.Context, in *v1.GetByNameRe
 func (c *clusterServiceClient) List(ctx context.Context, in *ListClustersRequest, opts ...grpc.CallOption) (*ListClustersResponse, error) {
 	out := new(ListClustersResponse)
 	err := c.cc.Invoke(ctx, ClusterService_List_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *clusterServiceClient) ListAggregated(ctx context.Context, in *ListAggregatedClustersRequest, opts ...grpc.CallOption) (*ListClustersResponse, error) {
+	out := new(ListClustersResponse)
+	err := c.cc.Invoke(ctx, ClusterService_ListAggregated_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -143,6 +155,8 @@ type ClusterServiceServer interface {
 	GetByName(context.Context, *v1.GetByNameRequest) (*Cluster, error)
 	// Lists all mk8s clusters within the specified parent.
 	List(context.Context, *ListClustersRequest) (*ListClustersResponse, error)
+	// Lists all mk8s clusters within the specified parent across available regions.
+	ListAggregated(context.Context, *ListAggregatedClustersRequest) (*ListClustersResponse, error)
 	// Creates a new mk8s cluster.
 	Create(context.Context, *CreateClusterRequest) (*v1.Operation, error)
 	// Modifies an existing mk8s cluster.
@@ -168,6 +182,9 @@ func (UnimplementedClusterServiceServer) GetByName(context.Context, *v1.GetByNam
 }
 func (UnimplementedClusterServiceServer) List(context.Context, *ListClustersRequest) (*ListClustersResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedClusterServiceServer) ListAggregated(context.Context, *ListAggregatedClustersRequest) (*ListClustersResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListAggregated not implemented")
 }
 func (UnimplementedClusterServiceServer) Create(context.Context, *CreateClusterRequest) (*v1.Operation, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Create not implemented")
@@ -246,6 +263,24 @@ func _ClusterService_List_Handler(srv interface{}, ctx context.Context, dec func
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(ClusterServiceServer).List(ctx, req.(*ListClustersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ClusterService_ListAggregated_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAggregatedClustersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ClusterServiceServer).ListAggregated(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ClusterService_ListAggregated_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ClusterServiceServer).ListAggregated(ctx, req.(*ListAggregatedClustersRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -358,6 +393,10 @@ var ClusterService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "List",
 			Handler:    _ClusterService_List_Handler,
+		},
+		{
+			MethodName: "ListAggregated",
+			Handler:    _ClusterService_ListAggregated_Handler,
 		},
 		{
 			MethodName: "Create",

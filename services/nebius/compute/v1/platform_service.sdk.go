@@ -28,6 +28,7 @@ type PlatformService interface {
 	GetByName(context.Context, *v1.GetByNameRequest, ...grpc.CallOption) (*v11.Platform, error)
 	List(context.Context, *v11.ListPlatformsRequest, ...grpc.CallOption) (*v11.ListPlatformsResponse, error)
 	Filter(context.Context, *v11.ListPlatformsRequest, ...grpc.CallOption) iter.Seq2[*v11.Platform, error]
+	ListAggregated(context.Context, *v11.ListAggregatedPlatformsRequest, ...grpc.CallOption) (*v11.ListPlatformsResponse, error)
 }
 
 type platformService struct {
@@ -121,4 +122,33 @@ func (s platformService) Filter(ctx context.Context, request *v11.ListPlatformsR
 			req.PageToken = res.GetNextPageToken()
 		}
 	}
+}
+
+func (s platformService) ListAggregated(ctx context.Context, request *v11.ListAggregatedPlatformsRequest, opts ...grpc.CallOption) (
+	*v11.ListPlatformsResponse,
+	error,
+) {
+	if request.GetParentId() == "" {
+		if parentID := s.sdk.ParentID(); parentID != "" {
+			if check_nid.IsNIDAllowedForAutoFill(parentID, []string{"project"}) {
+				request.ParentId = parentID
+			}
+		}
+		if request.GetParentId() == "" {
+			if tenantID := s.sdk.TenantID(); tenantID != "" {
+				if check_nid.IsNIDAllowedForAutoFill(tenantID, []string{"project"}) {
+					request.ParentId = tenantID
+				}
+			}
+		}
+	}
+	address, err := s.sdk.Resolve(ctx, PlatformServiceID)
+	if err != nil {
+		return nil, err
+	}
+	con, err := s.sdk.Dial(ctx, address)
+	if err != nil {
+		return nil, err
+	}
+	return v11.NewPlatformServiceClient(con).ListAggregated(ctx, request, opts...)
 }

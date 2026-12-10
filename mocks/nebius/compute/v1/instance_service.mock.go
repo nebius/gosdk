@@ -395,6 +395,50 @@ func (c *MockInstanceServiceListCall) DoAndReturn(f func(context.Context, *v10.L
 	return c
 }
 
+// ListAggregated mocks base method.
+func (m *MockInstanceService) ListAggregated(arg0 context.Context, arg1 *v10.ListAggregatedInstancesRequest, arg2 ...grpc.CallOption) (*v10.ListInstancesResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{arg0, arg1}
+	for _, a := range arg2 {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "ListAggregated", varargs...)
+	ret0, _ := ret[0].(*v10.ListInstancesResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListAggregated indicates an expected call of ListAggregated.
+func (mr *MockInstanceServiceMockRecorder) ListAggregated(arg0, arg1 any, arg2 ...any) *MockInstanceServiceListAggregatedCall {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{arg0, arg1}, arg2...)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListAggregated", reflect.TypeOf((*MockInstanceService)(nil).ListAggregated), varargs...)
+	return &MockInstanceServiceListAggregatedCall{Call: call}
+}
+
+// MockInstanceServiceListAggregatedCall wrap *gomock.Call
+type MockInstanceServiceListAggregatedCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockInstanceServiceListAggregatedCall) Return(arg0 *v10.ListInstancesResponse, arg1 error) *MockInstanceServiceListAggregatedCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockInstanceServiceListAggregatedCall) Do(f func(context.Context, *v10.ListAggregatedInstancesRequest, ...grpc.CallOption) (*v10.ListInstancesResponse, error)) *MockInstanceServiceListAggregatedCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockInstanceServiceListAggregatedCall) DoAndReturn(f func(context.Context, *v10.ListAggregatedInstancesRequest, ...grpc.CallOption) (*v10.ListInstancesResponse, error)) *MockInstanceServiceListAggregatedCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
 // ListInstancesByNVLInstanceGroup mocks base method.
 func (m *MockInstanceService) ListInstancesByNVLInstanceGroup(arg0 context.Context, arg1 *v10.ListInstancesByNVLInstanceGroupRequest, arg2 ...grpc.CallOption) (*v10.ListInstancesResponse, error) {
 	m.ctrl.T.Helper()

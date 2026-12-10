@@ -140,6 +140,9 @@ type ListDevlabsRequest struct {
 	// The next_page_token from the previous response. Use an empty string for the first page.
 	// Keep parent_id unchanged when you request the next page.
 	PageToken string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// Region in which to list Devlabs, such as `eu-north1` or `us-central1`.
+	// If omitted, the project's region is used.
+	Region string `protobuf:"bytes,4,opt,name=region,proto3" json:"region,omitempty"`
 	// Filters results by exact, case-sensitive metadata.name equality. For example: metadata.name = "training".
 	// The name is a JSON string. Escape double quotes and backslashes with a backslash. Other expressions are invalid.
 	// Results can contain multiple resources with the same name.
@@ -200,7 +203,90 @@ func (x *ListDevlabsRequest) GetPageToken() string {
 	return ""
 }
 
+func (x *ListDevlabsRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
 func (x *ListDevlabsRequest) GetFilter() string {
+	if x != nil {
+		return x.Filter
+	}
+	return ""
+}
+
+// A request to list Devlabs across a project's available regions.
+type ListAggregatedDevlabsRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The ID of the project that contains the Devlabs.
+	ParentId string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	// The maximum number of Devlabs to return.
+	PageSize int64 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// The next_page_token from the previous response. Use an empty string for the first page.
+	PageToken string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// Filters results by exact, case-sensitive metadata.name equality. For example: metadata.name = "training".
+	// The name is a JSON string. Escape double quotes and backslashes with a backslash. Other expressions are invalid.
+	// Results can contain multiple resources with the same name.
+	// Keep the filter unchanged across pages.
+	Filter        string `protobuf:"bytes,4,opt,name=filter,proto3" json:"filter,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListAggregatedDevlabsRequest) Reset() {
+	*x = ListAggregatedDevlabsRequest{}
+	mi := &file_nebius_ai_v1_devlab_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAggregatedDevlabsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAggregatedDevlabsRequest) ProtoMessage() {}
+
+func (x *ListAggregatedDevlabsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_ai_v1_devlab_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAggregatedDevlabsRequest.ProtoReflect.Descriptor instead.
+func (*ListAggregatedDevlabsRequest) Descriptor() ([]byte, []int) {
+	return file_nebius_ai_v1_devlab_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *ListAggregatedDevlabsRequest) GetParentId() string {
+	if x != nil {
+		return x.ParentId
+	}
+	return ""
+}
+
+func (x *ListAggregatedDevlabsRequest) GetPageSize() int64 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListAggregatedDevlabsRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
+func (x *ListAggregatedDevlabsRequest) GetFilter() string {
 	if x != nil {
 		return x.Filter
 	}
@@ -222,7 +308,7 @@ type CreateDevlabRequest struct {
 
 func (x *CreateDevlabRequest) Reset() {
 	*x = CreateDevlabRequest{}
-	mi := &file_nebius_ai_v1_devlab_service_proto_msgTypes[2]
+	mi := &file_nebius_ai_v1_devlab_service_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -234,7 +320,7 @@ func (x *CreateDevlabRequest) String() string {
 func (*CreateDevlabRequest) ProtoMessage() {}
 
 func (x *CreateDevlabRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_ai_v1_devlab_service_proto_msgTypes[2]
+	mi := &file_nebius_ai_v1_devlab_service_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -247,7 +333,7 @@ func (x *CreateDevlabRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateDevlabRequest.ProtoReflect.Descriptor instead.
 func (*CreateDevlabRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_ai_v1_devlab_service_proto_rawDescGZIP(), []int{2}
+	return file_nebius_ai_v1_devlab_service_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *CreateDevlabRequest) GetMetadata() *v1.ResourceMetadata {
@@ -282,7 +368,7 @@ type DeleteDevlabRequest struct {
 
 func (x *DeleteDevlabRequest) Reset() {
 	*x = DeleteDevlabRequest{}
-	mi := &file_nebius_ai_v1_devlab_service_proto_msgTypes[3]
+	mi := &file_nebius_ai_v1_devlab_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -294,7 +380,7 @@ func (x *DeleteDevlabRequest) String() string {
 func (*DeleteDevlabRequest) ProtoMessage() {}
 
 func (x *DeleteDevlabRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_ai_v1_devlab_service_proto_msgTypes[3]
+	mi := &file_nebius_ai_v1_devlab_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -307,7 +393,7 @@ func (x *DeleteDevlabRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteDevlabRequest.ProtoReflect.Descriptor instead.
 func (*DeleteDevlabRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_ai_v1_devlab_service_proto_rawDescGZIP(), []int{3}
+	return file_nebius_ai_v1_devlab_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *DeleteDevlabRequest) GetId() string {
@@ -328,7 +414,7 @@ type RestartDevlabRequest struct {
 
 func (x *RestartDevlabRequest) Reset() {
 	*x = RestartDevlabRequest{}
-	mi := &file_nebius_ai_v1_devlab_service_proto_msgTypes[4]
+	mi := &file_nebius_ai_v1_devlab_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -340,7 +426,7 @@ func (x *RestartDevlabRequest) String() string {
 func (*RestartDevlabRequest) ProtoMessage() {}
 
 func (x *RestartDevlabRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_ai_v1_devlab_service_proto_msgTypes[4]
+	mi := &file_nebius_ai_v1_devlab_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -353,7 +439,7 @@ func (x *RestartDevlabRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestartDevlabRequest.ProtoReflect.Descriptor instead.
 func (*RestartDevlabRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_ai_v1_devlab_service_proto_rawDescGZIP(), []int{4}
+	return file_nebius_ai_v1_devlab_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *RestartDevlabRequest) GetId() string {
@@ -374,7 +460,7 @@ type StopDevlabRequest struct {
 
 func (x *StopDevlabRequest) Reset() {
 	*x = StopDevlabRequest{}
-	mi := &file_nebius_ai_v1_devlab_service_proto_msgTypes[5]
+	mi := &file_nebius_ai_v1_devlab_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -386,7 +472,7 @@ func (x *StopDevlabRequest) String() string {
 func (*StopDevlabRequest) ProtoMessage() {}
 
 func (x *StopDevlabRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_ai_v1_devlab_service_proto_msgTypes[5]
+	mi := &file_nebius_ai_v1_devlab_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -399,7 +485,7 @@ func (x *StopDevlabRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StopDevlabRequest.ProtoReflect.Descriptor instead.
 func (*StopDevlabRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_ai_v1_devlab_service_proto_rawDescGZIP(), []int{5}
+	return file_nebius_ai_v1_devlab_service_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *StopDevlabRequest) GetId() string {
@@ -422,7 +508,7 @@ type ListDevlabsResponse struct {
 
 func (x *ListDevlabsResponse) Reset() {
 	*x = ListDevlabsResponse{}
-	mi := &file_nebius_ai_v1_devlab_service_proto_msgTypes[6]
+	mi := &file_nebius_ai_v1_devlab_service_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -434,7 +520,7 @@ func (x *ListDevlabsResponse) String() string {
 func (*ListDevlabsResponse) ProtoMessage() {}
 
 func (x *ListDevlabsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_ai_v1_devlab_service_proto_msgTypes[6]
+	mi := &file_nebius_ai_v1_devlab_service_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -447,7 +533,7 @@ func (x *ListDevlabsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDevlabsResponse.ProtoReflect.Descriptor instead.
 func (*ListDevlabsResponse) Descriptor() ([]byte, []int) {
-	return file_nebius_ai_v1_devlab_service_proto_rawDescGZIP(), []int{6}
+	return file_nebius_ai_v1_devlab_service_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ListDevlabsResponse) GetItems() []*Devlab {
@@ -476,14 +562,22 @@ const file_nebius_ai_v1_devlab_service_proto_rawDesc = "" +
 	"\x04View\x12\x14\n" +
 	"\x10VIEW_UNSPECIFIED\x10\x00\x12\n" +
 	"\n" +
-	"\x06SECRET\x10\x01\"\x99\x01\n" +
+	"\x06SECRET\x10\x01\"\xb1\x01\n" +
 	"\x12ListDevlabsRequest\x12/\n" +
 	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
 	"\aprojectR\bparentId\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
 	"\n" +
 	"page_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n" +
-	"\x06filter\x18\x05 \x01(\tR\x06filter\"\xb4\x04\n" +
+	"\x06region\x18\x04 \x01(\tR\x06region\x12\x16\n" +
+	"\x06filter\x18\x05 \x01(\tR\x06filter\"\xa3\x01\n" +
+	"\x1cListAggregatedDevlabsRequest\x12/\n" +
+	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
+	"\aprojectR\bparentId\x12\x1b\n" +
+	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n" +
+	"\x06filter\x18\x04 \x01(\tR\x06filter\"\xb4\x04\n" +
 	"\x13CreateDevlabRequest\x12R\n" +
 	"\bmetadata\x18\x01 \x01(\v2\".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\aprojectR\bmetadata\x124\n" +
 	"\x04spec\x18\x02 \x01(\v2\x18.nebius.ai.v1.DevlabSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12\x17\n" +
@@ -501,13 +595,14 @@ const file_nebius_ai_v1_devlab_service_proto_rawDesc = "" +
 	"\x06devlabR\x02id\"i\n" +
 	"\x13ListDevlabsResponse\x12*\n" +
 	"\x05items\x18\x01 \x03(\v2\x14.nebius.ai.v1.DevlabR\x05items\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xd1\x05\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xb2\x06\n" +
 	"\rDevlabService\x12;\n" +
 	"\x03Get\x12\x1e.nebius.ai.v1.GetDevlabRequest\x1a\x14.nebius.ai.v1.Devlab\x12\x82\x02\n" +
 	"\tGetByName\x12\".nebius.common.v1.GetByNameRequest\x1a\x14.nebius.ai.v1.Devlab\"\xba\x01\xd2J\xb3\x01\n" +
 	"\n" +
 	"2027-02-01\x12\xa4\x01Use List with filter = 'metadata.name = \"name\"'. In the CLI, use list --filter. Matching is exact and case-sensitive; duplicate names can return multiple resources.\x88\x02\x01\x12K\n" +
-	"\x04List\x12 .nebius.ai.v1.ListDevlabsRequest\x1a!.nebius.ai.v1.ListDevlabsResponse\x12H\n" +
+	"\x04List\x12 .nebius.ai.v1.ListDevlabsRequest\x1a!.nebius.ai.v1.ListDevlabsResponse\x12_\n" +
+	"\x0eListAggregated\x12*.nebius.ai.v1.ListAggregatedDevlabsRequest\x1a!.nebius.ai.v1.ListDevlabsResponse\x12H\n" +
 	"\x06Create\x12!.nebius.ai.v1.CreateDevlabRequest\x1a\x1b.nebius.common.v1.Operation\x12H\n" +
 	"\x06Delete\x12!.nebius.ai.v1.DeleteDevlabRequest\x1a\x1b.nebius.common.v1.Operation\x12J\n" +
 	"\aRestart\x12\".nebius.ai.v1.RestartDevlabRequest\x1a\x1b.nebius.common.v1.Operation\x12D\n" +
@@ -527,43 +622,46 @@ func file_nebius_ai_v1_devlab_service_proto_rawDescGZIP() []byte {
 }
 
 var file_nebius_ai_v1_devlab_service_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_nebius_ai_v1_devlab_service_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_nebius_ai_v1_devlab_service_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_nebius_ai_v1_devlab_service_proto_goTypes = []any{
-	(GetDevlabRequest_View)(0),   // 0: nebius.ai.v1.GetDevlabRequest.View
-	(*GetDevlabRequest)(nil),     // 1: nebius.ai.v1.GetDevlabRequest
-	(*ListDevlabsRequest)(nil),   // 2: nebius.ai.v1.ListDevlabsRequest
-	(*CreateDevlabRequest)(nil),  // 3: nebius.ai.v1.CreateDevlabRequest
-	(*DeleteDevlabRequest)(nil),  // 4: nebius.ai.v1.DeleteDevlabRequest
-	(*RestartDevlabRequest)(nil), // 5: nebius.ai.v1.RestartDevlabRequest
-	(*StopDevlabRequest)(nil),    // 6: nebius.ai.v1.StopDevlabRequest
-	(*ListDevlabsResponse)(nil),  // 7: nebius.ai.v1.ListDevlabsResponse
-	(*v1.ResourceMetadata)(nil),  // 8: nebius.common.v1.ResourceMetadata
-	(*DevlabSpec)(nil),           // 9: nebius.ai.v1.DevlabSpec
-	(*Devlab)(nil),               // 10: nebius.ai.v1.Devlab
-	(*v1.GetByNameRequest)(nil),  // 11: nebius.common.v1.GetByNameRequest
-	(*v1.Operation)(nil),         // 12: nebius.common.v1.Operation
+	(GetDevlabRequest_View)(0),           // 0: nebius.ai.v1.GetDevlabRequest.View
+	(*GetDevlabRequest)(nil),             // 1: nebius.ai.v1.GetDevlabRequest
+	(*ListDevlabsRequest)(nil),           // 2: nebius.ai.v1.ListDevlabsRequest
+	(*ListAggregatedDevlabsRequest)(nil), // 3: nebius.ai.v1.ListAggregatedDevlabsRequest
+	(*CreateDevlabRequest)(nil),          // 4: nebius.ai.v1.CreateDevlabRequest
+	(*DeleteDevlabRequest)(nil),          // 5: nebius.ai.v1.DeleteDevlabRequest
+	(*RestartDevlabRequest)(nil),         // 6: nebius.ai.v1.RestartDevlabRequest
+	(*StopDevlabRequest)(nil),            // 7: nebius.ai.v1.StopDevlabRequest
+	(*ListDevlabsResponse)(nil),          // 8: nebius.ai.v1.ListDevlabsResponse
+	(*v1.ResourceMetadata)(nil),          // 9: nebius.common.v1.ResourceMetadata
+	(*DevlabSpec)(nil),                   // 10: nebius.ai.v1.DevlabSpec
+	(*Devlab)(nil),                       // 11: nebius.ai.v1.Devlab
+	(*v1.GetByNameRequest)(nil),          // 12: nebius.common.v1.GetByNameRequest
+	(*v1.Operation)(nil),                 // 13: nebius.common.v1.Operation
 }
 var file_nebius_ai_v1_devlab_service_proto_depIdxs = []int32{
 	0,  // 0: nebius.ai.v1.GetDevlabRequest.view:type_name -> nebius.ai.v1.GetDevlabRequest.View
-	8,  // 1: nebius.ai.v1.CreateDevlabRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	9,  // 2: nebius.ai.v1.CreateDevlabRequest.spec:type_name -> nebius.ai.v1.DevlabSpec
-	10, // 3: nebius.ai.v1.ListDevlabsResponse.items:type_name -> nebius.ai.v1.Devlab
+	9,  // 1: nebius.ai.v1.CreateDevlabRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	10, // 2: nebius.ai.v1.CreateDevlabRequest.spec:type_name -> nebius.ai.v1.DevlabSpec
+	11, // 3: nebius.ai.v1.ListDevlabsResponse.items:type_name -> nebius.ai.v1.Devlab
 	1,  // 4: nebius.ai.v1.DevlabService.Get:input_type -> nebius.ai.v1.GetDevlabRequest
-	11, // 5: nebius.ai.v1.DevlabService.GetByName:input_type -> nebius.common.v1.GetByNameRequest
+	12, // 5: nebius.ai.v1.DevlabService.GetByName:input_type -> nebius.common.v1.GetByNameRequest
 	2,  // 6: nebius.ai.v1.DevlabService.List:input_type -> nebius.ai.v1.ListDevlabsRequest
-	3,  // 7: nebius.ai.v1.DevlabService.Create:input_type -> nebius.ai.v1.CreateDevlabRequest
-	4,  // 8: nebius.ai.v1.DevlabService.Delete:input_type -> nebius.ai.v1.DeleteDevlabRequest
-	5,  // 9: nebius.ai.v1.DevlabService.Restart:input_type -> nebius.ai.v1.RestartDevlabRequest
-	6,  // 10: nebius.ai.v1.DevlabService.Stop:input_type -> nebius.ai.v1.StopDevlabRequest
-	10, // 11: nebius.ai.v1.DevlabService.Get:output_type -> nebius.ai.v1.Devlab
-	10, // 12: nebius.ai.v1.DevlabService.GetByName:output_type -> nebius.ai.v1.Devlab
-	7,  // 13: nebius.ai.v1.DevlabService.List:output_type -> nebius.ai.v1.ListDevlabsResponse
-	12, // 14: nebius.ai.v1.DevlabService.Create:output_type -> nebius.common.v1.Operation
-	12, // 15: nebius.ai.v1.DevlabService.Delete:output_type -> nebius.common.v1.Operation
-	12, // 16: nebius.ai.v1.DevlabService.Restart:output_type -> nebius.common.v1.Operation
-	12, // 17: nebius.ai.v1.DevlabService.Stop:output_type -> nebius.common.v1.Operation
-	11, // [11:18] is the sub-list for method output_type
-	4,  // [4:11] is the sub-list for method input_type
+	3,  // 7: nebius.ai.v1.DevlabService.ListAggregated:input_type -> nebius.ai.v1.ListAggregatedDevlabsRequest
+	4,  // 8: nebius.ai.v1.DevlabService.Create:input_type -> nebius.ai.v1.CreateDevlabRequest
+	5,  // 9: nebius.ai.v1.DevlabService.Delete:input_type -> nebius.ai.v1.DeleteDevlabRequest
+	6,  // 10: nebius.ai.v1.DevlabService.Restart:input_type -> nebius.ai.v1.RestartDevlabRequest
+	7,  // 11: nebius.ai.v1.DevlabService.Stop:input_type -> nebius.ai.v1.StopDevlabRequest
+	11, // 12: nebius.ai.v1.DevlabService.Get:output_type -> nebius.ai.v1.Devlab
+	11, // 13: nebius.ai.v1.DevlabService.GetByName:output_type -> nebius.ai.v1.Devlab
+	8,  // 14: nebius.ai.v1.DevlabService.List:output_type -> nebius.ai.v1.ListDevlabsResponse
+	8,  // 15: nebius.ai.v1.DevlabService.ListAggregated:output_type -> nebius.ai.v1.ListDevlabsResponse
+	13, // 16: nebius.ai.v1.DevlabService.Create:output_type -> nebius.common.v1.Operation
+	13, // 17: nebius.ai.v1.DevlabService.Delete:output_type -> nebius.common.v1.Operation
+	13, // 18: nebius.ai.v1.DevlabService.Restart:output_type -> nebius.common.v1.Operation
+	13, // 19: nebius.ai.v1.DevlabService.Stop:output_type -> nebius.common.v1.Operation
+	12, // [12:20] is the sub-list for method output_type
+	4,  // [4:12] is the sub-list for method input_type
 	4,  // [4:4] is the sub-list for extension type_name
 	4,  // [4:4] is the sub-list for extension extendee
 	0,  // [0:4] is the sub-list for field type_name
@@ -581,7 +679,7 @@ func file_nebius_ai_v1_devlab_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nebius_ai_v1_devlab_service_proto_rawDesc), len(file_nebius_ai_v1_devlab_service_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   7,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -70,9 +70,12 @@ func (x *GetDiskSnapshotRequest) GetId() string {
 type ListDiskSnapshotsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Identifier of the parent resource
-	ParentId      string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
-	PageSize      int64  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	PageToken     string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	ParentId  string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	PageSize  int64  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// Region in which to list resources, such as `eu-north1` or `us-central1`.
+	// If omitted, the default resource region is used.
+	Region        string `protobuf:"bytes,4,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -128,6 +131,74 @@ func (x *ListDiskSnapshotsRequest) GetPageToken() string {
 	return ""
 }
 
+func (x *ListDiskSnapshotsRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+type ListAggregatedDiskSnapshotsRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Identifier of the parent resource
+	ParentId      string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	PageSize      int64  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken     string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListAggregatedDiskSnapshotsRequest) Reset() {
+	*x = ListAggregatedDiskSnapshotsRequest{}
+	mi := &file_nebius_compute_v1_disk_snapshot_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAggregatedDiskSnapshotsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAggregatedDiskSnapshotsRequest) ProtoMessage() {}
+
+func (x *ListAggregatedDiskSnapshotsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_compute_v1_disk_snapshot_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAggregatedDiskSnapshotsRequest.ProtoReflect.Descriptor instead.
+func (*ListAggregatedDiskSnapshotsRequest) Descriptor() ([]byte, []int) {
+	return file_nebius_compute_v1_disk_snapshot_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *ListAggregatedDiskSnapshotsRequest) GetParentId() string {
+	if x != nil {
+		return x.ParentId
+	}
+	return ""
+}
+
+func (x *ListAggregatedDiskSnapshotsRequest) GetPageSize() int64 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListAggregatedDiskSnapshotsRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
 type ListDiskSnapshotsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Items         []*DiskSnapshot        `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
@@ -138,7 +209,7 @@ type ListDiskSnapshotsResponse struct {
 
 func (x *ListDiskSnapshotsResponse) Reset() {
 	*x = ListDiskSnapshotsResponse{}
-	mi := &file_nebius_compute_v1_disk_snapshot_service_proto_msgTypes[2]
+	mi := &file_nebius_compute_v1_disk_snapshot_service_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -150,7 +221,7 @@ func (x *ListDiskSnapshotsResponse) String() string {
 func (*ListDiskSnapshotsResponse) ProtoMessage() {}
 
 func (x *ListDiskSnapshotsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_disk_snapshot_service_proto_msgTypes[2]
+	mi := &file_nebius_compute_v1_disk_snapshot_service_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -163,7 +234,7 @@ func (x *ListDiskSnapshotsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDiskSnapshotsResponse.ProtoReflect.Descriptor instead.
 func (*ListDiskSnapshotsResponse) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_disk_snapshot_service_proto_rawDescGZIP(), []int{2}
+	return file_nebius_compute_v1_disk_snapshot_service_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *ListDiskSnapshotsResponse) GetItems() []*DiskSnapshot {
@@ -192,7 +263,7 @@ type ListDiskSnapshotsByDiskRequest struct {
 
 func (x *ListDiskSnapshotsByDiskRequest) Reset() {
 	*x = ListDiskSnapshotsByDiskRequest{}
-	mi := &file_nebius_compute_v1_disk_snapshot_service_proto_msgTypes[3]
+	mi := &file_nebius_compute_v1_disk_snapshot_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -204,7 +275,7 @@ func (x *ListDiskSnapshotsByDiskRequest) String() string {
 func (*ListDiskSnapshotsByDiskRequest) ProtoMessage() {}
 
 func (x *ListDiskSnapshotsByDiskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_disk_snapshot_service_proto_msgTypes[3]
+	mi := &file_nebius_compute_v1_disk_snapshot_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -217,7 +288,7 @@ func (x *ListDiskSnapshotsByDiskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDiskSnapshotsByDiskRequest.ProtoReflect.Descriptor instead.
 func (*ListDiskSnapshotsByDiskRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_disk_snapshot_service_proto_rawDescGZIP(), []int{3}
+	return file_nebius_compute_v1_disk_snapshot_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *ListDiskSnapshotsByDiskRequest) GetDiskId() string {
@@ -251,7 +322,7 @@ type ListDiskSnapshotsByDiskResponse struct {
 
 func (x *ListDiskSnapshotsByDiskResponse) Reset() {
 	*x = ListDiskSnapshotsByDiskResponse{}
-	mi := &file_nebius_compute_v1_disk_snapshot_service_proto_msgTypes[4]
+	mi := &file_nebius_compute_v1_disk_snapshot_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -263,7 +334,7 @@ func (x *ListDiskSnapshotsByDiskResponse) String() string {
 func (*ListDiskSnapshotsByDiskResponse) ProtoMessage() {}
 
 func (x *ListDiskSnapshotsByDiskResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_disk_snapshot_service_proto_msgTypes[4]
+	mi := &file_nebius_compute_v1_disk_snapshot_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -276,7 +347,7 @@ func (x *ListDiskSnapshotsByDiskResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDiskSnapshotsByDiskResponse.ProtoReflect.Descriptor instead.
 func (*ListDiskSnapshotsByDiskResponse) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_disk_snapshot_service_proto_rawDescGZIP(), []int{4}
+	return file_nebius_compute_v1_disk_snapshot_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *ListDiskSnapshotsByDiskResponse) GetItems() []*DiskSnapshot {
@@ -303,7 +374,7 @@ type CreateDiskSnapshotRequest struct {
 
 func (x *CreateDiskSnapshotRequest) Reset() {
 	*x = CreateDiskSnapshotRequest{}
-	mi := &file_nebius_compute_v1_disk_snapshot_service_proto_msgTypes[5]
+	mi := &file_nebius_compute_v1_disk_snapshot_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -315,7 +386,7 @@ func (x *CreateDiskSnapshotRequest) String() string {
 func (*CreateDiskSnapshotRequest) ProtoMessage() {}
 
 func (x *CreateDiskSnapshotRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_disk_snapshot_service_proto_msgTypes[5]
+	mi := &file_nebius_compute_v1_disk_snapshot_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -328,7 +399,7 @@ func (x *CreateDiskSnapshotRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateDiskSnapshotRequest.ProtoReflect.Descriptor instead.
 func (*CreateDiskSnapshotRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_disk_snapshot_service_proto_rawDescGZIP(), []int{5}
+	return file_nebius_compute_v1_disk_snapshot_service_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *CreateDiskSnapshotRequest) GetMetadata() *v1.ResourceMetadata {
@@ -355,7 +426,7 @@ type UpdateDiskSnapshotRequest struct {
 
 func (x *UpdateDiskSnapshotRequest) Reset() {
 	*x = UpdateDiskSnapshotRequest{}
-	mi := &file_nebius_compute_v1_disk_snapshot_service_proto_msgTypes[6]
+	mi := &file_nebius_compute_v1_disk_snapshot_service_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -367,7 +438,7 @@ func (x *UpdateDiskSnapshotRequest) String() string {
 func (*UpdateDiskSnapshotRequest) ProtoMessage() {}
 
 func (x *UpdateDiskSnapshotRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_disk_snapshot_service_proto_msgTypes[6]
+	mi := &file_nebius_compute_v1_disk_snapshot_service_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -380,7 +451,7 @@ func (x *UpdateDiskSnapshotRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateDiskSnapshotRequest.ProtoReflect.Descriptor instead.
 func (*UpdateDiskSnapshotRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_disk_snapshot_service_proto_rawDescGZIP(), []int{6}
+	return file_nebius_compute_v1_disk_snapshot_service_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *UpdateDiskSnapshotRequest) GetMetadata() *v1.ResourceMetadata {
@@ -406,7 +477,7 @@ type DeleteDiskSnapshotRequest struct {
 
 func (x *DeleteDiskSnapshotRequest) Reset() {
 	*x = DeleteDiskSnapshotRequest{}
-	mi := &file_nebius_compute_v1_disk_snapshot_service_proto_msgTypes[7]
+	mi := &file_nebius_compute_v1_disk_snapshot_service_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -418,7 +489,7 @@ func (x *DeleteDiskSnapshotRequest) String() string {
 func (*DeleteDiskSnapshotRequest) ProtoMessage() {}
 
 func (x *DeleteDiskSnapshotRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_disk_snapshot_service_proto_msgTypes[7]
+	mi := &file_nebius_compute_v1_disk_snapshot_service_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -431,7 +502,7 @@ func (x *DeleteDiskSnapshotRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteDiskSnapshotRequest.ProtoReflect.Descriptor instead.
 func (*DeleteDiskSnapshotRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_disk_snapshot_service_proto_rawDescGZIP(), []int{7}
+	return file_nebius_compute_v1_disk_snapshot_service_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *DeleteDiskSnapshotRequest) GetId() string {
@@ -448,8 +519,16 @@ const file_nebius_compute_v1_disk_snapshot_service_proto_rawDesc = "" +
 	"-nebius/compute/v1/disk_snapshot_service.proto\x12\x11nebius.compute.v1\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a%nebius/compute/v1/disk_snapshot.proto\"B\n" +
 	"\x16GetDiskSnapshotRequest\x12(\n" +
 	"\x02id\x18\x01 \x01(\tB\x18\xe2J\x15\n" +
-	"\x13computedisksnapshotR\x02id\"\x89\x01\n" +
+	"\x13computedisksnapshotR\x02id\"\xa1\x01\n" +
 	"\x18ListDiskSnapshotsRequest\x121\n" +
+	"\tparent_id\x18\x01 \x01(\tB\x14\xe2J\x11\n" +
+	"\x06tenant\n" +
+	"\aprojectR\bparentId\x12\x1b\n" +
+	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n" +
+	"\x06region\x18\x04 \x01(\tR\x06region\"\x93\x01\n" +
+	"\"ListAggregatedDiskSnapshotsRequest\x121\n" +
 	"\tparent_id\x18\x01 \x01(\tB\x14\xe2J\x11\n" +
 	"\x06tenant\n" +
 	"\aprojectR\bparentId\x12\x1b\n" +
@@ -476,11 +555,12 @@ const file_nebius_compute_v1_disk_snapshot_service_proto_rawDesc = "" +
 	"\x04spec\x18\x02 \x01(\v2#.nebius.compute.v1.DiskSnapshotSpecR\x04spec\"E\n" +
 	"\x19DeleteDiskSnapshotRequest\x12(\n" +
 	"\x02id\x18\x01 \x01(\tB\x18\xe2J\x15\n" +
-	"\x13computedisksnapshotR\x02id2\x9d\x05\n" +
+	"\x13computedisksnapshotR\x02id2\x94\x06\n" +
 	"\x13DiskSnapshotService\x12Q\n" +
 	"\x03Get\x12).nebius.compute.v1.GetDiskSnapshotRequest\x1a\x1f.nebius.compute.v1.DiskSnapshot\x12P\n" +
 	"\tGetByName\x12\".nebius.common.v1.GetByNameRequest\x1a\x1f.nebius.compute.v1.DiskSnapshot\x12a\n" +
-	"\x04List\x12+.nebius.compute.v1.ListDiskSnapshotsRequest\x1a,.nebius.compute.v1.ListDiskSnapshotsResponse\x12s\n" +
+	"\x04List\x12+.nebius.compute.v1.ListDiskSnapshotsRequest\x1a,.nebius.compute.v1.ListDiskSnapshotsResponse\x12u\n" +
+	"\x0eListAggregated\x125.nebius.compute.v1.ListAggregatedDiskSnapshotsRequest\x1a,.nebius.compute.v1.ListDiskSnapshotsResponse\x12s\n" +
 	"\n" +
 	"ListByDisk\x121.nebius.compute.v1.ListDiskSnapshotsByDiskRequest\x1a2.nebius.compute.v1.ListDiskSnapshotsByDiskResponse\x12S\n" +
 	"\x06Create\x12,.nebius.compute.v1.CreateDiskSnapshotRequest\x1a\x1b.nebius.common.v1.Operation\x12S\n" +
@@ -501,45 +581,48 @@ func file_nebius_compute_v1_disk_snapshot_service_proto_rawDescGZIP() []byte {
 	return file_nebius_compute_v1_disk_snapshot_service_proto_rawDescData
 }
 
-var file_nebius_compute_v1_disk_snapshot_service_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_nebius_compute_v1_disk_snapshot_service_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_nebius_compute_v1_disk_snapshot_service_proto_goTypes = []any{
-	(*GetDiskSnapshotRequest)(nil),          // 0: nebius.compute.v1.GetDiskSnapshotRequest
-	(*ListDiskSnapshotsRequest)(nil),        // 1: nebius.compute.v1.ListDiskSnapshotsRequest
-	(*ListDiskSnapshotsResponse)(nil),       // 2: nebius.compute.v1.ListDiskSnapshotsResponse
-	(*ListDiskSnapshotsByDiskRequest)(nil),  // 3: nebius.compute.v1.ListDiskSnapshotsByDiskRequest
-	(*ListDiskSnapshotsByDiskResponse)(nil), // 4: nebius.compute.v1.ListDiskSnapshotsByDiskResponse
-	(*CreateDiskSnapshotRequest)(nil),       // 5: nebius.compute.v1.CreateDiskSnapshotRequest
-	(*UpdateDiskSnapshotRequest)(nil),       // 6: nebius.compute.v1.UpdateDiskSnapshotRequest
-	(*DeleteDiskSnapshotRequest)(nil),       // 7: nebius.compute.v1.DeleteDiskSnapshotRequest
-	(*DiskSnapshot)(nil),                    // 8: nebius.compute.v1.DiskSnapshot
-	(*v1.ResourceMetadata)(nil),             // 9: nebius.common.v1.ResourceMetadata
-	(*DiskSnapshotSpec)(nil),                // 10: nebius.compute.v1.DiskSnapshotSpec
-	(*v1.GetByNameRequest)(nil),             // 11: nebius.common.v1.GetByNameRequest
-	(*v1.Operation)(nil),                    // 12: nebius.common.v1.Operation
+	(*GetDiskSnapshotRequest)(nil),             // 0: nebius.compute.v1.GetDiskSnapshotRequest
+	(*ListDiskSnapshotsRequest)(nil),           // 1: nebius.compute.v1.ListDiskSnapshotsRequest
+	(*ListAggregatedDiskSnapshotsRequest)(nil), // 2: nebius.compute.v1.ListAggregatedDiskSnapshotsRequest
+	(*ListDiskSnapshotsResponse)(nil),          // 3: nebius.compute.v1.ListDiskSnapshotsResponse
+	(*ListDiskSnapshotsByDiskRequest)(nil),     // 4: nebius.compute.v1.ListDiskSnapshotsByDiskRequest
+	(*ListDiskSnapshotsByDiskResponse)(nil),    // 5: nebius.compute.v1.ListDiskSnapshotsByDiskResponse
+	(*CreateDiskSnapshotRequest)(nil),          // 6: nebius.compute.v1.CreateDiskSnapshotRequest
+	(*UpdateDiskSnapshotRequest)(nil),          // 7: nebius.compute.v1.UpdateDiskSnapshotRequest
+	(*DeleteDiskSnapshotRequest)(nil),          // 8: nebius.compute.v1.DeleteDiskSnapshotRequest
+	(*DiskSnapshot)(nil),                       // 9: nebius.compute.v1.DiskSnapshot
+	(*v1.ResourceMetadata)(nil),                // 10: nebius.common.v1.ResourceMetadata
+	(*DiskSnapshotSpec)(nil),                   // 11: nebius.compute.v1.DiskSnapshotSpec
+	(*v1.GetByNameRequest)(nil),                // 12: nebius.common.v1.GetByNameRequest
+	(*v1.Operation)(nil),                       // 13: nebius.common.v1.Operation
 }
 var file_nebius_compute_v1_disk_snapshot_service_proto_depIdxs = []int32{
-	8,  // 0: nebius.compute.v1.ListDiskSnapshotsResponse.items:type_name -> nebius.compute.v1.DiskSnapshot
-	8,  // 1: nebius.compute.v1.ListDiskSnapshotsByDiskResponse.items:type_name -> nebius.compute.v1.DiskSnapshot
-	9,  // 2: nebius.compute.v1.CreateDiskSnapshotRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	10, // 3: nebius.compute.v1.CreateDiskSnapshotRequest.spec:type_name -> nebius.compute.v1.DiskSnapshotSpec
-	9,  // 4: nebius.compute.v1.UpdateDiskSnapshotRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	10, // 5: nebius.compute.v1.UpdateDiskSnapshotRequest.spec:type_name -> nebius.compute.v1.DiskSnapshotSpec
+	9,  // 0: nebius.compute.v1.ListDiskSnapshotsResponse.items:type_name -> nebius.compute.v1.DiskSnapshot
+	9,  // 1: nebius.compute.v1.ListDiskSnapshotsByDiskResponse.items:type_name -> nebius.compute.v1.DiskSnapshot
+	10, // 2: nebius.compute.v1.CreateDiskSnapshotRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	11, // 3: nebius.compute.v1.CreateDiskSnapshotRequest.spec:type_name -> nebius.compute.v1.DiskSnapshotSpec
+	10, // 4: nebius.compute.v1.UpdateDiskSnapshotRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	11, // 5: nebius.compute.v1.UpdateDiskSnapshotRequest.spec:type_name -> nebius.compute.v1.DiskSnapshotSpec
 	0,  // 6: nebius.compute.v1.DiskSnapshotService.Get:input_type -> nebius.compute.v1.GetDiskSnapshotRequest
-	11, // 7: nebius.compute.v1.DiskSnapshotService.GetByName:input_type -> nebius.common.v1.GetByNameRequest
+	12, // 7: nebius.compute.v1.DiskSnapshotService.GetByName:input_type -> nebius.common.v1.GetByNameRequest
 	1,  // 8: nebius.compute.v1.DiskSnapshotService.List:input_type -> nebius.compute.v1.ListDiskSnapshotsRequest
-	3,  // 9: nebius.compute.v1.DiskSnapshotService.ListByDisk:input_type -> nebius.compute.v1.ListDiskSnapshotsByDiskRequest
-	5,  // 10: nebius.compute.v1.DiskSnapshotService.Create:input_type -> nebius.compute.v1.CreateDiskSnapshotRequest
-	6,  // 11: nebius.compute.v1.DiskSnapshotService.Update:input_type -> nebius.compute.v1.UpdateDiskSnapshotRequest
-	7,  // 12: nebius.compute.v1.DiskSnapshotService.Delete:input_type -> nebius.compute.v1.DeleteDiskSnapshotRequest
-	8,  // 13: nebius.compute.v1.DiskSnapshotService.Get:output_type -> nebius.compute.v1.DiskSnapshot
-	8,  // 14: nebius.compute.v1.DiskSnapshotService.GetByName:output_type -> nebius.compute.v1.DiskSnapshot
-	2,  // 15: nebius.compute.v1.DiskSnapshotService.List:output_type -> nebius.compute.v1.ListDiskSnapshotsResponse
-	4,  // 16: nebius.compute.v1.DiskSnapshotService.ListByDisk:output_type -> nebius.compute.v1.ListDiskSnapshotsByDiskResponse
-	12, // 17: nebius.compute.v1.DiskSnapshotService.Create:output_type -> nebius.common.v1.Operation
-	12, // 18: nebius.compute.v1.DiskSnapshotService.Update:output_type -> nebius.common.v1.Operation
-	12, // 19: nebius.compute.v1.DiskSnapshotService.Delete:output_type -> nebius.common.v1.Operation
-	13, // [13:20] is the sub-list for method output_type
-	6,  // [6:13] is the sub-list for method input_type
+	2,  // 9: nebius.compute.v1.DiskSnapshotService.ListAggregated:input_type -> nebius.compute.v1.ListAggregatedDiskSnapshotsRequest
+	4,  // 10: nebius.compute.v1.DiskSnapshotService.ListByDisk:input_type -> nebius.compute.v1.ListDiskSnapshotsByDiskRequest
+	6,  // 11: nebius.compute.v1.DiskSnapshotService.Create:input_type -> nebius.compute.v1.CreateDiskSnapshotRequest
+	7,  // 12: nebius.compute.v1.DiskSnapshotService.Update:input_type -> nebius.compute.v1.UpdateDiskSnapshotRequest
+	8,  // 13: nebius.compute.v1.DiskSnapshotService.Delete:input_type -> nebius.compute.v1.DeleteDiskSnapshotRequest
+	9,  // 14: nebius.compute.v1.DiskSnapshotService.Get:output_type -> nebius.compute.v1.DiskSnapshot
+	9,  // 15: nebius.compute.v1.DiskSnapshotService.GetByName:output_type -> nebius.compute.v1.DiskSnapshot
+	3,  // 16: nebius.compute.v1.DiskSnapshotService.List:output_type -> nebius.compute.v1.ListDiskSnapshotsResponse
+	3,  // 17: nebius.compute.v1.DiskSnapshotService.ListAggregated:output_type -> nebius.compute.v1.ListDiskSnapshotsResponse
+	5,  // 18: nebius.compute.v1.DiskSnapshotService.ListByDisk:output_type -> nebius.compute.v1.ListDiskSnapshotsByDiskResponse
+	13, // 19: nebius.compute.v1.DiskSnapshotService.Create:output_type -> nebius.common.v1.Operation
+	13, // 20: nebius.compute.v1.DiskSnapshotService.Update:output_type -> nebius.common.v1.Operation
+	13, // 21: nebius.compute.v1.DiskSnapshotService.Delete:output_type -> nebius.common.v1.Operation
+	14, // [14:22] is the sub-list for method output_type
+	6,  // [6:14] is the sub-list for method input_type
 	6,  // [6:6] is the sub-list for extension type_name
 	6,  // [6:6] is the sub-list for extension extendee
 	0,  // [0:6] is the sub-list for field type_name
@@ -557,7 +640,7 @@ func file_nebius_compute_v1_disk_snapshot_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nebius_compute_v1_disk_snapshot_service_proto_rawDesc), len(file_nebius_compute_v1_disk_snapshot_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   8,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

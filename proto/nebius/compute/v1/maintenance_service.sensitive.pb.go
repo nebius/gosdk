@@ -8,5 +8,8 @@ package v1
 // func (x *ListMaintenanceEventsRequest) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListMaintenanceEventsRequest) LogValue() slog.Value // is not generated as no sensitive fields found
 
+// func (x *ListActiveAggregatedMaintenanceEventsRequest) Sanitize()            // is not generated as no sensitive fields found
+// func (x *ListActiveAggregatedMaintenanceEventsRequest) LogValue() slog.Value // is not generated as no sensitive fields found
+
 // func (x *ListMaintenanceEventsResponse) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListMaintenanceEventsResponse) LogValue() slog.Value // is not generated as no sensitive fields found

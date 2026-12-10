@@ -8,6 +8,9 @@ package v1
 // func (x *ListFilesystemsRequest) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListFilesystemsRequest) LogValue() slog.Value // is not generated as no sensitive fields found
 
+// func (x *ListAggregatedFilesystemsRequest) Sanitize()            // is not generated as no sensitive fields found
+// func (x *ListAggregatedFilesystemsRequest) LogValue() slog.Value // is not generated as no sensitive fields found
+
 // func (x *CreateFilesystemRequest) Sanitize()            // is not generated as no sensitive fields found
 // func (x *CreateFilesystemRequest) LogValue() slog.Value // is not generated as no sensitive fields found
 

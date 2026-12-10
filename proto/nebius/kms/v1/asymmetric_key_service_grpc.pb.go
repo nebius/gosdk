@@ -28,6 +28,7 @@ const (
 	AsymmetricKeyService_Get_FullMethodName                        = "/nebius.kms.v1.AsymmetricKeyService/Get"
 	AsymmetricKeyService_GetByName_FullMethodName                  = "/nebius.kms.v1.AsymmetricKeyService/GetByName"
 	AsymmetricKeyService_List_FullMethodName                       = "/nebius.kms.v1.AsymmetricKeyService/List"
+	AsymmetricKeyService_ListAggregated_FullMethodName             = "/nebius.kms.v1.AsymmetricKeyService/ListAggregated"
 	AsymmetricKeyService_Delete_FullMethodName                     = "/nebius.kms.v1.AsymmetricKeyService/Delete"
 	AsymmetricKeyService_UpdateDeletionDelay_FullMethodName        = "/nebius.kms.v1.AsymmetricKeyService/UpdateDeletionDelay"
 	AsymmetricKeyService_Undelete_FullMethodName                   = "/nebius.kms.v1.AsymmetricKeyService/Undelete"
@@ -58,6 +59,8 @@ type AsymmetricKeyServiceClient interface {
 	GetByName(ctx context.Context, in *GetAsymmetricKeyByNameRequest, opts ...grpc.CallOption) (*AsymmetricKey, error)
 	// Lists asymmetric KMS keys within the specified parent.
 	List(ctx context.Context, in *ListAsymmetricKeysRequest, opts ...grpc.CallOption) (*ListAsymmetricKeysResponse, error)
+	// Lists asymmetric KMS keys within the specified parent across available regions.
+	ListAggregated(ctx context.Context, in *ListAggregatedAsymmetricKeysRequest, opts ...grpc.CallOption) (*ListAsymmetricKeysResponse, error)
 	// Schedules an asymmetric KMS key for deletion.
 	// If an imported key has never held material, KMS deletes it immediately and permanently.
 	Delete(ctx context.Context, in *DeleteAsymmetricKeyRequest, opts ...grpc.CallOption) (*v1.Operation, error)
@@ -147,6 +150,15 @@ func (c *asymmetricKeyServiceClient) List(ctx context.Context, in *ListAsymmetri
 	return out, nil
 }
 
+func (c *asymmetricKeyServiceClient) ListAggregated(ctx context.Context, in *ListAggregatedAsymmetricKeysRequest, opts ...grpc.CallOption) (*ListAsymmetricKeysResponse, error) {
+	out := new(ListAsymmetricKeysResponse)
+	err := c.cc.Invoke(ctx, AsymmetricKeyService_ListAggregated_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *asymmetricKeyServiceClient) Delete(ctx context.Context, in *DeleteAsymmetricKeyRequest, opts ...grpc.CallOption) (*v1.Operation, error) {
 	out := new(v1.Operation)
 	err := c.cc.Invoke(ctx, AsymmetricKeyService_Delete_FullMethodName, in, out, opts...)
@@ -199,6 +211,8 @@ type AsymmetricKeyServiceServer interface {
 	GetByName(context.Context, *GetAsymmetricKeyByNameRequest) (*AsymmetricKey, error)
 	// Lists asymmetric KMS keys within the specified parent.
 	List(context.Context, *ListAsymmetricKeysRequest) (*ListAsymmetricKeysResponse, error)
+	// Lists asymmetric KMS keys within the specified parent across available regions.
+	ListAggregated(context.Context, *ListAggregatedAsymmetricKeysRequest) (*ListAsymmetricKeysResponse, error)
 	// Schedules an asymmetric KMS key for deletion.
 	// If an imported key has never held material, KMS deletes it immediately and permanently.
 	Delete(context.Context, *DeleteAsymmetricKeyRequest) (*v1.Operation, error)
@@ -235,6 +249,9 @@ func (UnimplementedAsymmetricKeyServiceServer) GetByName(context.Context, *GetAs
 }
 func (UnimplementedAsymmetricKeyServiceServer) List(context.Context, *ListAsymmetricKeysRequest) (*ListAsymmetricKeysResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedAsymmetricKeyServiceServer) ListAggregated(context.Context, *ListAggregatedAsymmetricKeysRequest) (*ListAsymmetricKeysResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListAggregated not implemented")
 }
 func (UnimplementedAsymmetricKeyServiceServer) Delete(context.Context, *DeleteAsymmetricKeyRequest) (*v1.Operation, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Delete not implemented")
@@ -401,6 +418,24 @@ func _AsymmetricKeyService_List_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AsymmetricKeyService_ListAggregated_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAggregatedAsymmetricKeysRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AsymmetricKeyServiceServer).ListAggregated(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AsymmetricKeyService_ListAggregated_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AsymmetricKeyServiceServer).ListAggregated(ctx, req.(*ListAggregatedAsymmetricKeysRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _AsymmetricKeyService_Delete_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(DeleteAsymmetricKeyRequest)
 	if err := dec(in); err != nil {
@@ -493,6 +528,10 @@ var AsymmetricKeyService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "List",
 			Handler:    _AsymmetricKeyService_List_Handler,
+		},
+		{
+			MethodName: "ListAggregated",
+			Handler:    _AsymmetricKeyService_ListAggregated_Handler,
 		},
 		{
 			MethodName: "Delete",

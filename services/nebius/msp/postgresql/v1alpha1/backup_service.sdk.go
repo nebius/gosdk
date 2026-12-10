@@ -29,6 +29,7 @@ type BackupService interface {
 	Get(context.Context, *v1alpha1.GetBackupRequest, ...grpc.CallOption) (*v1alpha1.Backup, error)
 	List(context.Context, *v1alpha1.ListBackupsRequest, ...grpc.CallOption) (*v1alpha1.ListBackupsResponse, error)
 	Filter(context.Context, *v1alpha1.ListBackupsRequest, ...grpc.CallOption) iter.Seq2[*v1alpha1.Backup, error]
+	ListAggregated(context.Context, *v1alpha1.ListAggregatedBackupsRequest, ...grpc.CallOption) (*v1alpha1.ListBackupsResponse, error)
 	ListByCluster(context.Context, *v1alpha1.ListBackupsByClusterRequest, ...grpc.CallOption) (*v1alpha1.ListBackupsResponse, error)
 	Create(context.Context, *v1alpha1.CreateBackupRequest, ...grpc.CallOption) (*alphaops.Operation, error)
 	Delete(context.Context, *v1alpha1.DeleteBackupRequest, ...grpc.CallOption) (*alphaops.Operation, error)
@@ -113,6 +114,35 @@ func (s backupService) Filter(ctx context.Context, request *v1alpha1.ListBackups
 			req.PageToken = res.GetNextPageToken()
 		}
 	}
+}
+
+func (s backupService) ListAggregated(ctx context.Context, request *v1alpha1.ListAggregatedBackupsRequest, opts ...grpc.CallOption) (
+	*v1alpha1.ListBackupsResponse,
+	error,
+) {
+	if request.GetParentId() == "" {
+		if parentID := s.sdk.ParentID(); parentID != "" {
+			if check_nid.IsNIDAllowedForAutoFill(parentID, []string{"project"}) {
+				request.ParentId = parentID
+			}
+		}
+		if request.GetParentId() == "" {
+			if tenantID := s.sdk.TenantID(); tenantID != "" {
+				if check_nid.IsNIDAllowedForAutoFill(tenantID, []string{"project"}) {
+					request.ParentId = tenantID
+				}
+			}
+		}
+	}
+	address, err := s.sdk.Resolve(ctx, BackupServiceID)
+	if err != nil {
+		return nil, err
+	}
+	con, err := s.sdk.Dial(ctx, address)
+	if err != nil {
+		return nil, err
+	}
+	return v1alpha1.NewBackupServiceClient(con).ListAggregated(ctx, request, opts...)
 }
 
 func (s backupService) ListByCluster(ctx context.Context, request *v1alpha1.ListBackupsByClusterRequest, opts ...grpc.CallOption) (

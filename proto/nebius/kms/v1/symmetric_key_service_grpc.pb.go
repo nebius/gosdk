@@ -29,6 +29,7 @@ const (
 	SymmetricKeyService_Get_FullMethodName                        = "/nebius.kms.v1.SymmetricKeyService/Get"
 	SymmetricKeyService_GetByName_FullMethodName                  = "/nebius.kms.v1.SymmetricKeyService/GetByName"
 	SymmetricKeyService_List_FullMethodName                       = "/nebius.kms.v1.SymmetricKeyService/List"
+	SymmetricKeyService_ListAggregated_FullMethodName             = "/nebius.kms.v1.SymmetricKeyService/ListAggregated"
 	SymmetricKeyService_Delete_FullMethodName                     = "/nebius.kms.v1.SymmetricKeyService/Delete"
 	SymmetricKeyService_UpdateDeletionDelay_FullMethodName        = "/nebius.kms.v1.SymmetricKeyService/UpdateDeletionDelay"
 	SymmetricKeyService_Undelete_FullMethodName                   = "/nebius.kms.v1.SymmetricKeyService/Undelete"
@@ -63,6 +64,8 @@ type SymmetricKeyServiceClient interface {
 	GetByName(ctx context.Context, in *GetSymmetricKeyByNameRequest, opts ...grpc.CallOption) (*SymmetricKey, error)
 	// Lists symmetric KMS keys within the specified parent.
 	List(ctx context.Context, in *ListSymmetricKeysRequest, opts ...grpc.CallOption) (*ListSymmetricKeysResponse, error)
+	// Lists symmetric KMS keys within the specified parent across available regions.
+	ListAggregated(ctx context.Context, in *ListAggregatedSymmetricKeysRequest, opts ...grpc.CallOption) (*ListSymmetricKeysResponse, error)
 	// Schedules a symmetric KMS key for deletion.
 	// If an imported key has never held material, KMS deletes it immediately and permanently.
 	Delete(ctx context.Context, in *DeleteSymmetricKeyRequest, opts ...grpc.CallOption) (*v1.Operation, error)
@@ -161,6 +164,15 @@ func (c *symmetricKeyServiceClient) List(ctx context.Context, in *ListSymmetricK
 	return out, nil
 }
 
+func (c *symmetricKeyServiceClient) ListAggregated(ctx context.Context, in *ListAggregatedSymmetricKeysRequest, opts ...grpc.CallOption) (*ListSymmetricKeysResponse, error) {
+	out := new(ListSymmetricKeysResponse)
+	err := c.cc.Invoke(ctx, SymmetricKeyService_ListAggregated_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *symmetricKeyServiceClient) Delete(ctx context.Context, in *DeleteSymmetricKeyRequest, opts ...grpc.CallOption) (*v1.Operation, error) {
 	out := new(v1.Operation)
 	err := c.cc.Invoke(ctx, SymmetricKeyService_Delete_FullMethodName, in, out, opts...)
@@ -217,6 +229,8 @@ type SymmetricKeyServiceServer interface {
 	GetByName(context.Context, *GetSymmetricKeyByNameRequest) (*SymmetricKey, error)
 	// Lists symmetric KMS keys within the specified parent.
 	List(context.Context, *ListSymmetricKeysRequest) (*ListSymmetricKeysResponse, error)
+	// Lists symmetric KMS keys within the specified parent across available regions.
+	ListAggregated(context.Context, *ListAggregatedSymmetricKeysRequest) (*ListSymmetricKeysResponse, error)
 	// Schedules a symmetric KMS key for deletion.
 	// If an imported key has never held material, KMS deletes it immediately and permanently.
 	Delete(context.Context, *DeleteSymmetricKeyRequest) (*v1.Operation, error)
@@ -256,6 +270,9 @@ func (UnimplementedSymmetricKeyServiceServer) GetByName(context.Context, *GetSym
 }
 func (UnimplementedSymmetricKeyServiceServer) List(context.Context, *ListSymmetricKeysRequest) (*ListSymmetricKeysResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedSymmetricKeyServiceServer) ListAggregated(context.Context, *ListAggregatedSymmetricKeysRequest) (*ListSymmetricKeysResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListAggregated not implemented")
 }
 func (UnimplementedSymmetricKeyServiceServer) Delete(context.Context, *DeleteSymmetricKeyRequest) (*v1.Operation, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Delete not implemented")
@@ -440,6 +457,24 @@ func _SymmetricKeyService_List_Handler(srv interface{}, ctx context.Context, dec
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SymmetricKeyService_ListAggregated_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAggregatedSymmetricKeysRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SymmetricKeyServiceServer).ListAggregated(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SymmetricKeyService_ListAggregated_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SymmetricKeyServiceServer).ListAggregated(ctx, req.(*ListAggregatedSymmetricKeysRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SymmetricKeyService_Delete_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(DeleteSymmetricKeyRequest)
 	if err := dec(in); err != nil {
@@ -536,6 +571,10 @@ var SymmetricKeyService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "List",
 			Handler:    _SymmetricKeyService_List_Handler,
+		},
+		{
+			MethodName: "ListAggregated",
+			Handler:    _SymmetricKeyService_ListAggregated_Handler,
 		},
 		{
 			MethodName: "Delete",

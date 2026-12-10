@@ -24,6 +24,7 @@ const (
 	InstanceService_GetByName_FullMethodName                       = "/nebius.compute.v1.InstanceService/GetByName"
 	InstanceService_BatchGet_FullMethodName                        = "/nebius.compute.v1.InstanceService/BatchGet"
 	InstanceService_List_FullMethodName                            = "/nebius.compute.v1.InstanceService/List"
+	InstanceService_ListAggregated_FullMethodName                  = "/nebius.compute.v1.InstanceService/ListAggregated"
 	InstanceService_ListInstancesByNVLInstanceGroup_FullMethodName = "/nebius.compute.v1.InstanceService/ListInstancesByNVLInstanceGroup"
 	InstanceService_Create_FullMethodName                          = "/nebius.compute.v1.InstanceService/Create"
 	InstanceService_Update_FullMethodName                          = "/nebius.compute.v1.InstanceService/Update"
@@ -46,6 +47,8 @@ type InstanceServiceClient interface {
 	BatchGet(ctx context.Context, in *BatchGetRequest, opts ...grpc.CallOption) (*BatchGetResponse, error)
 	// Lists all VM instances within the specified parent.
 	List(ctx context.Context, in *ListInstancesRequest, opts ...grpc.CallOption) (*ListInstancesResponse, error)
+	// Lists all VM instances within the specified parent across available regions.
+	ListAggregated(ctx context.Context, in *ListAggregatedInstancesRequest, opts ...grpc.CallOption) (*ListInstancesResponse, error)
 	// Lists all VM instances that belong to the specified NVL instance group.
 	ListInstancesByNVLInstanceGroup(ctx context.Context, in *ListInstancesByNVLInstanceGroupRequest, opts ...grpc.CallOption) (*ListInstancesResponse, error)
 	// Creates a new VM instance based on the provided specification.
@@ -102,6 +105,15 @@ func (c *instanceServiceClient) BatchGet(ctx context.Context, in *BatchGetReques
 func (c *instanceServiceClient) List(ctx context.Context, in *ListInstancesRequest, opts ...grpc.CallOption) (*ListInstancesResponse, error) {
 	out := new(ListInstancesResponse)
 	err := c.cc.Invoke(ctx, InstanceService_List_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *instanceServiceClient) ListAggregated(ctx context.Context, in *ListAggregatedInstancesRequest, opts ...grpc.CallOption) (*ListInstancesResponse, error) {
+	out := new(ListInstancesResponse)
+	err := c.cc.Invoke(ctx, InstanceService_ListAggregated_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -184,6 +196,8 @@ type InstanceServiceServer interface {
 	BatchGet(context.Context, *BatchGetRequest) (*BatchGetResponse, error)
 	// Lists all VM instances within the specified parent.
 	List(context.Context, *ListInstancesRequest) (*ListInstancesResponse, error)
+	// Lists all VM instances within the specified parent across available regions.
+	ListAggregated(context.Context, *ListAggregatedInstancesRequest) (*ListInstancesResponse, error)
 	// Lists all VM instances that belong to the specified NVL instance group.
 	ListInstancesByNVLInstanceGroup(context.Context, *ListInstancesByNVLInstanceGroupRequest) (*ListInstancesResponse, error)
 	// Creates a new VM instance based on the provided specification.
@@ -217,6 +231,9 @@ func (UnimplementedInstanceServiceServer) BatchGet(context.Context, *BatchGetReq
 }
 func (UnimplementedInstanceServiceServer) List(context.Context, *ListInstancesRequest) (*ListInstancesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedInstanceServiceServer) ListAggregated(context.Context, *ListAggregatedInstancesRequest) (*ListInstancesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListAggregated not implemented")
 }
 func (UnimplementedInstanceServiceServer) ListInstancesByNVLInstanceGroup(context.Context, *ListInstancesByNVLInstanceGroupRequest) (*ListInstancesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListInstancesByNVLInstanceGroup not implemented")
@@ -319,6 +336,24 @@ func _InstanceService_List_Handler(srv interface{}, ctx context.Context, dec fun
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(InstanceServiceServer).List(ctx, req.(*ListInstancesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _InstanceService_ListAggregated_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAggregatedInstancesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(InstanceServiceServer).ListAggregated(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: InstanceService_ListAggregated_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(InstanceServiceServer).ListAggregated(ctx, req.(*ListAggregatedInstancesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -471,6 +506,10 @@ var InstanceService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "List",
 			Handler:    _InstanceService_List_Handler,
+		},
+		{
+			MethodName: "ListAggregated",
+			Handler:    _InstanceService_ListAggregated_Handler,
 		},
 		{
 			MethodName: "ListInstancesByNVLInstanceGroup",

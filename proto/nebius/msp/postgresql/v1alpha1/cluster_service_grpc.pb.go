@@ -21,16 +21,17 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	ClusterService_Get_FullMethodName          = "/nebius.msp.postgresql.v1alpha1.ClusterService/Get"
-	ClusterService_GetByName_FullMethodName    = "/nebius.msp.postgresql.v1alpha1.ClusterService/GetByName"
-	ClusterService_GetForBackup_FullMethodName = "/nebius.msp.postgresql.v1alpha1.ClusterService/GetForBackup"
-	ClusterService_List_FullMethodName         = "/nebius.msp.postgresql.v1alpha1.ClusterService/List"
-	ClusterService_Create_FullMethodName       = "/nebius.msp.postgresql.v1alpha1.ClusterService/Create"
-	ClusterService_Delete_FullMethodName       = "/nebius.msp.postgresql.v1alpha1.ClusterService/Delete"
-	ClusterService_Update_FullMethodName       = "/nebius.msp.postgresql.v1alpha1.ClusterService/Update"
-	ClusterService_Restore_FullMethodName      = "/nebius.msp.postgresql.v1alpha1.ClusterService/Restore"
-	ClusterService_Stop_FullMethodName         = "/nebius.msp.postgresql.v1alpha1.ClusterService/Stop"
-	ClusterService_Start_FullMethodName        = "/nebius.msp.postgresql.v1alpha1.ClusterService/Start"
+	ClusterService_Get_FullMethodName            = "/nebius.msp.postgresql.v1alpha1.ClusterService/Get"
+	ClusterService_GetByName_FullMethodName      = "/nebius.msp.postgresql.v1alpha1.ClusterService/GetByName"
+	ClusterService_GetForBackup_FullMethodName   = "/nebius.msp.postgresql.v1alpha1.ClusterService/GetForBackup"
+	ClusterService_List_FullMethodName           = "/nebius.msp.postgresql.v1alpha1.ClusterService/List"
+	ClusterService_ListAggregated_FullMethodName = "/nebius.msp.postgresql.v1alpha1.ClusterService/ListAggregated"
+	ClusterService_Create_FullMethodName         = "/nebius.msp.postgresql.v1alpha1.ClusterService/Create"
+	ClusterService_Delete_FullMethodName         = "/nebius.msp.postgresql.v1alpha1.ClusterService/Delete"
+	ClusterService_Update_FullMethodName         = "/nebius.msp.postgresql.v1alpha1.ClusterService/Update"
+	ClusterService_Restore_FullMethodName        = "/nebius.msp.postgresql.v1alpha1.ClusterService/Restore"
+	ClusterService_Stop_FullMethodName           = "/nebius.msp.postgresql.v1alpha1.ClusterService/Stop"
+	ClusterService_Start_FullMethodName          = "/nebius.msp.postgresql.v1alpha1.ClusterService/Start"
 )
 
 // ClusterServiceClient is the client API for ClusterService service.
@@ -47,6 +48,8 @@ type ClusterServiceClient interface {
 	GetForBackup(ctx context.Context, in *GetClusterForBackupRequest, opts ...grpc.CallOption) (*Cluster, error)
 	// Lists PostgreSQL clusters within the specified parent.
 	List(ctx context.Context, in *ListClustersRequest, opts ...grpc.CallOption) (*ListClustersResponse, error)
+	// Lists PostgreSQL clusters within the specified parent across available regions.
+	ListAggregated(ctx context.Context, in *ListAggregatedClustersRequest, opts ...grpc.CallOption) (*ListClustersResponse, error)
 	// Creates a PostgreSQL cluster in the specified folder.
 	Create(ctx context.Context, in *CreateClusterRequest, opts ...grpc.CallOption) (*v1alpha1.Operation, error)
 	// Deletes the specified PostgreSQL cluster.
@@ -99,6 +102,15 @@ func (c *clusterServiceClient) GetForBackup(ctx context.Context, in *GetClusterF
 func (c *clusterServiceClient) List(ctx context.Context, in *ListClustersRequest, opts ...grpc.CallOption) (*ListClustersResponse, error) {
 	out := new(ListClustersResponse)
 	err := c.cc.Invoke(ctx, ClusterService_List_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *clusterServiceClient) ListAggregated(ctx context.Context, in *ListAggregatedClustersRequest, opts ...grpc.CallOption) (*ListClustersResponse, error) {
+	out := new(ListClustersResponse)
+	err := c.cc.Invoke(ctx, ClusterService_ListAggregated_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -173,6 +185,8 @@ type ClusterServiceServer interface {
 	GetForBackup(context.Context, *GetClusterForBackupRequest) (*Cluster, error)
 	// Lists PostgreSQL clusters within the specified parent.
 	List(context.Context, *ListClustersRequest) (*ListClustersResponse, error)
+	// Lists PostgreSQL clusters within the specified parent across available regions.
+	ListAggregated(context.Context, *ListAggregatedClustersRequest) (*ListClustersResponse, error)
 	// Creates a PostgreSQL cluster in the specified folder.
 	Create(context.Context, *CreateClusterRequest) (*v1alpha1.Operation, error)
 	// Deletes the specified PostgreSQL cluster.
@@ -202,6 +216,9 @@ func (UnimplementedClusterServiceServer) GetForBackup(context.Context, *GetClust
 }
 func (UnimplementedClusterServiceServer) List(context.Context, *ListClustersRequest) (*ListClustersResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedClusterServiceServer) ListAggregated(context.Context, *ListAggregatedClustersRequest) (*ListClustersResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListAggregated not implemented")
 }
 func (UnimplementedClusterServiceServer) Create(context.Context, *CreateClusterRequest) (*v1alpha1.Operation, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Create not implemented")
@@ -301,6 +318,24 @@ func _ClusterService_List_Handler(srv interface{}, ctx context.Context, dec func
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(ClusterServiceServer).List(ctx, req.(*ListClustersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ClusterService_ListAggregated_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAggregatedClustersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ClusterServiceServer).ListAggregated(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ClusterService_ListAggregated_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ClusterServiceServer).ListAggregated(ctx, req.(*ListAggregatedClustersRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -435,6 +470,10 @@ var ClusterService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "List",
 			Handler:    _ClusterService_List_Handler,
+		},
+		{
+			MethodName: "ListAggregated",
+			Handler:    _ClusterService_ListAggregated_Handler,
 		},
 		{
 			MethodName: "Create",

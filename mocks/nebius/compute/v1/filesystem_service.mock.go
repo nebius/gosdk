@@ -351,6 +351,50 @@ func (c *MockFilesystemServiceListCall) DoAndReturn(f func(context.Context, *v10
 	return c
 }
 
+// ListAggregated mocks base method.
+func (m *MockFilesystemService) ListAggregated(arg0 context.Context, arg1 *v10.ListAggregatedFilesystemsRequest, arg2 ...grpc.CallOption) (*v10.ListFilesystemsResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{arg0, arg1}
+	for _, a := range arg2 {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "ListAggregated", varargs...)
+	ret0, _ := ret[0].(*v10.ListFilesystemsResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListAggregated indicates an expected call of ListAggregated.
+func (mr *MockFilesystemServiceMockRecorder) ListAggregated(arg0, arg1 any, arg2 ...any) *MockFilesystemServiceListAggregatedCall {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{arg0, arg1}, arg2...)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListAggregated", reflect.TypeOf((*MockFilesystemService)(nil).ListAggregated), varargs...)
+	return &MockFilesystemServiceListAggregatedCall{Call: call}
+}
+
+// MockFilesystemServiceListAggregatedCall wrap *gomock.Call
+type MockFilesystemServiceListAggregatedCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockFilesystemServiceListAggregatedCall) Return(arg0 *v10.ListFilesystemsResponse, arg1 error) *MockFilesystemServiceListAggregatedCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockFilesystemServiceListAggregatedCall) Do(f func(context.Context, *v10.ListAggregatedFilesystemsRequest, ...grpc.CallOption) (*v10.ListFilesystemsResponse, error)) *MockFilesystemServiceListAggregatedCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockFilesystemServiceListAggregatedCall) DoAndReturn(f func(context.Context, *v10.ListAggregatedFilesystemsRequest, ...grpc.CallOption) (*v10.ListFilesystemsResponse, error)) *MockFilesystemServiceListAggregatedCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
 // ListOperations mocks base method.
 func (m *MockFilesystemService) ListOperations(arg0 context.Context, arg1 *v1.ListOperationsRequest, arg2 ...grpc.CallOption) (*v1.ListOperationsResponse, error) {
 	m.ctrl.T.Helper()

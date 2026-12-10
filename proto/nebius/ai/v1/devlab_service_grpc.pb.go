@@ -20,13 +20,14 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	DevlabService_Get_FullMethodName       = "/nebius.ai.v1.DevlabService/Get"
-	DevlabService_GetByName_FullMethodName = "/nebius.ai.v1.DevlabService/GetByName"
-	DevlabService_List_FullMethodName      = "/nebius.ai.v1.DevlabService/List"
-	DevlabService_Create_FullMethodName    = "/nebius.ai.v1.DevlabService/Create"
-	DevlabService_Delete_FullMethodName    = "/nebius.ai.v1.DevlabService/Delete"
-	DevlabService_Restart_FullMethodName   = "/nebius.ai.v1.DevlabService/Restart"
-	DevlabService_Stop_FullMethodName      = "/nebius.ai.v1.DevlabService/Stop"
+	DevlabService_Get_FullMethodName            = "/nebius.ai.v1.DevlabService/Get"
+	DevlabService_GetByName_FullMethodName      = "/nebius.ai.v1.DevlabService/GetByName"
+	DevlabService_List_FullMethodName           = "/nebius.ai.v1.DevlabService/List"
+	DevlabService_ListAggregated_FullMethodName = "/nebius.ai.v1.DevlabService/ListAggregated"
+	DevlabService_Create_FullMethodName         = "/nebius.ai.v1.DevlabService/Create"
+	DevlabService_Delete_FullMethodName         = "/nebius.ai.v1.DevlabService/Delete"
+	DevlabService_Restart_FullMethodName        = "/nebius.ai.v1.DevlabService/Restart"
+	DevlabService_Stop_FullMethodName           = "/nebius.ai.v1.DevlabService/Stop"
 )
 
 // DevlabServiceClient is the client API for DevlabService service.
@@ -42,6 +43,8 @@ type DevlabServiceClient interface {
 	GetByName(ctx context.Context, in *v1.GetByNameRequest, opts ...grpc.CallOption) (*Devlab, error)
 	// Lists Devlabs.
 	List(ctx context.Context, in *ListDevlabsRequest, opts ...grpc.CallOption) (*ListDevlabsResponse, error)
+	// Lists Devlabs across the project's available regions.
+	ListAggregated(ctx context.Context, in *ListAggregatedDevlabsRequest, opts ...grpc.CallOption) (*ListDevlabsResponse, error)
 	// Creates a Devlab.
 	Create(ctx context.Context, in *CreateDevlabRequest, opts ...grpc.CallOption) (*v1.Operation, error)
 	// Deletes a Devlab.
@@ -82,6 +85,15 @@ func (c *devlabServiceClient) GetByName(ctx context.Context, in *v1.GetByNameReq
 func (c *devlabServiceClient) List(ctx context.Context, in *ListDevlabsRequest, opts ...grpc.CallOption) (*ListDevlabsResponse, error) {
 	out := new(ListDevlabsResponse)
 	err := c.cc.Invoke(ctx, DevlabService_List_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *devlabServiceClient) ListAggregated(ctx context.Context, in *ListAggregatedDevlabsRequest, opts ...grpc.CallOption) (*ListDevlabsResponse, error) {
+	out := new(ListDevlabsResponse)
+	err := c.cc.Invoke(ctx, DevlabService_ListAggregated_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -137,6 +149,8 @@ type DevlabServiceServer interface {
 	GetByName(context.Context, *v1.GetByNameRequest) (*Devlab, error)
 	// Lists Devlabs.
 	List(context.Context, *ListDevlabsRequest) (*ListDevlabsResponse, error)
+	// Lists Devlabs across the project's available regions.
+	ListAggregated(context.Context, *ListAggregatedDevlabsRequest) (*ListDevlabsResponse, error)
 	// Creates a Devlab.
 	Create(context.Context, *CreateDevlabRequest) (*v1.Operation, error)
 	// Deletes a Devlab.
@@ -159,6 +173,9 @@ func (UnimplementedDevlabServiceServer) GetByName(context.Context, *v1.GetByName
 }
 func (UnimplementedDevlabServiceServer) List(context.Context, *ListDevlabsRequest) (*ListDevlabsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedDevlabServiceServer) ListAggregated(context.Context, *ListAggregatedDevlabsRequest) (*ListDevlabsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListAggregated not implemented")
 }
 func (UnimplementedDevlabServiceServer) Create(context.Context, *CreateDevlabRequest) (*v1.Operation, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Create not implemented")
@@ -234,6 +251,24 @@ func _DevlabService_List_Handler(srv interface{}, ctx context.Context, dec func(
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(DevlabServiceServer).List(ctx, req.(*ListDevlabsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DevlabService_ListAggregated_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAggregatedDevlabsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DevlabServiceServer).ListAggregated(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DevlabService_ListAggregated_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DevlabServiceServer).ListAggregated(ctx, req.(*ListAggregatedDevlabsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -328,6 +363,10 @@ var DevlabService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "List",
 			Handler:    _DevlabService_List_Handler,
+		},
+		{
+			MethodName: "ListAggregated",
+			Handler:    _DevlabService_ListAggregated_Handler,
 		},
 		{
 			MethodName: "Create",

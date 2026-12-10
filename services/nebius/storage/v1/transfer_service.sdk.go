@@ -31,6 +31,7 @@ type TransferService interface {
 	GetByName(context.Context, *v11.GetByNameRequest, ...grpc.CallOption) (*v1.Transfer, error)
 	List(context.Context, *v1.ListTransfersRequest, ...grpc.CallOption) (*v1.ListTransfersResponse, error)
 	Filter(context.Context, *v1.ListTransfersRequest, ...grpc.CallOption) iter.Seq2[*v1.Transfer, error]
+	ListAggregated(context.Context, *v1.ListAggregatedTransfersRequest, ...grpc.CallOption) (*v1.ListTransfersResponse, error)
 	Create(context.Context, *v1.CreateTransferRequest, ...grpc.CallOption) (operations.Operation, error)
 	Update(context.Context, *v1.UpdateTransferRequest, ...grpc.CallOption) (operations.Operation, error)
 	Stop(context.Context, *v1.StopTransferRequest, ...grpc.CallOption) (operations.Operation, error)
@@ -147,6 +148,35 @@ func (s transferService) Filter(ctx context.Context, request *v1.ListTransfersRe
 			req.PageToken = res.GetNextPageToken()
 		}
 	}
+}
+
+func (s transferService) ListAggregated(ctx context.Context, request *v1.ListAggregatedTransfersRequest, opts ...grpc.CallOption) (
+	*v1.ListTransfersResponse,
+	error,
+) {
+	if request.GetParentId() == "" {
+		if parentID := s.sdk.ParentID(); parentID != "" {
+			if check_nid.IsNIDAllowedForAutoFill(parentID, []string{"project"}) {
+				request.ParentId = parentID
+			}
+		}
+		if request.GetParentId() == "" {
+			if tenantID := s.sdk.TenantID(); tenantID != "" {
+				if check_nid.IsNIDAllowedForAutoFill(tenantID, []string{"project"}) {
+					request.ParentId = tenantID
+				}
+			}
+		}
+	}
+	address, err := s.sdk.Resolve(ctx, TransferServiceID)
+	if err != nil {
+		return nil, err
+	}
+	con, err := s.sdk.Dial(ctx, address)
+	if err != nil {
+		return nil, err
+	}
+	return v1.NewTransferServiceClient(con).ListAggregated(ctx, request, opts...)
 }
 
 func (s transferService) Create(ctx context.Context, request *v1.CreateTransferRequest, opts ...grpc.CallOption) (

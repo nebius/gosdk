@@ -382,7 +382,7 @@ const file_nebius_iam_v1_project_service_proto_rawDesc = "" +
 	"\x04List\x12\".nebius.iam.v1.ListProjectsRequest\x1a#.nebius.iam.v1.ListProjectsResponse\x12J\n" +
 	"\x06Update\x12#.nebius.iam.v1.UpdateProjectRequest\x1a\x1b.nebius.common.v1.Operation\x1a\x80\x02\xbaJ\acpl.iam\xd2J\xef\x01\n" +
 	"\n" +
-	"2026-12-16\x12wProject service v1 API is deprecated. Please use the v2 API instead. All projects remain accessible through the v2 API.\x1ahPlease use the 'iam v2 project' command instead. All projects remain accessible through the new command.\x88\x02\x01BZ\n" +
+	"2027-03-31\x12wProject service v1 API is deprecated. Please use the v2 API instead. All projects remain accessible through the v2 API.\x1ahPlease use the 'iam v2 project' command instead. All projects remain accessible through the new command.\x88\x02\x01BZ\n" +
 	"\x14ai.nebius.pub.iam.v1B\x13ProjectServiceProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/iam/v1b\x06proto3"
 
 var (

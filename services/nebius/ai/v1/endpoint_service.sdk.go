@@ -30,6 +30,7 @@ type EndpointService interface {
 	GetByName(context.Context, *v1.GetEndpointByNameRequest, ...grpc.CallOption) (*v1.Endpoint, error)
 	List(context.Context, *v1.ListEndpointsRequest, ...grpc.CallOption) (*v1.ListEndpointsResponse, error)
 	Filter(context.Context, *v1.ListEndpointsRequest, ...grpc.CallOption) iter.Seq2[*v1.Endpoint, error]
+	ListAggregated(context.Context, *v1.ListAggregatedEndpointsRequest, ...grpc.CallOption) (*v1.ListEndpointsResponse, error)
 	Create(context.Context, *v1.CreateEndpointRequest, ...grpc.CallOption) (operations.Operation, error)
 	Delete(context.Context, *v1.DeleteEndpointRequest, ...grpc.CallOption) (operations.Operation, error)
 	Start(context.Context, *v1.StartEndpointRequest, ...grpc.CallOption) (operations.Operation, error)
@@ -145,6 +146,35 @@ func (s endpointService) Filter(ctx context.Context, request *v1.ListEndpointsRe
 			req.PageToken = res.GetNextPageToken()
 		}
 	}
+}
+
+func (s endpointService) ListAggregated(ctx context.Context, request *v1.ListAggregatedEndpointsRequest, opts ...grpc.CallOption) (
+	*v1.ListEndpointsResponse,
+	error,
+) {
+	if request.GetParentId() == "" {
+		if parentID := s.sdk.ParentID(); parentID != "" {
+			if check_nid.IsNIDAllowedForAutoFill(parentID, []string{"project"}) {
+				request.ParentId = parentID
+			}
+		}
+		if request.GetParentId() == "" {
+			if tenantID := s.sdk.TenantID(); tenantID != "" {
+				if check_nid.IsNIDAllowedForAutoFill(tenantID, []string{"project"}) {
+					request.ParentId = tenantID
+				}
+			}
+		}
+	}
+	address, err := s.sdk.Resolve(ctx, EndpointServiceID)
+	if err != nil {
+		return nil, err
+	}
+	con, err := s.sdk.Dial(ctx, address)
+	if err != nil {
+		return nil, err
+	}
+	return v1.NewEndpointServiceClient(con).ListAggregated(ctx, request, opts...)
 }
 
 func (s endpointService) Create(ctx context.Context, request *v1.CreateEndpointRequest, opts ...grpc.CallOption) (

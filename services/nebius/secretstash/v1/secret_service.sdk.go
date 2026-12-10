@@ -33,6 +33,7 @@ type SecretService interface {
 	GetByName(context.Context, *v1.GetSecretByNameRequest, ...grpc.CallOption) (*v1.Secret, error)
 	List(context.Context, *v1.ListSecretsRequest, ...grpc.CallOption) (*v1.ListSecretsResponse, error)
 	Filter(context.Context, *v1.ListSecretsRequest, ...grpc.CallOption) iter.Seq2[*v1.Secret, error]
+	ListAggregated(context.Context, *v1.ListAggregatedSecretsRequest, ...grpc.CallOption) (*v1.ListSecretsResponse, error)
 	Delete(context.Context, *v1.DeleteSecretRequest, ...grpc.CallOption) (operations.Operation, error)
 	Undelete(context.Context, *v1.UndeleteSecretRequest, ...grpc.CallOption) (operations.Operation, error)
 	GetOperation(context.Context, *v11.GetOperationRequest, ...grpc.CallOption) (operations.Operation, error)
@@ -209,6 +210,35 @@ func (s secretService) Filter(ctx context.Context, request *v1.ListSecretsReques
 			req.PageToken = res.GetNextPageToken()
 		}
 	}
+}
+
+func (s secretService) ListAggregated(ctx context.Context, request *v1.ListAggregatedSecretsRequest, opts ...grpc.CallOption) (
+	*v1.ListSecretsResponse,
+	error,
+) {
+	if request.GetParentId() == "" {
+		if parentID := s.sdk.ParentID(); parentID != "" {
+			if check_nid.IsNIDAllowedForAutoFill(parentID, []string{"project"}) {
+				request.ParentId = parentID
+			}
+		}
+		if request.GetParentId() == "" {
+			if tenantID := s.sdk.TenantID(); tenantID != "" {
+				if check_nid.IsNIDAllowedForAutoFill(tenantID, []string{"project"}) {
+					request.ParentId = tenantID
+				}
+			}
+		}
+	}
+	address, err := s.sdk.Resolve(ctx, SecretServiceID)
+	if err != nil {
+		return nil, err
+	}
+	con, err := s.sdk.Dial(ctx, address)
+	if err != nil {
+		return nil, err
+	}
+	return v1.NewSecretServiceClient(con).ListAggregated(ctx, request, opts...)
 }
 
 func (s secretService) Delete(ctx context.Context, request *v1.DeleteSecretRequest, opts ...grpc.CallOption) (

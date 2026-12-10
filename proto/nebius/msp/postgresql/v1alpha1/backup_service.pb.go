@@ -85,7 +85,9 @@ type ListBackupsRequest struct {
 	// Maximum number of backups to return. Defaults to 100. Values above 1000 are reduced to 1000.
 	PageSize int64 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	// Token from the previous response. Keep the project and region unchanged when continuing.
-	PageToken     string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	PageToken string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// Region in which to list backups, such as `eu-north1` or `us-central1`.
+	Region        string `protobuf:"bytes,4,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -141,6 +143,76 @@ func (x *ListBackupsRequest) GetPageToken() string {
 	return ""
 }
 
+func (x *ListBackupsRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+type ListAggregatedBackupsRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID of the IAM container whose backups to list.
+	ParentId string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	// Maximum number of backups to return in the response.
+	PageSize int64 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// Token for the next page of aggregated results.
+	PageToken     string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListAggregatedBackupsRequest) Reset() {
+	*x = ListAggregatedBackupsRequest{}
+	mi := &file_nebius_msp_postgresql_v1alpha1_backup_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAggregatedBackupsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAggregatedBackupsRequest) ProtoMessage() {}
+
+func (x *ListAggregatedBackupsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_msp_postgresql_v1alpha1_backup_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAggregatedBackupsRequest.ProtoReflect.Descriptor instead.
+func (*ListAggregatedBackupsRequest) Descriptor() ([]byte, []int) {
+	return file_nebius_msp_postgresql_v1alpha1_backup_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *ListAggregatedBackupsRequest) GetParentId() string {
+	if x != nil {
+		return x.ParentId
+	}
+	return ""
+}
+
+func (x *ListAggregatedBackupsRequest) GetPageSize() int64 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListAggregatedBackupsRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
 type ListBackupsByClusterRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID of the PostgreSQL cluster to list backups from.
@@ -155,7 +227,7 @@ type ListBackupsByClusterRequest struct {
 
 func (x *ListBackupsByClusterRequest) Reset() {
 	*x = ListBackupsByClusterRequest{}
-	mi := &file_nebius_msp_postgresql_v1alpha1_backup_service_proto_msgTypes[2]
+	mi := &file_nebius_msp_postgresql_v1alpha1_backup_service_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -167,7 +239,7 @@ func (x *ListBackupsByClusterRequest) String() string {
 func (*ListBackupsByClusterRequest) ProtoMessage() {}
 
 func (x *ListBackupsByClusterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_msp_postgresql_v1alpha1_backup_service_proto_msgTypes[2]
+	mi := &file_nebius_msp_postgresql_v1alpha1_backup_service_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -180,7 +252,7 @@ func (x *ListBackupsByClusterRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListBackupsByClusterRequest.ProtoReflect.Descriptor instead.
 func (*ListBackupsByClusterRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_msp_postgresql_v1alpha1_backup_service_proto_rawDescGZIP(), []int{2}
+	return file_nebius_msp_postgresql_v1alpha1_backup_service_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *ListBackupsByClusterRequest) GetClusterId() string {
@@ -217,7 +289,7 @@ type ListBackupsResponse struct {
 
 func (x *ListBackupsResponse) Reset() {
 	*x = ListBackupsResponse{}
-	mi := &file_nebius_msp_postgresql_v1alpha1_backup_service_proto_msgTypes[3]
+	mi := &file_nebius_msp_postgresql_v1alpha1_backup_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -229,7 +301,7 @@ func (x *ListBackupsResponse) String() string {
 func (*ListBackupsResponse) ProtoMessage() {}
 
 func (x *ListBackupsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_msp_postgresql_v1alpha1_backup_service_proto_msgTypes[3]
+	mi := &file_nebius_msp_postgresql_v1alpha1_backup_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -242,7 +314,7 @@ func (x *ListBackupsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListBackupsResponse.ProtoReflect.Descriptor instead.
 func (*ListBackupsResponse) Descriptor() ([]byte, []int) {
-	return file_nebius_msp_postgresql_v1alpha1_backup_service_proto_rawDescGZIP(), []int{3}
+	return file_nebius_msp_postgresql_v1alpha1_backup_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *ListBackupsResponse) GetBackups() []*Backup {
@@ -269,7 +341,7 @@ type CreateBackupRequest struct {
 
 func (x *CreateBackupRequest) Reset() {
 	*x = CreateBackupRequest{}
-	mi := &file_nebius_msp_postgresql_v1alpha1_backup_service_proto_msgTypes[4]
+	mi := &file_nebius_msp_postgresql_v1alpha1_backup_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -281,7 +353,7 @@ func (x *CreateBackupRequest) String() string {
 func (*CreateBackupRequest) ProtoMessage() {}
 
 func (x *CreateBackupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_msp_postgresql_v1alpha1_backup_service_proto_msgTypes[4]
+	mi := &file_nebius_msp_postgresql_v1alpha1_backup_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -294,7 +366,7 @@ func (x *CreateBackupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateBackupRequest.ProtoReflect.Descriptor instead.
 func (*CreateBackupRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_msp_postgresql_v1alpha1_backup_service_proto_rawDescGZIP(), []int{4}
+	return file_nebius_msp_postgresql_v1alpha1_backup_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *CreateBackupRequest) GetClusterId() string {
@@ -316,7 +388,7 @@ type DeleteBackupRequest struct {
 
 func (x *DeleteBackupRequest) Reset() {
 	*x = DeleteBackupRequest{}
-	mi := &file_nebius_msp_postgresql_v1alpha1_backup_service_proto_msgTypes[5]
+	mi := &file_nebius_msp_postgresql_v1alpha1_backup_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -328,7 +400,7 @@ func (x *DeleteBackupRequest) String() string {
 func (*DeleteBackupRequest) ProtoMessage() {}
 
 func (x *DeleteBackupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_msp_postgresql_v1alpha1_backup_service_proto_msgTypes[5]
+	mi := &file_nebius_msp_postgresql_v1alpha1_backup_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -341,7 +413,7 @@ func (x *DeleteBackupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteBackupRequest.ProtoReflect.Descriptor instead.
 func (*DeleteBackupRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_msp_postgresql_v1alpha1_backup_service_proto_rawDescGZIP(), []int{5}
+	return file_nebius_msp_postgresql_v1alpha1_backup_service_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *DeleteBackupRequest) GetClusterId() string {
@@ -368,8 +440,15 @@ const file_nebius_msp_postgresql_v1alpha1_backup_service_proto_rawDesc = "" +
 	"cluster_id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\f\n" +
 	"\n" +
 	"postgresqlR\tclusterId\x12#\n" +
-	"\tbackup_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bbackupId\"\x8a\x01\n" +
+	"\tbackup_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bbackupId\"\xa2\x01\n" +
 	"\x12ListBackupsRequest\x12/\n" +
+	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
+	"\aprojectR\bparentId\x12$\n" +
+	"\tpage_size\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n" +
+	"\x06region\x18\x04 \x01(\tR\x06region\"\x94\x01\n" +
+	"\x1cListAggregatedBackupsRequest\x12/\n" +
 	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
 	"\aprojectR\bparentId\x12$\n" +
 	"\tpage_size\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\bpageSize\x12\x1d\n" +
@@ -396,10 +475,11 @@ const file_nebius_msp_postgresql_v1alpha1_backup_service_proto_rawDesc = "" +
 	"cluster_id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\f\n" +
 	"\n" +
 	"postgresqlR\tclusterId\x12#\n" +
-	"\tbackup_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bbackupId2\xc2\x04\n" +
+	"\tbackup_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bbackupId2\xc8\x05\n" +
 	"\rBackupService\x12_\n" +
 	"\x03Get\x120.nebius.msp.postgresql.v1alpha1.GetBackupRequest\x1a&.nebius.msp.postgresql.v1alpha1.Backup\x12o\n" +
-	"\x04List\x122.nebius.msp.postgresql.v1alpha1.ListBackupsRequest\x1a3.nebius.msp.postgresql.v1alpha1.ListBackupsResponse\x12\x87\x01\n" +
+	"\x04List\x122.nebius.msp.postgresql.v1alpha1.ListBackupsRequest\x1a3.nebius.msp.postgresql.v1alpha1.ListBackupsResponse\x12\x83\x01\n" +
+	"\x0eListAggregated\x12<.nebius.msp.postgresql.v1alpha1.ListAggregatedBackupsRequest\x1a3.nebius.msp.postgresql.v1alpha1.ListBackupsResponse\x12\x87\x01\n" +
 	"\rListByCluster\x12;.nebius.msp.postgresql.v1alpha1.ListBackupsByClusterRequest\x1a3.nebius.msp.postgresql.v1alpha1.ListBackupsResponse\"\x04\xeaJ\x01\x03\x12`\n" +
 	"\x06Create\x123.nebius.msp.postgresql.v1alpha1.CreateBackupRequest\x1a!.nebius.common.v1alpha1.Operation\x12`\n" +
 	"\x06Delete\x123.nebius.msp.postgresql.v1alpha1.DeleteBackupRequest\x1a!.nebius.common.v1alpha1.Operation\x1a\x11\xbaJ\x0epostgresql.mspB{\n" +
@@ -417,31 +497,34 @@ func file_nebius_msp_postgresql_v1alpha1_backup_service_proto_rawDescGZIP() []by
 	return file_nebius_msp_postgresql_v1alpha1_backup_service_proto_rawDescData
 }
 
-var file_nebius_msp_postgresql_v1alpha1_backup_service_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_nebius_msp_postgresql_v1alpha1_backup_service_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_nebius_msp_postgresql_v1alpha1_backup_service_proto_goTypes = []any{
-	(*GetBackupRequest)(nil),            // 0: nebius.msp.postgresql.v1alpha1.GetBackupRequest
-	(*ListBackupsRequest)(nil),          // 1: nebius.msp.postgresql.v1alpha1.ListBackupsRequest
-	(*ListBackupsByClusterRequest)(nil), // 2: nebius.msp.postgresql.v1alpha1.ListBackupsByClusterRequest
-	(*ListBackupsResponse)(nil),         // 3: nebius.msp.postgresql.v1alpha1.ListBackupsResponse
-	(*CreateBackupRequest)(nil),         // 4: nebius.msp.postgresql.v1alpha1.CreateBackupRequest
-	(*DeleteBackupRequest)(nil),         // 5: nebius.msp.postgresql.v1alpha1.DeleteBackupRequest
-	(*Backup)(nil),                      // 6: nebius.msp.postgresql.v1alpha1.Backup
-	(*v1alpha1.Operation)(nil),          // 7: nebius.common.v1alpha1.Operation
+	(*GetBackupRequest)(nil),             // 0: nebius.msp.postgresql.v1alpha1.GetBackupRequest
+	(*ListBackupsRequest)(nil),           // 1: nebius.msp.postgresql.v1alpha1.ListBackupsRequest
+	(*ListAggregatedBackupsRequest)(nil), // 2: nebius.msp.postgresql.v1alpha1.ListAggregatedBackupsRequest
+	(*ListBackupsByClusterRequest)(nil),  // 3: nebius.msp.postgresql.v1alpha1.ListBackupsByClusterRequest
+	(*ListBackupsResponse)(nil),          // 4: nebius.msp.postgresql.v1alpha1.ListBackupsResponse
+	(*CreateBackupRequest)(nil),          // 5: nebius.msp.postgresql.v1alpha1.CreateBackupRequest
+	(*DeleteBackupRequest)(nil),          // 6: nebius.msp.postgresql.v1alpha1.DeleteBackupRequest
+	(*Backup)(nil),                       // 7: nebius.msp.postgresql.v1alpha1.Backup
+	(*v1alpha1.Operation)(nil),           // 8: nebius.common.v1alpha1.Operation
 }
 var file_nebius_msp_postgresql_v1alpha1_backup_service_proto_depIdxs = []int32{
-	6, // 0: nebius.msp.postgresql.v1alpha1.ListBackupsResponse.backups:type_name -> nebius.msp.postgresql.v1alpha1.Backup
+	7, // 0: nebius.msp.postgresql.v1alpha1.ListBackupsResponse.backups:type_name -> nebius.msp.postgresql.v1alpha1.Backup
 	0, // 1: nebius.msp.postgresql.v1alpha1.BackupService.Get:input_type -> nebius.msp.postgresql.v1alpha1.GetBackupRequest
 	1, // 2: nebius.msp.postgresql.v1alpha1.BackupService.List:input_type -> nebius.msp.postgresql.v1alpha1.ListBackupsRequest
-	2, // 3: nebius.msp.postgresql.v1alpha1.BackupService.ListByCluster:input_type -> nebius.msp.postgresql.v1alpha1.ListBackupsByClusterRequest
-	4, // 4: nebius.msp.postgresql.v1alpha1.BackupService.Create:input_type -> nebius.msp.postgresql.v1alpha1.CreateBackupRequest
-	5, // 5: nebius.msp.postgresql.v1alpha1.BackupService.Delete:input_type -> nebius.msp.postgresql.v1alpha1.DeleteBackupRequest
-	6, // 6: nebius.msp.postgresql.v1alpha1.BackupService.Get:output_type -> nebius.msp.postgresql.v1alpha1.Backup
-	3, // 7: nebius.msp.postgresql.v1alpha1.BackupService.List:output_type -> nebius.msp.postgresql.v1alpha1.ListBackupsResponse
-	3, // 8: nebius.msp.postgresql.v1alpha1.BackupService.ListByCluster:output_type -> nebius.msp.postgresql.v1alpha1.ListBackupsResponse
-	7, // 9: nebius.msp.postgresql.v1alpha1.BackupService.Create:output_type -> nebius.common.v1alpha1.Operation
-	7, // 10: nebius.msp.postgresql.v1alpha1.BackupService.Delete:output_type -> nebius.common.v1alpha1.Operation
-	6, // [6:11] is the sub-list for method output_type
-	1, // [1:6] is the sub-list for method input_type
+	2, // 3: nebius.msp.postgresql.v1alpha1.BackupService.ListAggregated:input_type -> nebius.msp.postgresql.v1alpha1.ListAggregatedBackupsRequest
+	3, // 4: nebius.msp.postgresql.v1alpha1.BackupService.ListByCluster:input_type -> nebius.msp.postgresql.v1alpha1.ListBackupsByClusterRequest
+	5, // 5: nebius.msp.postgresql.v1alpha1.BackupService.Create:input_type -> nebius.msp.postgresql.v1alpha1.CreateBackupRequest
+	6, // 6: nebius.msp.postgresql.v1alpha1.BackupService.Delete:input_type -> nebius.msp.postgresql.v1alpha1.DeleteBackupRequest
+	7, // 7: nebius.msp.postgresql.v1alpha1.BackupService.Get:output_type -> nebius.msp.postgresql.v1alpha1.Backup
+	4, // 8: nebius.msp.postgresql.v1alpha1.BackupService.List:output_type -> nebius.msp.postgresql.v1alpha1.ListBackupsResponse
+	4, // 9: nebius.msp.postgresql.v1alpha1.BackupService.ListAggregated:output_type -> nebius.msp.postgresql.v1alpha1.ListBackupsResponse
+	4, // 10: nebius.msp.postgresql.v1alpha1.BackupService.ListByCluster:output_type -> nebius.msp.postgresql.v1alpha1.ListBackupsResponse
+	8, // 11: nebius.msp.postgresql.v1alpha1.BackupService.Create:output_type -> nebius.common.v1alpha1.Operation
+	8, // 12: nebius.msp.postgresql.v1alpha1.BackupService.Delete:output_type -> nebius.common.v1alpha1.Operation
+	7, // [7:13] is the sub-list for method output_type
+	1, // [1:7] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name
 	1, // [1:1] is the sub-list for extension extendee
 	0, // [0:1] is the sub-list for field type_name
@@ -459,7 +542,7 @@ func file_nebius_msp_postgresql_v1alpha1_backup_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nebius_msp_postgresql_v1alpha1_backup_service_proto_rawDesc), len(file_nebius_msp_postgresql_v1alpha1_backup_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

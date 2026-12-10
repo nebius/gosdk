@@ -30,6 +30,7 @@ type TunnelService interface {
 	Get(context.Context, *v1.GetTunnelRequest, ...grpc.CallOption) (*v1.Tunnel, error)
 	List(context.Context, *v1.ListTunnelRequest, ...grpc.CallOption) (*v1.ListTunnelsResponse, error)
 	Filter(context.Context, *v1.ListTunnelRequest, ...grpc.CallOption) iter.Seq2[*v1.Tunnel, error]
+	ListAggregated(context.Context, *v1.ListAggregatedTunnelsRequest, ...grpc.CallOption) (*v1.ListTunnelsResponse, error)
 	Create(context.Context, *v1.CreateTunnelRequest, ...grpc.CallOption) (operations.Operation, error)
 	Update(context.Context, *v1.UpdateTunnelRequest, ...grpc.CallOption) (operations.Operation, error)
 	Delete(context.Context, *v1.DeleteTunnelRequest, ...grpc.CallOption) (operations.Operation, error)
@@ -114,6 +115,35 @@ func (s tunnelService) Filter(ctx context.Context, request *v1.ListTunnelRequest
 			req.PageToken = res.GetNextPageToken()
 		}
 	}
+}
+
+func (s tunnelService) ListAggregated(ctx context.Context, request *v1.ListAggregatedTunnelsRequest, opts ...grpc.CallOption) (
+	*v1.ListTunnelsResponse,
+	error,
+) {
+	if request.GetParentId() == "" {
+		if parentID := s.sdk.ParentID(); parentID != "" {
+			if check_nid.IsNIDAllowedForAutoFill(parentID, []string{"project"}) {
+				request.ParentId = parentID
+			}
+		}
+		if request.GetParentId() == "" {
+			if tenantID := s.sdk.TenantID(); tenantID != "" {
+				if check_nid.IsNIDAllowedForAutoFill(tenantID, []string{"project"}) {
+					request.ParentId = tenantID
+				}
+			}
+		}
+	}
+	address, err := s.sdk.Resolve(ctx, TunnelServiceID)
+	if err != nil {
+		return nil, err
+	}
+	con, err := s.sdk.Dial(ctx, address)
+	if err != nil {
+		return nil, err
+	}
+	return v1.NewTunnelServiceClient(con).ListAggregated(ctx, request, opts...)
 }
 
 func (s tunnelService) Create(ctx context.Context, request *v1.CreateTunnelRequest, opts ...grpc.CallOption) (

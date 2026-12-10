@@ -27,6 +27,7 @@ type LogExportService interface {
 	ExportLogs(context.Context, *v1.ExportLogsRequest, ...grpc.CallOption) (operations.Operation, error)
 	GetExportInfo(context.Context, *v1.GetExportInfoRequest, ...grpc.CallOption) (*v1.ExportStatus, error)
 	ListExports(context.Context, *v1.ListExportsRequest, ...grpc.CallOption) (*v1.ListExportsResponse, error)
+	ListExportsAggregated(context.Context, *v1.ListExportsAggregatedRequest, ...grpc.CallOption) (*v1.ListExportsResponse, error)
 	CancelExportLogs(context.Context, *v1.CancelExportLogsRequest, ...grpc.CallOption) (*emptypb.Empty, error)
 	GetOperation(context.Context, *v11.GetOperationRequest, ...grpc.CallOption) (operations.Operation, error)
 	ListOperations(context.Context, *v11.ListOperationsRequest, ...grpc.CallOption) (*v11.ListOperationsResponse, error)
@@ -89,6 +90,21 @@ func (s logExportService) ListExports(ctx context.Context, request *v1.ListExpor
 		return nil, err
 	}
 	return v1.NewLogExportServiceClient(con).ListExports(ctx, request, opts...)
+}
+
+func (s logExportService) ListExportsAggregated(ctx context.Context, request *v1.ListExportsAggregatedRequest, opts ...grpc.CallOption) (
+	*v1.ListExportsResponse,
+	error,
+) {
+	address, err := s.sdk.Resolve(ctx, LogExportServiceID)
+	if err != nil {
+		return nil, err
+	}
+	con, err := s.sdk.Dial(ctx, address)
+	if err != nil {
+		return nil, err
+	}
+	return v1.NewLogExportServiceClient(con).ListExportsAggregated(ctx, request, opts...)
 }
 
 func (s logExportService) CancelExportLogs(ctx context.Context, request *v1.CancelExportLogsRequest, opts ...grpc.CallOption) (

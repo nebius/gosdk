@@ -20,11 +20,12 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	BackupService_Get_FullMethodName           = "/nebius.msp.postgresql.v1alpha1.BackupService/Get"
-	BackupService_List_FullMethodName          = "/nebius.msp.postgresql.v1alpha1.BackupService/List"
-	BackupService_ListByCluster_FullMethodName = "/nebius.msp.postgresql.v1alpha1.BackupService/ListByCluster"
-	BackupService_Create_FullMethodName        = "/nebius.msp.postgresql.v1alpha1.BackupService/Create"
-	BackupService_Delete_FullMethodName        = "/nebius.msp.postgresql.v1alpha1.BackupService/Delete"
+	BackupService_Get_FullMethodName            = "/nebius.msp.postgresql.v1alpha1.BackupService/Get"
+	BackupService_List_FullMethodName           = "/nebius.msp.postgresql.v1alpha1.BackupService/List"
+	BackupService_ListAggregated_FullMethodName = "/nebius.msp.postgresql.v1alpha1.BackupService/ListAggregated"
+	BackupService_ListByCluster_FullMethodName  = "/nebius.msp.postgresql.v1alpha1.BackupService/ListByCluster"
+	BackupService_Create_FullMethodName         = "/nebius.msp.postgresql.v1alpha1.BackupService/Create"
+	BackupService_Delete_FullMethodName         = "/nebius.msp.postgresql.v1alpha1.BackupService/Delete"
 )
 
 // BackupServiceClient is the client API for BackupService service.
@@ -36,6 +37,8 @@ type BackupServiceClient interface {
 	Get(ctx context.Context, in *GetBackupRequest, opts ...grpc.CallOption) (*Backup, error)
 	// Retrieves the list of PostgreSQL Cluster backups by project.
 	List(ctx context.Context, in *ListBackupsRequest, opts ...grpc.CallOption) (*ListBackupsResponse, error)
+	// Lists backups across the project's available regions.
+	ListAggregated(ctx context.Context, in *ListAggregatedBackupsRequest, opts ...grpc.CallOption) (*ListBackupsResponse, error)
 	// Retrieves the list of PostgreSQL Cluster backups by cluster.
 	ListByCluster(ctx context.Context, in *ListBackupsByClusterRequest, opts ...grpc.CallOption) (*ListBackupsResponse, error)
 	// Creates a new on-demand backup.
@@ -64,6 +67,15 @@ func (c *backupServiceClient) Get(ctx context.Context, in *GetBackupRequest, opt
 func (c *backupServiceClient) List(ctx context.Context, in *ListBackupsRequest, opts ...grpc.CallOption) (*ListBackupsResponse, error) {
 	out := new(ListBackupsResponse)
 	err := c.cc.Invoke(ctx, BackupService_List_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *backupServiceClient) ListAggregated(ctx context.Context, in *ListAggregatedBackupsRequest, opts ...grpc.CallOption) (*ListBackupsResponse, error) {
+	out := new(ListBackupsResponse)
+	err := c.cc.Invoke(ctx, BackupService_ListAggregated_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -106,6 +118,8 @@ type BackupServiceServer interface {
 	Get(context.Context, *GetBackupRequest) (*Backup, error)
 	// Retrieves the list of PostgreSQL Cluster backups by project.
 	List(context.Context, *ListBackupsRequest) (*ListBackupsResponse, error)
+	// Lists backups across the project's available regions.
+	ListAggregated(context.Context, *ListAggregatedBackupsRequest) (*ListBackupsResponse, error)
 	// Retrieves the list of PostgreSQL Cluster backups by cluster.
 	ListByCluster(context.Context, *ListBackupsByClusterRequest) (*ListBackupsResponse, error)
 	// Creates a new on-demand backup.
@@ -123,6 +137,9 @@ func (UnimplementedBackupServiceServer) Get(context.Context, *GetBackupRequest) 
 }
 func (UnimplementedBackupServiceServer) List(context.Context, *ListBackupsRequest) (*ListBackupsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedBackupServiceServer) ListAggregated(context.Context, *ListAggregatedBackupsRequest) (*ListBackupsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListAggregated not implemented")
 }
 func (UnimplementedBackupServiceServer) ListByCluster(context.Context, *ListBackupsByClusterRequest) (*ListBackupsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListByCluster not implemented")
@@ -177,6 +194,24 @@ func _BackupService_List_Handler(srv interface{}, ctx context.Context, dec func(
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BackupServiceServer).List(ctx, req.(*ListBackupsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BackupService_ListAggregated_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAggregatedBackupsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BackupServiceServer).ListAggregated(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BackupService_ListAggregated_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BackupServiceServer).ListAggregated(ctx, req.(*ListAggregatedBackupsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -249,6 +284,10 @@ var BackupService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "List",
 			Handler:    _BackupService_List_Handler,
+		},
+		{
+			MethodName: "ListAggregated",
+			Handler:    _BackupService_ListAggregated_Handler,
 		},
 		{
 			MethodName: "ListByCluster",

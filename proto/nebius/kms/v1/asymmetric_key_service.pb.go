@@ -194,8 +194,11 @@ type GetAsymmetricKeyByNameRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Parent Id and name of the asymmetric KMS key to return.
 	// To get the name of an asymmetric KMS key use an [AsymmetricKeyService.List] request.
-	ParentId      string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
-	Name          string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	ParentId string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	Name     string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// Region in which to search for the asymmetric KMS key, such as `eu-north1` or
+	// `us-central1`.
+	Region        string `protobuf:"bytes,3,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -244,6 +247,13 @@ func (x *GetAsymmetricKeyByNameRequest) GetName() string {
 	return ""
 }
 
+func (x *GetAsymmetricKeyByNameRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
 type ListAsymmetricKeysRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID of the container to list asymmetric KMS keys in.
@@ -259,8 +269,10 @@ type ListAsymmetricKeysRequest struct {
 	// By default, List operation doesn't include resources that are scheduled for deletion.
 	// If show_scheduled_for_deletion = true, the listing includes resources that are scheduled for deletion.
 	ShowScheduledForDeletion bool `protobuf:"varint,4,opt,name=show_scheduled_for_deletion,json=showScheduledForDeletion,proto3" json:"show_scheduled_for_deletion,omitempty"`
-	unknownFields            protoimpl.UnknownFields
-	sizeCache                protoimpl.SizeCache
+	// Region in which to list asymmetric keys, such as `eu-north1` or `us-central1`.
+	Region        string `protobuf:"bytes,5,opt,name=region,proto3" json:"region,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ListAsymmetricKeysRequest) Reset() {
@@ -321,6 +333,90 @@ func (x *ListAsymmetricKeysRequest) GetShowScheduledForDeletion() bool {
 	return false
 }
 
+func (x *ListAsymmetricKeysRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+type ListAggregatedAsymmetricKeysRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID of the container to list asymmetric KMS keys in.
+	ParentId string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	// The maximum number of results per page to return. If the number of available
+	// results is larger than [page_size], the service returns a [ListAsymmetricKeysResponse.next_page_token]
+	// that can be used to get the next page of results in subsequent list requests.
+	// Default value: 100.
+	PageSize int64 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// Page token. To get the next page of results, set [page_token] to the
+	// [ListAsymmetricKeysResponse.next_page_token] returned by a previous list request.
+	PageToken string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// By default, List operation doesn't include resources that are scheduled for deletion.
+	// If show_scheduled_for_deletion = true, the listing includes resources that are scheduled for deletion.
+	ShowScheduledForDeletion bool `protobuf:"varint,4,opt,name=show_scheduled_for_deletion,json=showScheduledForDeletion,proto3" json:"show_scheduled_for_deletion,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *ListAggregatedAsymmetricKeysRequest) Reset() {
+	*x = ListAggregatedAsymmetricKeysRequest{}
+	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAggregatedAsymmetricKeysRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAggregatedAsymmetricKeysRequest) ProtoMessage() {}
+
+func (x *ListAggregatedAsymmetricKeysRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAggregatedAsymmetricKeysRequest.ProtoReflect.Descriptor instead.
+func (*ListAggregatedAsymmetricKeysRequest) Descriptor() ([]byte, []int) {
+	return file_nebius_kms_v1_asymmetric_key_service_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *ListAggregatedAsymmetricKeysRequest) GetParentId() string {
+	if x != nil {
+		return x.ParentId
+	}
+	return ""
+}
+
+func (x *ListAggregatedAsymmetricKeysRequest) GetPageSize() int64 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListAggregatedAsymmetricKeysRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
+func (x *ListAggregatedAsymmetricKeysRequest) GetShowScheduledForDeletion() bool {
+	if x != nil {
+		return x.ShowScheduledForDeletion
+	}
+	return false
+}
+
 type ListAsymmetricKeysResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// List of asymmetric KMS keys in the specified container.
@@ -337,7 +433,7 @@ type ListAsymmetricKeysResponse struct {
 
 func (x *ListAsymmetricKeysResponse) Reset() {
 	*x = ListAsymmetricKeysResponse{}
-	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[5]
+	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -349,7 +445,7 @@ func (x *ListAsymmetricKeysResponse) String() string {
 func (*ListAsymmetricKeysResponse) ProtoMessage() {}
 
 func (x *ListAsymmetricKeysResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[5]
+	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -362,7 +458,7 @@ func (x *ListAsymmetricKeysResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAsymmetricKeysResponse.ProtoReflect.Descriptor instead.
 func (*ListAsymmetricKeysResponse) Descriptor() ([]byte, []int) {
-	return file_nebius_kms_v1_asymmetric_key_service_proto_rawDescGZIP(), []int{5}
+	return file_nebius_kms_v1_asymmetric_key_service_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ListAsymmetricKeysResponse) GetItems() []*AsymmetricKey {
@@ -393,7 +489,7 @@ type IssueAsymmetricKeyImportParametersRequest struct {
 
 func (x *IssueAsymmetricKeyImportParametersRequest) Reset() {
 	*x = IssueAsymmetricKeyImportParametersRequest{}
-	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[6]
+	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -405,7 +501,7 @@ func (x *IssueAsymmetricKeyImportParametersRequest) String() string {
 func (*IssueAsymmetricKeyImportParametersRequest) ProtoMessage() {}
 
 func (x *IssueAsymmetricKeyImportParametersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[6]
+	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -418,7 +514,7 @@ func (x *IssueAsymmetricKeyImportParametersRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use IssueAsymmetricKeyImportParametersRequest.ProtoReflect.Descriptor instead.
 func (*IssueAsymmetricKeyImportParametersRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_kms_v1_asymmetric_key_service_proto_rawDescGZIP(), []int{6}
+	return file_nebius_kms_v1_asymmetric_key_service_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *IssueAsymmetricKeyImportParametersRequest) GetKeyId() string {
@@ -452,7 +548,7 @@ type ImportAsymmetricKeyKeyMaterialRequest struct {
 
 func (x *ImportAsymmetricKeyKeyMaterialRequest) Reset() {
 	*x = ImportAsymmetricKeyKeyMaterialRequest{}
-	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[7]
+	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -464,7 +560,7 @@ func (x *ImportAsymmetricKeyKeyMaterialRequest) String() string {
 func (*ImportAsymmetricKeyKeyMaterialRequest) ProtoMessage() {}
 
 func (x *ImportAsymmetricKeyKeyMaterialRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[7]
+	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -477,7 +573,7 @@ func (x *ImportAsymmetricKeyKeyMaterialRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use ImportAsymmetricKeyKeyMaterialRequest.ProtoReflect.Descriptor instead.
 func (*ImportAsymmetricKeyKeyMaterialRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_kms_v1_asymmetric_key_service_proto_rawDescGZIP(), []int{7}
+	return file_nebius_kms_v1_asymmetric_key_service_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ImportAsymmetricKeyKeyMaterialRequest) GetKeyId() string {
@@ -515,7 +611,7 @@ type DestroyAsymmetricKeyImportedKeyMaterialRequest struct {
 
 func (x *DestroyAsymmetricKeyImportedKeyMaterialRequest) Reset() {
 	*x = DestroyAsymmetricKeyImportedKeyMaterialRequest{}
-	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[8]
+	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -527,7 +623,7 @@ func (x *DestroyAsymmetricKeyImportedKeyMaterialRequest) String() string {
 func (*DestroyAsymmetricKeyImportedKeyMaterialRequest) ProtoMessage() {}
 
 func (x *DestroyAsymmetricKeyImportedKeyMaterialRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[8]
+	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -540,7 +636,7 @@ func (x *DestroyAsymmetricKeyImportedKeyMaterialRequest) ProtoReflect() protoref
 
 // Deprecated: Use DestroyAsymmetricKeyImportedKeyMaterialRequest.ProtoReflect.Descriptor instead.
 func (*DestroyAsymmetricKeyImportedKeyMaterialRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_kms_v1_asymmetric_key_service_proto_rawDescGZIP(), []int{8}
+	return file_nebius_kms_v1_asymmetric_key_service_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *DestroyAsymmetricKeyImportedKeyMaterialRequest) GetId() string {
@@ -568,7 +664,7 @@ type DeleteAsymmetricKeyRequest struct {
 
 func (x *DeleteAsymmetricKeyRequest) Reset() {
 	*x = DeleteAsymmetricKeyRequest{}
-	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[9]
+	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -580,7 +676,7 @@ func (x *DeleteAsymmetricKeyRequest) String() string {
 func (*DeleteAsymmetricKeyRequest) ProtoMessage() {}
 
 func (x *DeleteAsymmetricKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[9]
+	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -593,7 +689,7 @@ func (x *DeleteAsymmetricKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteAsymmetricKeyRequest.ProtoReflect.Descriptor instead.
 func (*DeleteAsymmetricKeyRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_kms_v1_asymmetric_key_service_proto_rawDescGZIP(), []int{9}
+	return file_nebius_kms_v1_asymmetric_key_service_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *DeleteAsymmetricKeyRequest) GetId() string {
@@ -616,7 +712,7 @@ type UpdateAsymmetricKeyDeletionDelayRequest struct {
 
 func (x *UpdateAsymmetricKeyDeletionDelayRequest) Reset() {
 	*x = UpdateAsymmetricKeyDeletionDelayRequest{}
-	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[10]
+	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -628,7 +724,7 @@ func (x *UpdateAsymmetricKeyDeletionDelayRequest) String() string {
 func (*UpdateAsymmetricKeyDeletionDelayRequest) ProtoMessage() {}
 
 func (x *UpdateAsymmetricKeyDeletionDelayRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[10]
+	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -641,7 +737,7 @@ func (x *UpdateAsymmetricKeyDeletionDelayRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use UpdateAsymmetricKeyDeletionDelayRequest.ProtoReflect.Descriptor instead.
 func (*UpdateAsymmetricKeyDeletionDelayRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_kms_v1_asymmetric_key_service_proto_rawDescGZIP(), []int{10}
+	return file_nebius_kms_v1_asymmetric_key_service_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *UpdateAsymmetricKeyDeletionDelayRequest) GetId() string {
@@ -670,7 +766,7 @@ type UndeleteAsymmetricKeyRequest struct {
 
 func (x *UndeleteAsymmetricKeyRequest) Reset() {
 	*x = UndeleteAsymmetricKeyRequest{}
-	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[11]
+	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -682,7 +778,7 @@ func (x *UndeleteAsymmetricKeyRequest) String() string {
 func (*UndeleteAsymmetricKeyRequest) ProtoMessage() {}
 
 func (x *UndeleteAsymmetricKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[11]
+	mi := &file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -695,7 +791,7 @@ func (x *UndeleteAsymmetricKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UndeleteAsymmetricKeyRequest.ProtoReflect.Descriptor instead.
 func (*UndeleteAsymmetricKeyRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_kms_v1_asymmetric_key_service_proto_rawDescGZIP(), []int{11}
+	return file_nebius_kms_v1_asymmetric_key_service_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *UndeleteAsymmetricKeyRequest) GetId() string {
@@ -727,12 +823,21 @@ const file_nebius_kms_v1_asymmetric_key_service_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\f\n" +
 	"\n" +
 	"kmsasymkeyR\x02id\x12=\n" +
-	"\x1bshow_scheduled_for_deletion\x18\x02 \x01(\bR\x18showScheduledForDeletion\"l\n" +
+	"\x1bshow_scheduled_for_deletion\x18\x02 \x01(\bR\x18showScheduledForDeletion\"\x84\x01\n" +
 	"\x1dGetAsymmetricKeyByNameRequest\x12/\n" +
 	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
 	"\aprojectR\bparentId\x12\x1a\n" +
-	"\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name\"\xc7\x01\n" +
+	"\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name\x12\x16\n" +
+	"\x06region\x18\x03 \x01(\tR\x06region\"\xdf\x01\n" +
 	"\x19ListAsymmetricKeysRequest\x12/\n" +
+	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
+	"\aprojectR\bparentId\x12\x1b\n" +
+	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\x12=\n" +
+	"\x1bshow_scheduled_for_deletion\x18\x04 \x01(\bR\x18showScheduledForDeletion\x12\x16\n" +
+	"\x06region\x18\x05 \x01(\tR\x06region\"\xd1\x01\n" +
+	"#ListAggregatedAsymmetricKeysRequest\x12/\n" +
 	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
 	"\aprojectR\bparentId\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
@@ -774,7 +879,7 @@ const file_nebius_kms_v1_asymmetric_key_service_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\f\n" +
 	"\n" +
 	"kmsasymkeyR\x02id\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name2\xcc\b\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name2\xbd\t\n" +
 	"\x14AsymmetricKeyService\x12P\n" +
 	"\x06Create\x12).nebius.kms.v1.CreateAsymmetricKeyRequest\x1a\x1b.nebius.common.v1.Operation\x12P\n" +
 	"\x06Update\x12).nebius.kms.v1.UpdateAsymmetricKeyRequest\x1a\x1b.nebius.common.v1.Operation\x12\x7f\n" +
@@ -783,7 +888,8 @@ const file_nebius_kms_v1_asymmetric_key_service_proto_rawDesc = "" +
 	"\x1aDestroyImportedKeyMaterial\x12=.nebius.kms.v1.DestroyAsymmetricKeyImportedKeyMaterialRequest\x1a\x1b.nebius.common.v1.Operation\"\x04\xeaJ\x01\x04\x12K\n" +
 	"\x03Get\x12&.nebius.kms.v1.GetAsymmetricKeyRequest\x1a\x1c.nebius.kms.v1.AsymmetricKey\x12W\n" +
 	"\tGetByName\x12,.nebius.kms.v1.GetAsymmetricKeyByNameRequest\x1a\x1c.nebius.kms.v1.AsymmetricKey\x12[\n" +
-	"\x04List\x12(.nebius.kms.v1.ListAsymmetricKeysRequest\x1a).nebius.kms.v1.ListAsymmetricKeysResponse\x12P\n" +
+	"\x04List\x12(.nebius.kms.v1.ListAsymmetricKeysRequest\x1a).nebius.kms.v1.ListAsymmetricKeysResponse\x12o\n" +
+	"\x0eListAggregated\x122.nebius.kms.v1.ListAggregatedAsymmetricKeysRequest\x1a).nebius.kms.v1.ListAsymmetricKeysResponse\x12P\n" +
 	"\x06Delete\x12).nebius.kms.v1.DeleteAsymmetricKeyRequest\x1a\x1b.nebius.common.v1.Operation\x12j\n" +
 	"\x13UpdateDeletionDelay\x126.nebius.kms.v1.UpdateAsymmetricKeyDeletionDelayRequest\x1a\x1b.nebius.common.v1.Operation\x12T\n" +
 	"\bUndelete\x12+.nebius.kms.v1.UndeleteAsymmetricKeyRequest\x1a\x1b.nebius.common.v1.Operation\x1a\n" +
@@ -802,60 +908,63 @@ func file_nebius_kms_v1_asymmetric_key_service_proto_rawDescGZIP() []byte {
 	return file_nebius_kms_v1_asymmetric_key_service_proto_rawDescData
 }
 
-var file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_nebius_kms_v1_asymmetric_key_service_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_nebius_kms_v1_asymmetric_key_service_proto_goTypes = []any{
 	(*CreateAsymmetricKeyRequest)(nil),                     // 0: nebius.kms.v1.CreateAsymmetricKeyRequest
 	(*UpdateAsymmetricKeyRequest)(nil),                     // 1: nebius.kms.v1.UpdateAsymmetricKeyRequest
 	(*GetAsymmetricKeyRequest)(nil),                        // 2: nebius.kms.v1.GetAsymmetricKeyRequest
 	(*GetAsymmetricKeyByNameRequest)(nil),                  // 3: nebius.kms.v1.GetAsymmetricKeyByNameRequest
 	(*ListAsymmetricKeysRequest)(nil),                      // 4: nebius.kms.v1.ListAsymmetricKeysRequest
-	(*ListAsymmetricKeysResponse)(nil),                     // 5: nebius.kms.v1.ListAsymmetricKeysResponse
-	(*IssueAsymmetricKeyImportParametersRequest)(nil),      // 6: nebius.kms.v1.IssueAsymmetricKeyImportParametersRequest
-	(*ImportAsymmetricKeyKeyMaterialRequest)(nil),          // 7: nebius.kms.v1.ImportAsymmetricKeyKeyMaterialRequest
-	(*DestroyAsymmetricKeyImportedKeyMaterialRequest)(nil), // 8: nebius.kms.v1.DestroyAsymmetricKeyImportedKeyMaterialRequest
-	(*DeleteAsymmetricKeyRequest)(nil),                     // 9: nebius.kms.v1.DeleteAsymmetricKeyRequest
-	(*UpdateAsymmetricKeyDeletionDelayRequest)(nil),        // 10: nebius.kms.v1.UpdateAsymmetricKeyDeletionDelayRequest
-	(*UndeleteAsymmetricKeyRequest)(nil),                   // 11: nebius.kms.v1.UndeleteAsymmetricKeyRequest
-	(*v1.ResourceMetadata)(nil),                            // 12: nebius.common.v1.ResourceMetadata
-	(*AsymmetricKeySpec)(nil),                              // 13: nebius.kms.v1.AsymmetricKeySpec
-	(*AsymmetricKey)(nil),                                  // 14: nebius.kms.v1.AsymmetricKey
-	(WrappingMethod)(0),                                    // 15: nebius.kms.v1.WrappingMethod
-	(*durationpb.Duration)(nil),                            // 16: google.protobuf.Duration
-	(*v1.Operation)(nil),                                   // 17: nebius.common.v1.Operation
-	(*IssueImportParametersResponse)(nil),                  // 18: nebius.kms.v1.IssueImportParametersResponse
+	(*ListAggregatedAsymmetricKeysRequest)(nil),            // 5: nebius.kms.v1.ListAggregatedAsymmetricKeysRequest
+	(*ListAsymmetricKeysResponse)(nil),                     // 6: nebius.kms.v1.ListAsymmetricKeysResponse
+	(*IssueAsymmetricKeyImportParametersRequest)(nil),      // 7: nebius.kms.v1.IssueAsymmetricKeyImportParametersRequest
+	(*ImportAsymmetricKeyKeyMaterialRequest)(nil),          // 8: nebius.kms.v1.ImportAsymmetricKeyKeyMaterialRequest
+	(*DestroyAsymmetricKeyImportedKeyMaterialRequest)(nil), // 9: nebius.kms.v1.DestroyAsymmetricKeyImportedKeyMaterialRequest
+	(*DeleteAsymmetricKeyRequest)(nil),                     // 10: nebius.kms.v1.DeleteAsymmetricKeyRequest
+	(*UpdateAsymmetricKeyDeletionDelayRequest)(nil),        // 11: nebius.kms.v1.UpdateAsymmetricKeyDeletionDelayRequest
+	(*UndeleteAsymmetricKeyRequest)(nil),                   // 12: nebius.kms.v1.UndeleteAsymmetricKeyRequest
+	(*v1.ResourceMetadata)(nil),                            // 13: nebius.common.v1.ResourceMetadata
+	(*AsymmetricKeySpec)(nil),                              // 14: nebius.kms.v1.AsymmetricKeySpec
+	(*AsymmetricKey)(nil),                                  // 15: nebius.kms.v1.AsymmetricKey
+	(WrappingMethod)(0),                                    // 16: nebius.kms.v1.WrappingMethod
+	(*durationpb.Duration)(nil),                            // 17: google.protobuf.Duration
+	(*v1.Operation)(nil),                                   // 18: nebius.common.v1.Operation
+	(*IssueImportParametersResponse)(nil),                  // 19: nebius.kms.v1.IssueImportParametersResponse
 }
 var file_nebius_kms_v1_asymmetric_key_service_proto_depIdxs = []int32{
-	12, // 0: nebius.kms.v1.CreateAsymmetricKeyRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	13, // 1: nebius.kms.v1.CreateAsymmetricKeyRequest.spec:type_name -> nebius.kms.v1.AsymmetricKeySpec
-	12, // 2: nebius.kms.v1.UpdateAsymmetricKeyRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	13, // 3: nebius.kms.v1.UpdateAsymmetricKeyRequest.spec:type_name -> nebius.kms.v1.AsymmetricKeySpec
-	14, // 4: nebius.kms.v1.ListAsymmetricKeysResponse.items:type_name -> nebius.kms.v1.AsymmetricKey
-	15, // 5: nebius.kms.v1.IssueAsymmetricKeyImportParametersRequest.wrapping_method:type_name -> nebius.kms.v1.WrappingMethod
-	16, // 6: nebius.kms.v1.UpdateAsymmetricKeyDeletionDelayRequest.deletion_delay:type_name -> google.protobuf.Duration
+	13, // 0: nebius.kms.v1.CreateAsymmetricKeyRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	14, // 1: nebius.kms.v1.CreateAsymmetricKeyRequest.spec:type_name -> nebius.kms.v1.AsymmetricKeySpec
+	13, // 2: nebius.kms.v1.UpdateAsymmetricKeyRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	14, // 3: nebius.kms.v1.UpdateAsymmetricKeyRequest.spec:type_name -> nebius.kms.v1.AsymmetricKeySpec
+	15, // 4: nebius.kms.v1.ListAsymmetricKeysResponse.items:type_name -> nebius.kms.v1.AsymmetricKey
+	16, // 5: nebius.kms.v1.IssueAsymmetricKeyImportParametersRequest.wrapping_method:type_name -> nebius.kms.v1.WrappingMethod
+	17, // 6: nebius.kms.v1.UpdateAsymmetricKeyDeletionDelayRequest.deletion_delay:type_name -> google.protobuf.Duration
 	0,  // 7: nebius.kms.v1.AsymmetricKeyService.Create:input_type -> nebius.kms.v1.CreateAsymmetricKeyRequest
 	1,  // 8: nebius.kms.v1.AsymmetricKeyService.Update:input_type -> nebius.kms.v1.UpdateAsymmetricKeyRequest
-	6,  // 9: nebius.kms.v1.AsymmetricKeyService.IssueImportParameters:input_type -> nebius.kms.v1.IssueAsymmetricKeyImportParametersRequest
-	7,  // 10: nebius.kms.v1.AsymmetricKeyService.ImportKeyMaterial:input_type -> nebius.kms.v1.ImportAsymmetricKeyKeyMaterialRequest
-	8,  // 11: nebius.kms.v1.AsymmetricKeyService.DestroyImportedKeyMaterial:input_type -> nebius.kms.v1.DestroyAsymmetricKeyImportedKeyMaterialRequest
+	7,  // 9: nebius.kms.v1.AsymmetricKeyService.IssueImportParameters:input_type -> nebius.kms.v1.IssueAsymmetricKeyImportParametersRequest
+	8,  // 10: nebius.kms.v1.AsymmetricKeyService.ImportKeyMaterial:input_type -> nebius.kms.v1.ImportAsymmetricKeyKeyMaterialRequest
+	9,  // 11: nebius.kms.v1.AsymmetricKeyService.DestroyImportedKeyMaterial:input_type -> nebius.kms.v1.DestroyAsymmetricKeyImportedKeyMaterialRequest
 	2,  // 12: nebius.kms.v1.AsymmetricKeyService.Get:input_type -> nebius.kms.v1.GetAsymmetricKeyRequest
 	3,  // 13: nebius.kms.v1.AsymmetricKeyService.GetByName:input_type -> nebius.kms.v1.GetAsymmetricKeyByNameRequest
 	4,  // 14: nebius.kms.v1.AsymmetricKeyService.List:input_type -> nebius.kms.v1.ListAsymmetricKeysRequest
-	9,  // 15: nebius.kms.v1.AsymmetricKeyService.Delete:input_type -> nebius.kms.v1.DeleteAsymmetricKeyRequest
-	10, // 16: nebius.kms.v1.AsymmetricKeyService.UpdateDeletionDelay:input_type -> nebius.kms.v1.UpdateAsymmetricKeyDeletionDelayRequest
-	11, // 17: nebius.kms.v1.AsymmetricKeyService.Undelete:input_type -> nebius.kms.v1.UndeleteAsymmetricKeyRequest
-	17, // 18: nebius.kms.v1.AsymmetricKeyService.Create:output_type -> nebius.common.v1.Operation
-	17, // 19: nebius.kms.v1.AsymmetricKeyService.Update:output_type -> nebius.common.v1.Operation
-	18, // 20: nebius.kms.v1.AsymmetricKeyService.IssueImportParameters:output_type -> nebius.kms.v1.IssueImportParametersResponse
-	17, // 21: nebius.kms.v1.AsymmetricKeyService.ImportKeyMaterial:output_type -> nebius.common.v1.Operation
-	17, // 22: nebius.kms.v1.AsymmetricKeyService.DestroyImportedKeyMaterial:output_type -> nebius.common.v1.Operation
-	14, // 23: nebius.kms.v1.AsymmetricKeyService.Get:output_type -> nebius.kms.v1.AsymmetricKey
-	14, // 24: nebius.kms.v1.AsymmetricKeyService.GetByName:output_type -> nebius.kms.v1.AsymmetricKey
-	5,  // 25: nebius.kms.v1.AsymmetricKeyService.List:output_type -> nebius.kms.v1.ListAsymmetricKeysResponse
-	17, // 26: nebius.kms.v1.AsymmetricKeyService.Delete:output_type -> nebius.common.v1.Operation
-	17, // 27: nebius.kms.v1.AsymmetricKeyService.UpdateDeletionDelay:output_type -> nebius.common.v1.Operation
-	17, // 28: nebius.kms.v1.AsymmetricKeyService.Undelete:output_type -> nebius.common.v1.Operation
-	18, // [18:29] is the sub-list for method output_type
-	7,  // [7:18] is the sub-list for method input_type
+	5,  // 15: nebius.kms.v1.AsymmetricKeyService.ListAggregated:input_type -> nebius.kms.v1.ListAggregatedAsymmetricKeysRequest
+	10, // 16: nebius.kms.v1.AsymmetricKeyService.Delete:input_type -> nebius.kms.v1.DeleteAsymmetricKeyRequest
+	11, // 17: nebius.kms.v1.AsymmetricKeyService.UpdateDeletionDelay:input_type -> nebius.kms.v1.UpdateAsymmetricKeyDeletionDelayRequest
+	12, // 18: nebius.kms.v1.AsymmetricKeyService.Undelete:input_type -> nebius.kms.v1.UndeleteAsymmetricKeyRequest
+	18, // 19: nebius.kms.v1.AsymmetricKeyService.Create:output_type -> nebius.common.v1.Operation
+	18, // 20: nebius.kms.v1.AsymmetricKeyService.Update:output_type -> nebius.common.v1.Operation
+	19, // 21: nebius.kms.v1.AsymmetricKeyService.IssueImportParameters:output_type -> nebius.kms.v1.IssueImportParametersResponse
+	18, // 22: nebius.kms.v1.AsymmetricKeyService.ImportKeyMaterial:output_type -> nebius.common.v1.Operation
+	18, // 23: nebius.kms.v1.AsymmetricKeyService.DestroyImportedKeyMaterial:output_type -> nebius.common.v1.Operation
+	15, // 24: nebius.kms.v1.AsymmetricKeyService.Get:output_type -> nebius.kms.v1.AsymmetricKey
+	15, // 25: nebius.kms.v1.AsymmetricKeyService.GetByName:output_type -> nebius.kms.v1.AsymmetricKey
+	6,  // 26: nebius.kms.v1.AsymmetricKeyService.List:output_type -> nebius.kms.v1.ListAsymmetricKeysResponse
+	6,  // 27: nebius.kms.v1.AsymmetricKeyService.ListAggregated:output_type -> nebius.kms.v1.ListAsymmetricKeysResponse
+	18, // 28: nebius.kms.v1.AsymmetricKeyService.Delete:output_type -> nebius.common.v1.Operation
+	18, // 29: nebius.kms.v1.AsymmetricKeyService.UpdateDeletionDelay:output_type -> nebius.common.v1.Operation
+	18, // 30: nebius.kms.v1.AsymmetricKeyService.Undelete:output_type -> nebius.common.v1.Operation
+	19, // [19:31] is the sub-list for method output_type
+	7,  // [7:19] is the sub-list for method input_type
 	7,  // [7:7] is the sub-list for extension type_name
 	7,  // [7:7] is the sub-list for extension extendee
 	0,  // [0:7] is the sub-list for field type_name
@@ -874,7 +983,7 @@ func file_nebius_kms_v1_asymmetric_key_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nebius_kms_v1_asymmetric_key_service_proto_rawDesc), len(file_nebius_kms_v1_asymmetric_key_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   12,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

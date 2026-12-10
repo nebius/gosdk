@@ -126,9 +126,12 @@ func (x *GetJobRequest) GetView() GetJobRequest_View {
 }
 
 type GetJobByNameRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ParentId      string                 `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	ParentId string                 `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	Name     string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// Region in which to search for the resource, such as `eu-north1` or `us-central1`.
+	// If omitted, the project's region is used.
+	Region        string `protobuf:"bytes,3,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -177,11 +180,21 @@ func (x *GetJobByNameRequest) GetName() string {
 	return ""
 }
 
+func (x *GetJobByNameRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
 type ListJobsRequest struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	ParentId  string                 `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
 	PageSize  int64                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	PageToken string                 `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// Region in which to list jobs, such as `eu-north1` or `us-central1`.
+	// If omitted, the project's region is used.
+	Region string `protobuf:"bytes,4,opt,name=region,proto3" json:"region,omitempty"`
 	// Filters results by exact, case-sensitive metadata.name equality. For example: metadata.name = "training".
 	// The name is a JSON string. Escape double quotes and backslashes with a backslash. Other expressions are invalid.
 	// Results can contain multiple resources with the same name.
@@ -242,7 +255,86 @@ func (x *ListJobsRequest) GetPageToken() string {
 	return ""
 }
 
+func (x *ListJobsRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
 func (x *ListJobsRequest) GetFilter() string {
+	if x != nil {
+		return x.Filter
+	}
+	return ""
+}
+
+type ListAggregatedJobsRequest struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	ParentId  string                 `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	PageSize  int64                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken string                 `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// Filters results by exact, case-sensitive metadata.name equality. For example: metadata.name = "training".
+	// The name is a JSON string. Escape double quotes and backslashes with a backslash. Other expressions are invalid.
+	// Results can contain multiple resources with the same name.
+	// Keep the filter unchanged across pages.
+	Filter        string `protobuf:"bytes,4,opt,name=filter,proto3" json:"filter,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListAggregatedJobsRequest) Reset() {
+	*x = ListAggregatedJobsRequest{}
+	mi := &file_nebius_ai_v1_job_service_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAggregatedJobsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAggregatedJobsRequest) ProtoMessage() {}
+
+func (x *ListAggregatedJobsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_ai_v1_job_service_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAggregatedJobsRequest.ProtoReflect.Descriptor instead.
+func (*ListAggregatedJobsRequest) Descriptor() ([]byte, []int) {
+	return file_nebius_ai_v1_job_service_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *ListAggregatedJobsRequest) GetParentId() string {
+	if x != nil {
+		return x.ParentId
+	}
+	return ""
+}
+
+func (x *ListAggregatedJobsRequest) GetPageSize() int64 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListAggregatedJobsRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
+func (x *ListAggregatedJobsRequest) GetFilter() string {
 	if x != nil {
 		return x.Filter
 	}
@@ -261,7 +353,7 @@ type CreateJobRequest struct {
 
 func (x *CreateJobRequest) Reset() {
 	*x = CreateJobRequest{}
-	mi := &file_nebius_ai_v1_job_service_proto_msgTypes[3]
+	mi := &file_nebius_ai_v1_job_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -273,7 +365,7 @@ func (x *CreateJobRequest) String() string {
 func (*CreateJobRequest) ProtoMessage() {}
 
 func (x *CreateJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_ai_v1_job_service_proto_msgTypes[3]
+	mi := &file_nebius_ai_v1_job_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -286,7 +378,7 @@ func (x *CreateJobRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateJobRequest.ProtoReflect.Descriptor instead.
 func (*CreateJobRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_ai_v1_job_service_proto_rawDescGZIP(), []int{3}
+	return file_nebius_ai_v1_job_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *CreateJobRequest) GetMetadata() *v1.ResourceMetadata {
@@ -319,7 +411,7 @@ type DeleteJobRequest struct {
 
 func (x *DeleteJobRequest) Reset() {
 	*x = DeleteJobRequest{}
-	mi := &file_nebius_ai_v1_job_service_proto_msgTypes[4]
+	mi := &file_nebius_ai_v1_job_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -331,7 +423,7 @@ func (x *DeleteJobRequest) String() string {
 func (*DeleteJobRequest) ProtoMessage() {}
 
 func (x *DeleteJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_ai_v1_job_service_proto_msgTypes[4]
+	mi := &file_nebius_ai_v1_job_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -344,7 +436,7 @@ func (x *DeleteJobRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteJobRequest.ProtoReflect.Descriptor instead.
 func (*DeleteJobRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_ai_v1_job_service_proto_rawDescGZIP(), []int{4}
+	return file_nebius_ai_v1_job_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *DeleteJobRequest) GetId() string {
@@ -363,7 +455,7 @@ type CancelJobRequest struct {
 
 func (x *CancelJobRequest) Reset() {
 	*x = CancelJobRequest{}
-	mi := &file_nebius_ai_v1_job_service_proto_msgTypes[5]
+	mi := &file_nebius_ai_v1_job_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -375,7 +467,7 @@ func (x *CancelJobRequest) String() string {
 func (*CancelJobRequest) ProtoMessage() {}
 
 func (x *CancelJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_ai_v1_job_service_proto_msgTypes[5]
+	mi := &file_nebius_ai_v1_job_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -388,7 +480,7 @@ func (x *CancelJobRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelJobRequest.ProtoReflect.Descriptor instead.
 func (*CancelJobRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_ai_v1_job_service_proto_rawDescGZIP(), []int{5}
+	return file_nebius_ai_v1_job_service_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *CancelJobRequest) GetId() string {
@@ -407,7 +499,7 @@ type RestartJobRequest struct {
 
 func (x *RestartJobRequest) Reset() {
 	*x = RestartJobRequest{}
-	mi := &file_nebius_ai_v1_job_service_proto_msgTypes[6]
+	mi := &file_nebius_ai_v1_job_service_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -419,7 +511,7 @@ func (x *RestartJobRequest) String() string {
 func (*RestartJobRequest) ProtoMessage() {}
 
 func (x *RestartJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_ai_v1_job_service_proto_msgTypes[6]
+	mi := &file_nebius_ai_v1_job_service_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -432,7 +524,7 @@ func (x *RestartJobRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestartJobRequest.ProtoReflect.Descriptor instead.
 func (*RestartJobRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_ai_v1_job_service_proto_rawDescGZIP(), []int{6}
+	return file_nebius_ai_v1_job_service_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *RestartJobRequest) GetId() string {
@@ -452,7 +544,7 @@ type ListJobsResponse struct {
 
 func (x *ListJobsResponse) Reset() {
 	*x = ListJobsResponse{}
-	mi := &file_nebius_ai_v1_job_service_proto_msgTypes[7]
+	mi := &file_nebius_ai_v1_job_service_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -464,7 +556,7 @@ func (x *ListJobsResponse) String() string {
 func (*ListJobsResponse) ProtoMessage() {}
 
 func (x *ListJobsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_ai_v1_job_service_proto_msgTypes[7]
+	mi := &file_nebius_ai_v1_job_service_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -477,7 +569,7 @@ func (x *ListJobsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListJobsResponse.ProtoReflect.Descriptor instead.
 func (*ListJobsResponse) Descriptor() ([]byte, []int) {
-	return file_nebius_ai_v1_job_service_proto_rawDescGZIP(), []int{7}
+	return file_nebius_ai_v1_job_service_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ListJobsResponse) GetItems() []*Job {
@@ -506,18 +598,27 @@ const file_nebius_ai_v1_job_service_proto_rawDesc = "" +
 	"\x04View\x12\x14\n" +
 	"\x10VIEW_UNSPECIFIED\x10\x00\x12\n" +
 	"\n" +
-	"\x06SECRET\x10\x01\"b\n" +
+	"\x06SECRET\x10\x01\"z\n" +
 	"\x13GetJobByNameRequest\x12/\n" +
 	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
 	"\aprojectR\bparentId\x12\x1a\n" +
-	"\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name\"\x96\x01\n" +
+	"\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name\x12\x16\n" +
+	"\x06region\x18\x03 \x01(\tR\x06region\"\xae\x01\n" +
 	"\x0fListJobsRequest\x12/\n" +
 	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
 	"\aprojectR\bparentId\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
 	"\n" +
 	"page_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n" +
-	"\x06filter\x18\x05 \x01(\tR\x06filter\"\x95\x03\n" +
+	"\x06region\x18\x04 \x01(\tR\x06region\x12\x16\n" +
+	"\x06filter\x18\x05 \x01(\tR\x06filter\"\xa0\x01\n" +
+	"\x19ListAggregatedJobsRequest\x12/\n" +
+	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
+	"\aprojectR\bparentId\x12\x1b\n" +
+	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n" +
+	"\x06filter\x18\x04 \x01(\tR\x06filter\"\x95\x03\n" +
 	"\x10CreateJobRequest\x12R\n" +
 	"\bmetadata\x18\x01 \x01(\v2\".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\aprojectR\bmetadata\x121\n" +
 	"\x04spec\x18\x02 \x01(\v2\x15.nebius.ai.v1.JobSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12\x17\n" +
@@ -534,14 +635,15 @@ const file_nebius_ai_v1_job_service_proto_rawDesc = "" +
 	"\x05aijobR\x02id\"c\n" +
 	"\x10ListJobsResponse\x12'\n" +
 	"\x05items\x18\x01 \x03(\v2\x11.nebius.ai.v1.JobR\x05items\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xb6\x05\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\x91\x06\n" +
 	"\n" +
 	"JobService\x125\n" +
 	"\x03Get\x12\x1b.nebius.ai.v1.GetJobRequest\x1a\x11.nebius.ai.v1.Job\x12\xfe\x01\n" +
 	"\tGetByName\x12!.nebius.ai.v1.GetJobByNameRequest\x1a\x11.nebius.ai.v1.Job\"\xba\x01\xd2J\xb3\x01\n" +
 	"\n" +
 	"2027-02-01\x12\xa4\x01Use List with filter = 'metadata.name = \"name\"'. In the CLI, use list --filter. Matching is exact and case-sensitive; duplicate names can return multiple resources.\x88\x02\x01\x12E\n" +
-	"\x04List\x12\x1d.nebius.ai.v1.ListJobsRequest\x1a\x1e.nebius.ai.v1.ListJobsResponse\x12E\n" +
+	"\x04List\x12\x1d.nebius.ai.v1.ListJobsRequest\x1a\x1e.nebius.ai.v1.ListJobsResponse\x12Y\n" +
+	"\x0eListAggregated\x12'.nebius.ai.v1.ListAggregatedJobsRequest\x1a\x1e.nebius.ai.v1.ListJobsResponse\x12E\n" +
 	"\x06Create\x12\x1e.nebius.ai.v1.CreateJobRequest\x1a\x1b.nebius.common.v1.Operation\x12E\n" +
 	"\x06Delete\x12\x1e.nebius.ai.v1.DeleteJobRequest\x1a\x1b.nebius.common.v1.Operation\x12E\n" +
 	"\x06Cancel\x12\x1e.nebius.ai.v1.CancelJobRequest\x1a\x1b.nebius.common.v1.Operation\x12G\n" +
@@ -561,43 +663,46 @@ func file_nebius_ai_v1_job_service_proto_rawDescGZIP() []byte {
 }
 
 var file_nebius_ai_v1_job_service_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_nebius_ai_v1_job_service_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_nebius_ai_v1_job_service_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_nebius_ai_v1_job_service_proto_goTypes = []any{
-	(GetJobRequest_View)(0),     // 0: nebius.ai.v1.GetJobRequest.View
-	(*GetJobRequest)(nil),       // 1: nebius.ai.v1.GetJobRequest
-	(*GetJobByNameRequest)(nil), // 2: nebius.ai.v1.GetJobByNameRequest
-	(*ListJobsRequest)(nil),     // 3: nebius.ai.v1.ListJobsRequest
-	(*CreateJobRequest)(nil),    // 4: nebius.ai.v1.CreateJobRequest
-	(*DeleteJobRequest)(nil),    // 5: nebius.ai.v1.DeleteJobRequest
-	(*CancelJobRequest)(nil),    // 6: nebius.ai.v1.CancelJobRequest
-	(*RestartJobRequest)(nil),   // 7: nebius.ai.v1.RestartJobRequest
-	(*ListJobsResponse)(nil),    // 8: nebius.ai.v1.ListJobsResponse
-	(*v1.ResourceMetadata)(nil), // 9: nebius.common.v1.ResourceMetadata
-	(*JobSpec)(nil),             // 10: nebius.ai.v1.JobSpec
-	(*Job)(nil),                 // 11: nebius.ai.v1.Job
-	(*v1.Operation)(nil),        // 12: nebius.common.v1.Operation
+	(GetJobRequest_View)(0),           // 0: nebius.ai.v1.GetJobRequest.View
+	(*GetJobRequest)(nil),             // 1: nebius.ai.v1.GetJobRequest
+	(*GetJobByNameRequest)(nil),       // 2: nebius.ai.v1.GetJobByNameRequest
+	(*ListJobsRequest)(nil),           // 3: nebius.ai.v1.ListJobsRequest
+	(*ListAggregatedJobsRequest)(nil), // 4: nebius.ai.v1.ListAggregatedJobsRequest
+	(*CreateJobRequest)(nil),          // 5: nebius.ai.v1.CreateJobRequest
+	(*DeleteJobRequest)(nil),          // 6: nebius.ai.v1.DeleteJobRequest
+	(*CancelJobRequest)(nil),          // 7: nebius.ai.v1.CancelJobRequest
+	(*RestartJobRequest)(nil),         // 8: nebius.ai.v1.RestartJobRequest
+	(*ListJobsResponse)(nil),          // 9: nebius.ai.v1.ListJobsResponse
+	(*v1.ResourceMetadata)(nil),       // 10: nebius.common.v1.ResourceMetadata
+	(*JobSpec)(nil),                   // 11: nebius.ai.v1.JobSpec
+	(*Job)(nil),                       // 12: nebius.ai.v1.Job
+	(*v1.Operation)(nil),              // 13: nebius.common.v1.Operation
 }
 var file_nebius_ai_v1_job_service_proto_depIdxs = []int32{
 	0,  // 0: nebius.ai.v1.GetJobRequest.view:type_name -> nebius.ai.v1.GetJobRequest.View
-	9,  // 1: nebius.ai.v1.CreateJobRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	10, // 2: nebius.ai.v1.CreateJobRequest.spec:type_name -> nebius.ai.v1.JobSpec
-	11, // 3: nebius.ai.v1.ListJobsResponse.items:type_name -> nebius.ai.v1.Job
+	10, // 1: nebius.ai.v1.CreateJobRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	11, // 2: nebius.ai.v1.CreateJobRequest.spec:type_name -> nebius.ai.v1.JobSpec
+	12, // 3: nebius.ai.v1.ListJobsResponse.items:type_name -> nebius.ai.v1.Job
 	1,  // 4: nebius.ai.v1.JobService.Get:input_type -> nebius.ai.v1.GetJobRequest
 	2,  // 5: nebius.ai.v1.JobService.GetByName:input_type -> nebius.ai.v1.GetJobByNameRequest
 	3,  // 6: nebius.ai.v1.JobService.List:input_type -> nebius.ai.v1.ListJobsRequest
-	4,  // 7: nebius.ai.v1.JobService.Create:input_type -> nebius.ai.v1.CreateJobRequest
-	5,  // 8: nebius.ai.v1.JobService.Delete:input_type -> nebius.ai.v1.DeleteJobRequest
-	6,  // 9: nebius.ai.v1.JobService.Cancel:input_type -> nebius.ai.v1.CancelJobRequest
-	7,  // 10: nebius.ai.v1.JobService.Restart:input_type -> nebius.ai.v1.RestartJobRequest
-	11, // 11: nebius.ai.v1.JobService.Get:output_type -> nebius.ai.v1.Job
-	11, // 12: nebius.ai.v1.JobService.GetByName:output_type -> nebius.ai.v1.Job
-	8,  // 13: nebius.ai.v1.JobService.List:output_type -> nebius.ai.v1.ListJobsResponse
-	12, // 14: nebius.ai.v1.JobService.Create:output_type -> nebius.common.v1.Operation
-	12, // 15: nebius.ai.v1.JobService.Delete:output_type -> nebius.common.v1.Operation
-	12, // 16: nebius.ai.v1.JobService.Cancel:output_type -> nebius.common.v1.Operation
-	12, // 17: nebius.ai.v1.JobService.Restart:output_type -> nebius.common.v1.Operation
-	11, // [11:18] is the sub-list for method output_type
-	4,  // [4:11] is the sub-list for method input_type
+	4,  // 7: nebius.ai.v1.JobService.ListAggregated:input_type -> nebius.ai.v1.ListAggregatedJobsRequest
+	5,  // 8: nebius.ai.v1.JobService.Create:input_type -> nebius.ai.v1.CreateJobRequest
+	6,  // 9: nebius.ai.v1.JobService.Delete:input_type -> nebius.ai.v1.DeleteJobRequest
+	7,  // 10: nebius.ai.v1.JobService.Cancel:input_type -> nebius.ai.v1.CancelJobRequest
+	8,  // 11: nebius.ai.v1.JobService.Restart:input_type -> nebius.ai.v1.RestartJobRequest
+	12, // 12: nebius.ai.v1.JobService.Get:output_type -> nebius.ai.v1.Job
+	12, // 13: nebius.ai.v1.JobService.GetByName:output_type -> nebius.ai.v1.Job
+	9,  // 14: nebius.ai.v1.JobService.List:output_type -> nebius.ai.v1.ListJobsResponse
+	9,  // 15: nebius.ai.v1.JobService.ListAggregated:output_type -> nebius.ai.v1.ListJobsResponse
+	13, // 16: nebius.ai.v1.JobService.Create:output_type -> nebius.common.v1.Operation
+	13, // 17: nebius.ai.v1.JobService.Delete:output_type -> nebius.common.v1.Operation
+	13, // 18: nebius.ai.v1.JobService.Cancel:output_type -> nebius.common.v1.Operation
+	13, // 19: nebius.ai.v1.JobService.Restart:output_type -> nebius.common.v1.Operation
+	12, // [12:20] is the sub-list for method output_type
+	4,  // [4:12] is the sub-list for method input_type
 	4,  // [4:4] is the sub-list for extension type_name
 	4,  // [4:4] is the sub-list for extension extendee
 	0,  // [0:4] is the sub-list for field type_name
@@ -615,7 +720,7 @@ func file_nebius_ai_v1_job_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nebius_ai_v1_job_service_proto_rawDesc), len(file_nebius_ai_v1_job_service_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   8,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

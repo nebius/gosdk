@@ -20,13 +20,14 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	SecretService_Create_FullMethodName    = "/nebius.secretstash.v1.SecretService/Create"
-	SecretService_Update_FullMethodName    = "/nebius.secretstash.v1.SecretService/Update"
-	SecretService_Get_FullMethodName       = "/nebius.secretstash.v1.SecretService/Get"
-	SecretService_GetByName_FullMethodName = "/nebius.secretstash.v1.SecretService/GetByName"
-	SecretService_List_FullMethodName      = "/nebius.secretstash.v1.SecretService/List"
-	SecretService_Delete_FullMethodName    = "/nebius.secretstash.v1.SecretService/Delete"
-	SecretService_Undelete_FullMethodName  = "/nebius.secretstash.v1.SecretService/Undelete"
+	SecretService_Create_FullMethodName         = "/nebius.secretstash.v1.SecretService/Create"
+	SecretService_Update_FullMethodName         = "/nebius.secretstash.v1.SecretService/Update"
+	SecretService_Get_FullMethodName            = "/nebius.secretstash.v1.SecretService/Get"
+	SecretService_GetByName_FullMethodName      = "/nebius.secretstash.v1.SecretService/GetByName"
+	SecretService_List_FullMethodName           = "/nebius.secretstash.v1.SecretService/List"
+	SecretService_ListAggregated_FullMethodName = "/nebius.secretstash.v1.SecretService/ListAggregated"
+	SecretService_Delete_FullMethodName         = "/nebius.secretstash.v1.SecretService/Delete"
+	SecretService_Undelete_FullMethodName       = "/nebius.secretstash.v1.SecretService/Undelete"
 )
 
 // SecretServiceClient is the client API for SecretService service.
@@ -43,6 +44,9 @@ type SecretServiceClient interface {
 	GetByName(ctx context.Context, in *GetSecretByNameRequest, opts ...grpc.CallOption) (*Secret, error)
 	// Lists secrets in the specified parent. Excludes secret payloads.
 	List(ctx context.Context, in *ListSecretsRequest, opts ...grpc.CallOption) (*ListSecretsResponse, error)
+	// Lists secrets within the specified parent across available regions.
+	// Excludes secret payloads.
+	ListAggregated(ctx context.Context, in *ListAggregatedSecretsRequest, opts ...grpc.CallOption) (*ListSecretsResponse, error)
 	// Soft delete secret
 	Delete(ctx context.Context, in *DeleteSecretRequest, opts ...grpc.CallOption) (*v1.Operation, error)
 	// Undelete secret version
@@ -102,6 +106,15 @@ func (c *secretServiceClient) List(ctx context.Context, in *ListSecretsRequest, 
 	return out, nil
 }
 
+func (c *secretServiceClient) ListAggregated(ctx context.Context, in *ListAggregatedSecretsRequest, opts ...grpc.CallOption) (*ListSecretsResponse, error) {
+	out := new(ListSecretsResponse)
+	err := c.cc.Invoke(ctx, SecretService_ListAggregated_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *secretServiceClient) Delete(ctx context.Context, in *DeleteSecretRequest, opts ...grpc.CallOption) (*v1.Operation, error) {
 	out := new(v1.Operation)
 	err := c.cc.Invoke(ctx, SecretService_Delete_FullMethodName, in, out, opts...)
@@ -134,6 +147,9 @@ type SecretServiceServer interface {
 	GetByName(context.Context, *GetSecretByNameRequest) (*Secret, error)
 	// Lists secrets in the specified parent. Excludes secret payloads.
 	List(context.Context, *ListSecretsRequest) (*ListSecretsResponse, error)
+	// Lists secrets within the specified parent across available regions.
+	// Excludes secret payloads.
+	ListAggregated(context.Context, *ListAggregatedSecretsRequest) (*ListSecretsResponse, error)
 	// Soft delete secret
 	Delete(context.Context, *DeleteSecretRequest) (*v1.Operation, error)
 	// Undelete secret version
@@ -158,6 +174,9 @@ func (UnimplementedSecretServiceServer) GetByName(context.Context, *GetSecretByN
 }
 func (UnimplementedSecretServiceServer) List(context.Context, *ListSecretsRequest) (*ListSecretsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedSecretServiceServer) ListAggregated(context.Context, *ListAggregatedSecretsRequest) (*ListSecretsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListAggregated not implemented")
 }
 func (UnimplementedSecretServiceServer) Delete(context.Context, *DeleteSecretRequest) (*v1.Operation, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Delete not implemented")
@@ -267,6 +286,24 @@ func _SecretService_List_Handler(srv interface{}, ctx context.Context, dec func(
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SecretService_ListAggregated_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAggregatedSecretsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SecretServiceServer).ListAggregated(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SecretService_ListAggregated_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SecretServiceServer).ListAggregated(ctx, req.(*ListAggregatedSecretsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SecretService_Delete_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(DeleteSecretRequest)
 	if err := dec(in); err != nil {
@@ -329,6 +366,10 @@ var SecretService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "List",
 			Handler:    _SecretService_List_Handler,
+		},
+		{
+			MethodName: "ListAggregated",
+			Handler:    _SecretService_ListAggregated_Handler,
 		},
 		{
 			MethodName: "Delete",

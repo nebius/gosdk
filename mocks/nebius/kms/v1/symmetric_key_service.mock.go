@@ -483,6 +483,50 @@ func (c *MockSymmetricKeyServiceListCall) DoAndReturn(f func(context.Context, *v
 	return c
 }
 
+// ListAggregated mocks base method.
+func (m *MockSymmetricKeyService) ListAggregated(arg0 context.Context, arg1 *v10.ListAggregatedSymmetricKeysRequest, arg2 ...grpc.CallOption) (*v10.ListSymmetricKeysResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{arg0, arg1}
+	for _, a := range arg2 {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "ListAggregated", varargs...)
+	ret0, _ := ret[0].(*v10.ListSymmetricKeysResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListAggregated indicates an expected call of ListAggregated.
+func (mr *MockSymmetricKeyServiceMockRecorder) ListAggregated(arg0, arg1 any, arg2 ...any) *MockSymmetricKeyServiceListAggregatedCall {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{arg0, arg1}, arg2...)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListAggregated", reflect.TypeOf((*MockSymmetricKeyService)(nil).ListAggregated), varargs...)
+	return &MockSymmetricKeyServiceListAggregatedCall{Call: call}
+}
+
+// MockSymmetricKeyServiceListAggregatedCall wrap *gomock.Call
+type MockSymmetricKeyServiceListAggregatedCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockSymmetricKeyServiceListAggregatedCall) Return(arg0 *v10.ListSymmetricKeysResponse, arg1 error) *MockSymmetricKeyServiceListAggregatedCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockSymmetricKeyServiceListAggregatedCall) Do(f func(context.Context, *v10.ListAggregatedSymmetricKeysRequest, ...grpc.CallOption) (*v10.ListSymmetricKeysResponse, error)) *MockSymmetricKeyServiceListAggregatedCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockSymmetricKeyServiceListAggregatedCall) DoAndReturn(f func(context.Context, *v10.ListAggregatedSymmetricKeysRequest, ...grpc.CallOption) (*v10.ListSymmetricKeysResponse, error)) *MockSymmetricKeyServiceListAggregatedCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
 // ListOperations mocks base method.
 func (m *MockSymmetricKeyService) ListOperations(arg0 context.Context, arg1 *v1.ListOperationsRequest, arg2 ...grpc.CallOption) (*v1.ListOperationsResponse, error) {
 	m.ctrl.T.Helper()

@@ -30,6 +30,7 @@ type JobService interface {
 	GetByName(context.Context, *v1.GetJobByNameRequest, ...grpc.CallOption) (*v1.Job, error)
 	List(context.Context, *v1.ListJobsRequest, ...grpc.CallOption) (*v1.ListJobsResponse, error)
 	Filter(context.Context, *v1.ListJobsRequest, ...grpc.CallOption) iter.Seq2[*v1.Job, error]
+	ListAggregated(context.Context, *v1.ListAggregatedJobsRequest, ...grpc.CallOption) (*v1.ListJobsResponse, error)
 	Create(context.Context, *v1.CreateJobRequest, ...grpc.CallOption) (operations.Operation, error)
 	Delete(context.Context, *v1.DeleteJobRequest, ...grpc.CallOption) (operations.Operation, error)
 	Cancel(context.Context, *v1.CancelJobRequest, ...grpc.CallOption) (operations.Operation, error)
@@ -144,6 +145,35 @@ func (s jobService) Filter(ctx context.Context, request *v1.ListJobsRequest, opt
 			req.PageToken = res.GetNextPageToken()
 		}
 	}
+}
+
+func (s jobService) ListAggregated(ctx context.Context, request *v1.ListAggregatedJobsRequest, opts ...grpc.CallOption) (
+	*v1.ListJobsResponse,
+	error,
+) {
+	if request.GetParentId() == "" {
+		if parentID := s.sdk.ParentID(); parentID != "" {
+			if check_nid.IsNIDAllowedForAutoFill(parentID, []string{"project"}) {
+				request.ParentId = parentID
+			}
+		}
+		if request.GetParentId() == "" {
+			if tenantID := s.sdk.TenantID(); tenantID != "" {
+				if check_nid.IsNIDAllowedForAutoFill(tenantID, []string{"project"}) {
+					request.ParentId = tenantID
+				}
+			}
+		}
+	}
+	address, err := s.sdk.Resolve(ctx, JobServiceID)
+	if err != nil {
+		return nil, err
+	}
+	con, err := s.sdk.Dial(ctx, address)
+	if err != nil {
+		return nil, err
+	}
+	return v1.NewJobServiceClient(con).ListAggregated(ctx, request, opts...)
 }
 
 func (s jobService) Create(ctx context.Context, request *v1.CreateJobRequest, opts ...grpc.CallOption) (

@@ -8,6 +8,9 @@ package v1
 // func (x *ListDisksRequest) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListDisksRequest) LogValue() slog.Value // is not generated as no sensitive fields found
 
+// func (x *ListAggregatedDisksRequest) Sanitize()            // is not generated as no sensitive fields found
+// func (x *ListAggregatedDisksRequest) LogValue() slog.Value // is not generated as no sensitive fields found
+
 // func (x *CreateDiskRequest) Sanitize()            // is not generated as no sensitive fields found
 // func (x *CreateDiskRequest) LogValue() slog.Value // is not generated as no sensitive fields found
 

@@ -351,6 +351,50 @@ func (c *MockDevlabServiceListCall) DoAndReturn(f func(context.Context, *v1.List
 	return c
 }
 
+// ListAggregated mocks base method.
+func (m *MockDevlabService) ListAggregated(arg0 context.Context, arg1 *v1.ListAggregatedDevlabsRequest, arg2 ...grpc.CallOption) (*v1.ListDevlabsResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{arg0, arg1}
+	for _, a := range arg2 {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "ListAggregated", varargs...)
+	ret0, _ := ret[0].(*v1.ListDevlabsResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListAggregated indicates an expected call of ListAggregated.
+func (mr *MockDevlabServiceMockRecorder) ListAggregated(arg0, arg1 any, arg2 ...any) *MockDevlabServiceListAggregatedCall {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{arg0, arg1}, arg2...)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListAggregated", reflect.TypeOf((*MockDevlabService)(nil).ListAggregated), varargs...)
+	return &MockDevlabServiceListAggregatedCall{Call: call}
+}
+
+// MockDevlabServiceListAggregatedCall wrap *gomock.Call
+type MockDevlabServiceListAggregatedCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockDevlabServiceListAggregatedCall) Return(arg0 *v1.ListDevlabsResponse, arg1 error) *MockDevlabServiceListAggregatedCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockDevlabServiceListAggregatedCall) Do(f func(context.Context, *v1.ListAggregatedDevlabsRequest, ...grpc.CallOption) (*v1.ListDevlabsResponse, error)) *MockDevlabServiceListAggregatedCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockDevlabServiceListAggregatedCall) DoAndReturn(f func(context.Context, *v1.ListAggregatedDevlabsRequest, ...grpc.CallOption) (*v1.ListDevlabsResponse, error)) *MockDevlabServiceListAggregatedCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
 // ListOperations mocks base method.
 func (m *MockDevlabService) ListOperations(arg0 context.Context, arg1 *v10.ListOperationsRequest, arg2 ...grpc.CallOption) (*v10.ListOperationsResponse, error) {
 	m.ctrl.T.Helper()

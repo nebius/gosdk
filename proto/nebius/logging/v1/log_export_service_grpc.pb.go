@@ -21,10 +21,11 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	LogExportService_ExportLogs_FullMethodName       = "/nebius.logging.v1.LogExportService/ExportLogs"
-	LogExportService_GetExportInfo_FullMethodName    = "/nebius.logging.v1.LogExportService/GetExportInfo"
-	LogExportService_ListExports_FullMethodName      = "/nebius.logging.v1.LogExportService/ListExports"
-	LogExportService_CancelExportLogs_FullMethodName = "/nebius.logging.v1.LogExportService/CancelExportLogs"
+	LogExportService_ExportLogs_FullMethodName            = "/nebius.logging.v1.LogExportService/ExportLogs"
+	LogExportService_GetExportInfo_FullMethodName         = "/nebius.logging.v1.LogExportService/GetExportInfo"
+	LogExportService_ListExports_FullMethodName           = "/nebius.logging.v1.LogExportService/ListExports"
+	LogExportService_ListExportsAggregated_FullMethodName = "/nebius.logging.v1.LogExportService/ListExportsAggregated"
+	LogExportService_CancelExportLogs_FullMethodName      = "/nebius.logging.v1.LogExportService/CancelExportLogs"
 )
 
 // LogExportServiceClient is the client API for LogExportService service.
@@ -37,6 +38,9 @@ type LogExportServiceClient interface {
 	GetExportInfo(ctx context.Context, in *GetExportInfoRequest, opts ...grpc.CallOption) (*ExportStatus, error)
 	// Lists export operations within the specified parent.
 	ListExports(ctx context.Context, in *ListExportsRequest, opts ...grpc.CallOption) (*ListExportsResponse, error)
+	// Lists export operations within the specified parent across available regions.
+	// The newest operations come first.
+	ListExportsAggregated(ctx context.Context, in *ListExportsAggregatedRequest, opts ...grpc.CallOption) (*ListExportsResponse, error)
 	// Cancel an in-progress export operation by its ID. Has no effect on exports that have already finished or failed.
 	CancelExportLogs(ctx context.Context, in *CancelExportLogsRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 }
@@ -76,6 +80,15 @@ func (c *logExportServiceClient) ListExports(ctx context.Context, in *ListExport
 	return out, nil
 }
 
+func (c *logExportServiceClient) ListExportsAggregated(ctx context.Context, in *ListExportsAggregatedRequest, opts ...grpc.CallOption) (*ListExportsResponse, error) {
+	out := new(ListExportsResponse)
+	err := c.cc.Invoke(ctx, LogExportService_ListExportsAggregated_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *logExportServiceClient) CancelExportLogs(ctx context.Context, in *CancelExportLogsRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	out := new(emptypb.Empty)
 	err := c.cc.Invoke(ctx, LogExportService_CancelExportLogs_FullMethodName, in, out, opts...)
@@ -95,6 +108,9 @@ type LogExportServiceServer interface {
 	GetExportInfo(context.Context, *GetExportInfoRequest) (*ExportStatus, error)
 	// Lists export operations within the specified parent.
 	ListExports(context.Context, *ListExportsRequest) (*ListExportsResponse, error)
+	// Lists export operations within the specified parent across available regions.
+	// The newest operations come first.
+	ListExportsAggregated(context.Context, *ListExportsAggregatedRequest) (*ListExportsResponse, error)
 	// Cancel an in-progress export operation by its ID. Has no effect on exports that have already finished or failed.
 	CancelExportLogs(context.Context, *CancelExportLogsRequest) (*emptypb.Empty, error)
 }
@@ -111,6 +127,9 @@ func (UnimplementedLogExportServiceServer) GetExportInfo(context.Context, *GetEx
 }
 func (UnimplementedLogExportServiceServer) ListExports(context.Context, *ListExportsRequest) (*ListExportsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListExports not implemented")
+}
+func (UnimplementedLogExportServiceServer) ListExportsAggregated(context.Context, *ListExportsAggregatedRequest) (*ListExportsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListExportsAggregated not implemented")
 }
 func (UnimplementedLogExportServiceServer) CancelExportLogs(context.Context, *CancelExportLogsRequest) (*emptypb.Empty, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CancelExportLogs not implemented")
@@ -181,6 +200,24 @@ func _LogExportService_ListExports_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
+func _LogExportService_ListExportsAggregated_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListExportsAggregatedRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LogExportServiceServer).ListExportsAggregated(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LogExportService_ListExportsAggregated_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LogExportServiceServer).ListExportsAggregated(ctx, req.(*ListExportsAggregatedRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _LogExportService_CancelExportLogs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CancelExportLogsRequest)
 	if err := dec(in); err != nil {
@@ -217,6 +254,10 @@ var LogExportService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListExports",
 			Handler:    _LogExportService_ListExports_Handler,
+		},
+		{
+			MethodName: "ListExportsAggregated",
+			Handler:    _LogExportService_ListExportsAggregated_Handler,
 		},
 		{
 			MethodName: "CancelExportLogs",

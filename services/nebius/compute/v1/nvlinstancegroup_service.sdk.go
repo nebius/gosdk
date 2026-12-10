@@ -32,6 +32,7 @@ type NVLInstanceGroupService interface {
 	GetByName(context.Context, *v11.GetByNameRequest, ...grpc.CallOption) (*v1.NVLInstanceGroup, error)
 	List(context.Context, *v1.ListNVLInstanceGroupsRequest, ...grpc.CallOption) (*v1.ListNVLInstanceGroupsResponse, error)
 	Filter(context.Context, *v1.ListNVLInstanceGroupsRequest, ...grpc.CallOption) iter.Seq2[*v1.NVLInstanceGroup, error]
+	ListAggregated(context.Context, *v1.ListAggregatedNVLInstanceGroupsRequest, ...grpc.CallOption) (*v1.ListNVLInstanceGroupsResponse, error)
 	Update(context.Context, *v1.UpdateNVLInstanceGroupRequest, ...grpc.CallOption) (operations.Operation, error)
 	Delete(context.Context, *v1.DeleteNVLInstanceGroupRequest, ...grpc.CallOption) (operations.Operation, error)
 	GetOperation(context.Context, *v11.GetOperationRequest, ...grpc.CallOption) (operations.Operation, error)
@@ -185,6 +186,35 @@ func (s nVLInstanceGroupService) Filter(ctx context.Context, request *v1.ListNVL
 			req.PageToken = res.GetNextPageToken()
 		}
 	}
+}
+
+func (s nVLInstanceGroupService) ListAggregated(ctx context.Context, request *v1.ListAggregatedNVLInstanceGroupsRequest, opts ...grpc.CallOption) (
+	*v1.ListNVLInstanceGroupsResponse,
+	error,
+) {
+	if request.GetParentId() == "" {
+		if parentID := s.sdk.ParentID(); parentID != "" {
+			if check_nid.IsNIDAllowedForAutoFill(parentID, []string{"project"}) {
+				request.ParentId = parentID
+			}
+		}
+		if request.GetParentId() == "" {
+			if tenantID := s.sdk.TenantID(); tenantID != "" {
+				if check_nid.IsNIDAllowedForAutoFill(tenantID, []string{"project"}) {
+					request.ParentId = tenantID
+				}
+			}
+		}
+	}
+	address, err := s.sdk.Resolve(ctx, NVLInstanceGroupServiceID)
+	if err != nil {
+		return nil, err
+	}
+	con, err := s.sdk.Dial(ctx, address)
+	if err != nil {
+		return nil, err
+	}
+	return v1.NewNVLInstanceGroupServiceClient(con).ListAggregated(ctx, request, opts...)
 }
 
 func (s nVLInstanceGroupService) Update(ctx context.Context, request *v1.UpdateNVLInstanceGroupRequest, opts ...grpc.CallOption) (

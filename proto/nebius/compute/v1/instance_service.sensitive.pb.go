@@ -15,6 +15,9 @@ import (
 // func (x *ListInstancesRequest) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListInstancesRequest) LogValue() slog.Value // is not generated as no sensitive fields found
 
+// func (x *ListAggregatedInstancesRequest) Sanitize()            // is not generated as no sensitive fields found
+// func (x *ListAggregatedInstancesRequest) LogValue() slog.Value // is not generated as no sensitive fields found
+
 // Sanitize mutates [CreateInstanceRequest] to remove/mask all sensitive values.
 // Sensitive fields are marked with [(nebius.sensitive) = true].
 func (x *CreateInstanceRequest) Sanitize() {

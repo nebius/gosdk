@@ -70,10 +70,13 @@ func (x *GetInstanceRequest) GetId() string {
 }
 
 type ListInstancesRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ParentId      string                 `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
-	PageSize      int64                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	PageToken     string                 `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	ParentId  string                 `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	PageSize  int64                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken string                 `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// Region in which to list resources, such as `eu-north1` or `us-central1`.
+	// If omitted, the default resource region is used.
+	Region        string `protobuf:"bytes,4,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -129,6 +132,73 @@ func (x *ListInstancesRequest) GetPageToken() string {
 	return ""
 }
 
+func (x *ListInstancesRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+type ListAggregatedInstancesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ParentId      string                 `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	PageSize      int64                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken     string                 `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListAggregatedInstancesRequest) Reset() {
+	*x = ListAggregatedInstancesRequest{}
+	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAggregatedInstancesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAggregatedInstancesRequest) ProtoMessage() {}
+
+func (x *ListAggregatedInstancesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAggregatedInstancesRequest.ProtoReflect.Descriptor instead.
+func (*ListAggregatedInstancesRequest) Descriptor() ([]byte, []int) {
+	return file_nebius_compute_v1_instance_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *ListAggregatedInstancesRequest) GetParentId() string {
+	if x != nil {
+		return x.ParentId
+	}
+	return ""
+}
+
+func (x *ListAggregatedInstancesRequest) GetPageSize() int64 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListAggregatedInstancesRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
 type CreateInstanceRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Metadata      *v1.ResourceMetadata   `protobuf:"bytes,1,opt,name=metadata,proto3" json:"metadata,omitempty"`
@@ -139,7 +209,7 @@ type CreateInstanceRequest struct {
 
 func (x *CreateInstanceRequest) Reset() {
 	*x = CreateInstanceRequest{}
-	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[2]
+	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -151,7 +221,7 @@ func (x *CreateInstanceRequest) String() string {
 func (*CreateInstanceRequest) ProtoMessage() {}
 
 func (x *CreateInstanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[2]
+	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -164,7 +234,7 @@ func (x *CreateInstanceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateInstanceRequest.ProtoReflect.Descriptor instead.
 func (*CreateInstanceRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_instance_service_proto_rawDescGZIP(), []int{2}
+	return file_nebius_compute_v1_instance_service_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *CreateInstanceRequest) GetMetadata() *v1.ResourceMetadata {
@@ -191,7 +261,7 @@ type UpdateInstanceRequest struct {
 
 func (x *UpdateInstanceRequest) Reset() {
 	*x = UpdateInstanceRequest{}
-	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[3]
+	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -203,7 +273,7 @@ func (x *UpdateInstanceRequest) String() string {
 func (*UpdateInstanceRequest) ProtoMessage() {}
 
 func (x *UpdateInstanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[3]
+	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -216,7 +286,7 @@ func (x *UpdateInstanceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateInstanceRequest.ProtoReflect.Descriptor instead.
 func (*UpdateInstanceRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_instance_service_proto_rawDescGZIP(), []int{3}
+	return file_nebius_compute_v1_instance_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *UpdateInstanceRequest) GetMetadata() *v1.ResourceMetadata {
@@ -242,7 +312,7 @@ type DeleteInstanceRequest struct {
 
 func (x *DeleteInstanceRequest) Reset() {
 	*x = DeleteInstanceRequest{}
-	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[4]
+	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -254,7 +324,7 @@ func (x *DeleteInstanceRequest) String() string {
 func (*DeleteInstanceRequest) ProtoMessage() {}
 
 func (x *DeleteInstanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[4]
+	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -267,7 +337,7 @@ func (x *DeleteInstanceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteInstanceRequest.ProtoReflect.Descriptor instead.
 func (*DeleteInstanceRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_instance_service_proto_rawDescGZIP(), []int{4}
+	return file_nebius_compute_v1_instance_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *DeleteInstanceRequest) GetId() string {
@@ -287,7 +357,7 @@ type ListInstancesResponse struct {
 
 func (x *ListInstancesResponse) Reset() {
 	*x = ListInstancesResponse{}
-	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[5]
+	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -299,7 +369,7 @@ func (x *ListInstancesResponse) String() string {
 func (*ListInstancesResponse) ProtoMessage() {}
 
 func (x *ListInstancesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[5]
+	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -312,7 +382,7 @@ func (x *ListInstancesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInstancesResponse.ProtoReflect.Descriptor instead.
 func (*ListInstancesResponse) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_instance_service_proto_rawDescGZIP(), []int{5}
+	return file_nebius_compute_v1_instance_service_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ListInstancesResponse) GetItems() []*Instance {
@@ -338,7 +408,7 @@ type StartInstanceRequest struct {
 
 func (x *StartInstanceRequest) Reset() {
 	*x = StartInstanceRequest{}
-	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[6]
+	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -350,7 +420,7 @@ func (x *StartInstanceRequest) String() string {
 func (*StartInstanceRequest) ProtoMessage() {}
 
 func (x *StartInstanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[6]
+	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -363,7 +433,7 @@ func (x *StartInstanceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartInstanceRequest.ProtoReflect.Descriptor instead.
 func (*StartInstanceRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_instance_service_proto_rawDescGZIP(), []int{6}
+	return file_nebius_compute_v1_instance_service_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *StartInstanceRequest) GetId() string {
@@ -382,7 +452,7 @@ type StopInstanceRequest struct {
 
 func (x *StopInstanceRequest) Reset() {
 	*x = StopInstanceRequest{}
-	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[7]
+	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -394,7 +464,7 @@ func (x *StopInstanceRequest) String() string {
 func (*StopInstanceRequest) ProtoMessage() {}
 
 func (x *StopInstanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[7]
+	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -407,7 +477,7 @@ func (x *StopInstanceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StopInstanceRequest.ProtoReflect.Descriptor instead.
 func (*StopInstanceRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_instance_service_proto_rawDescGZIP(), []int{7}
+	return file_nebius_compute_v1_instance_service_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *StopInstanceRequest) GetId() string {
@@ -431,7 +501,7 @@ type ListInstancesByNVLInstanceGroupRequest struct {
 
 func (x *ListInstancesByNVLInstanceGroupRequest) Reset() {
 	*x = ListInstancesByNVLInstanceGroupRequest{}
-	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[8]
+	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -443,7 +513,7 @@ func (x *ListInstancesByNVLInstanceGroupRequest) String() string {
 func (*ListInstancesByNVLInstanceGroupRequest) ProtoMessage() {}
 
 func (x *ListInstancesByNVLInstanceGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[8]
+	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -456,7 +526,7 @@ func (x *ListInstancesByNVLInstanceGroupRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use ListInstancesByNVLInstanceGroupRequest.ProtoReflect.Descriptor instead.
 func (*ListInstancesByNVLInstanceGroupRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_instance_service_proto_rawDescGZIP(), []int{8}
+	return file_nebius_compute_v1_instance_service_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ListInstancesByNVLInstanceGroupRequest) GetNvlInstanceGroupId() string {
@@ -490,7 +560,7 @@ type BatchGetRequest struct {
 
 func (x *BatchGetRequest) Reset() {
 	*x = BatchGetRequest{}
-	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[9]
+	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -502,7 +572,7 @@ func (x *BatchGetRequest) String() string {
 func (*BatchGetRequest) ProtoMessage() {}
 
 func (x *BatchGetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[9]
+	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -515,7 +585,7 @@ func (x *BatchGetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetRequest.ProtoReflect.Descriptor instead.
 func (*BatchGetRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_instance_service_proto_rawDescGZIP(), []int{9}
+	return file_nebius_compute_v1_instance_service_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *BatchGetRequest) GetInstanceIds() []string {
@@ -535,7 +605,7 @@ type BatchGetResponse struct {
 
 func (x *BatchGetResponse) Reset() {
 	*x = BatchGetResponse{}
-	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[10]
+	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -547,7 +617,7 @@ func (x *BatchGetResponse) String() string {
 func (*BatchGetResponse) ProtoMessage() {}
 
 func (x *BatchGetResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[10]
+	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -560,7 +630,7 @@ func (x *BatchGetResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetResponse.ProtoReflect.Descriptor instead.
 func (*BatchGetResponse) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_instance_service_proto_rawDescGZIP(), []int{10}
+	return file_nebius_compute_v1_instance_service_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *BatchGetResponse) GetItems() map[string]*BatchGetResponse_BatchGetResult {
@@ -583,7 +653,7 @@ type BatchGetResponse_BatchGetResult struct {
 
 func (x *BatchGetResponse_BatchGetResult) Reset() {
 	*x = BatchGetResponse_BatchGetResult{}
-	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[11]
+	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -595,7 +665,7 @@ func (x *BatchGetResponse_BatchGetResult) String() string {
 func (*BatchGetResponse_BatchGetResult) ProtoMessage() {}
 
 func (x *BatchGetResponse_BatchGetResult) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[11]
+	mi := &file_nebius_compute_v1_instance_service_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -608,7 +678,7 @@ func (x *BatchGetResponse_BatchGetResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetResponse_BatchGetResult.ProtoReflect.Descriptor instead.
 func (*BatchGetResponse_BatchGetResult) Descriptor() ([]byte, []int) {
-	return file_nebius_compute_v1_instance_service_proto_rawDescGZIP(), []int{10, 0}
+	return file_nebius_compute_v1_instance_service_proto_rawDescGZIP(), []int{11, 0}
 }
 
 func (x *BatchGetResponse_BatchGetResult) GetResult() isBatchGetResponse_BatchGetResult_Result {
@@ -661,8 +731,15 @@ const file_nebius_compute_v1_instance_service_proto_rawDesc = "" +
 	"(nebius/compute/v1/instance_service.proto\x12\x11nebius.compute.v1\x1a\x1bbuf/validate/validate.proto\x1a\x17google/rpc/status.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a(nebius/common/v1/operation_service.proto\x1a nebius/compute/v1/instance.proto\x1a)nebius/compute/v1/operation_service.proto\":\n" +
 	"\x12GetInstanceRequest\x12$\n" +
 	"\x02id\x18\x01 \x01(\tB\x14\xe2J\x11\n" +
-	"\x0fcomputeinstanceR\x02id\"}\n" +
+	"\x0fcomputeinstanceR\x02id\"\x95\x01\n" +
 	"\x14ListInstancesRequest\x12)\n" +
+	"\tparent_id\x18\x01 \x01(\tB\f\xe2J\t\n" +
+	"\aprojectR\bparentId\x12\x1b\n" +
+	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n" +
+	"\x06region\x18\x04 \x01(\tR\x06region\"\x87\x01\n" +
+	"\x1eListAggregatedInstancesRequest\x12)\n" +
 	"\tparent_id\x18\x01 \x01(\tB\f\xe2J\t\n" +
 	"\aprojectR\bparentId\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
@@ -704,12 +781,13 @@ const file_nebius_compute_v1_instance_service_proto_rawDesc = "" +
 	"\n" +
 	"ItemsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12H\n" +
-	"\x05value\x18\x02 \x01(\v22.nebius.compute.v1.BatchGetResponse.BatchGetResultR\x05value:\x028\x012\x8a\b\n" +
+	"\x05value\x18\x02 \x01(\v22.nebius.compute.v1.BatchGetResponse.BatchGetResultR\x05value:\x028\x012\xf9\b\n" +
 	"\x0fInstanceService\x12I\n" +
 	"\x03Get\x12%.nebius.compute.v1.GetInstanceRequest\x1a\x1b.nebius.compute.v1.Instance\x12L\n" +
 	"\tGetByName\x12\".nebius.common.v1.GetByNameRequest\x1a\x1b.nebius.compute.v1.Instance\x12S\n" +
 	"\bBatchGet\x12\".nebius.compute.v1.BatchGetRequest\x1a#.nebius.compute.v1.BatchGetResponse\x12Y\n" +
-	"\x04List\x12'.nebius.compute.v1.ListInstancesRequest\x1a(.nebius.compute.v1.ListInstancesResponse\x12\x86\x01\n" +
+	"\x04List\x12'.nebius.compute.v1.ListInstancesRequest\x1a(.nebius.compute.v1.ListInstancesResponse\x12m\n" +
+	"\x0eListAggregated\x121.nebius.compute.v1.ListAggregatedInstancesRequest\x1a(.nebius.compute.v1.ListInstancesResponse\x12\x86\x01\n" +
 	"\x1fListInstancesByNVLInstanceGroup\x129.nebius.compute.v1.ListInstancesByNVLInstanceGroupRequest\x1a(.nebius.compute.v1.ListInstancesResponse\x12O\n" +
 	"\x06Create\x12(.nebius.compute.v1.CreateInstanceRequest\x1a\x1b.nebius.common.v1.Operation\x12O\n" +
 	"\x06Update\x12(.nebius.compute.v1.UpdateInstanceRequest\x1a\x1b.nebius.common.v1.Operation\x12O\n" +
@@ -734,64 +812,67 @@ func file_nebius_compute_v1_instance_service_proto_rawDescGZIP() []byte {
 	return file_nebius_compute_v1_instance_service_proto_rawDescData
 }
 
-var file_nebius_compute_v1_instance_service_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
+var file_nebius_compute_v1_instance_service_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
 var file_nebius_compute_v1_instance_service_proto_goTypes = []any{
 	(*GetInstanceRequest)(nil),                     // 0: nebius.compute.v1.GetInstanceRequest
 	(*ListInstancesRequest)(nil),                   // 1: nebius.compute.v1.ListInstancesRequest
-	(*CreateInstanceRequest)(nil),                  // 2: nebius.compute.v1.CreateInstanceRequest
-	(*UpdateInstanceRequest)(nil),                  // 3: nebius.compute.v1.UpdateInstanceRequest
-	(*DeleteInstanceRequest)(nil),                  // 4: nebius.compute.v1.DeleteInstanceRequest
-	(*ListInstancesResponse)(nil),                  // 5: nebius.compute.v1.ListInstancesResponse
-	(*StartInstanceRequest)(nil),                   // 6: nebius.compute.v1.StartInstanceRequest
-	(*StopInstanceRequest)(nil),                    // 7: nebius.compute.v1.StopInstanceRequest
-	(*ListInstancesByNVLInstanceGroupRequest)(nil), // 8: nebius.compute.v1.ListInstancesByNVLInstanceGroupRequest
-	(*BatchGetRequest)(nil),                        // 9: nebius.compute.v1.BatchGetRequest
-	(*BatchGetResponse)(nil),                       // 10: nebius.compute.v1.BatchGetResponse
-	(*BatchGetResponse_BatchGetResult)(nil),        // 11: nebius.compute.v1.BatchGetResponse.BatchGetResult
-	nil,                                            // 12: nebius.compute.v1.BatchGetResponse.ItemsEntry
-	(*v1.ResourceMetadata)(nil),                    // 13: nebius.common.v1.ResourceMetadata
-	(*InstanceSpec)(nil),                           // 14: nebius.compute.v1.InstanceSpec
-	(*Instance)(nil),                               // 15: nebius.compute.v1.Instance
-	(*status.Status)(nil),                          // 16: google.rpc.Status
-	(*v1.GetByNameRequest)(nil),                    // 17: nebius.common.v1.GetByNameRequest
-	(*ListOperationsByParentRequest)(nil),          // 18: nebius.compute.v1.ListOperationsByParentRequest
-	(*v1.Operation)(nil),                           // 19: nebius.common.v1.Operation
-	(*v1.ListOperationsResponse)(nil),              // 20: nebius.common.v1.ListOperationsResponse
+	(*ListAggregatedInstancesRequest)(nil),         // 2: nebius.compute.v1.ListAggregatedInstancesRequest
+	(*CreateInstanceRequest)(nil),                  // 3: nebius.compute.v1.CreateInstanceRequest
+	(*UpdateInstanceRequest)(nil),                  // 4: nebius.compute.v1.UpdateInstanceRequest
+	(*DeleteInstanceRequest)(nil),                  // 5: nebius.compute.v1.DeleteInstanceRequest
+	(*ListInstancesResponse)(nil),                  // 6: nebius.compute.v1.ListInstancesResponse
+	(*StartInstanceRequest)(nil),                   // 7: nebius.compute.v1.StartInstanceRequest
+	(*StopInstanceRequest)(nil),                    // 8: nebius.compute.v1.StopInstanceRequest
+	(*ListInstancesByNVLInstanceGroupRequest)(nil), // 9: nebius.compute.v1.ListInstancesByNVLInstanceGroupRequest
+	(*BatchGetRequest)(nil),                        // 10: nebius.compute.v1.BatchGetRequest
+	(*BatchGetResponse)(nil),                       // 11: nebius.compute.v1.BatchGetResponse
+	(*BatchGetResponse_BatchGetResult)(nil),        // 12: nebius.compute.v1.BatchGetResponse.BatchGetResult
+	nil,                                            // 13: nebius.compute.v1.BatchGetResponse.ItemsEntry
+	(*v1.ResourceMetadata)(nil),                    // 14: nebius.common.v1.ResourceMetadata
+	(*InstanceSpec)(nil),                           // 15: nebius.compute.v1.InstanceSpec
+	(*Instance)(nil),                               // 16: nebius.compute.v1.Instance
+	(*status.Status)(nil),                          // 17: google.rpc.Status
+	(*v1.GetByNameRequest)(nil),                    // 18: nebius.common.v1.GetByNameRequest
+	(*ListOperationsByParentRequest)(nil),          // 19: nebius.compute.v1.ListOperationsByParentRequest
+	(*v1.Operation)(nil),                           // 20: nebius.common.v1.Operation
+	(*v1.ListOperationsResponse)(nil),              // 21: nebius.common.v1.ListOperationsResponse
 }
 var file_nebius_compute_v1_instance_service_proto_depIdxs = []int32{
-	13, // 0: nebius.compute.v1.CreateInstanceRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	14, // 1: nebius.compute.v1.CreateInstanceRequest.spec:type_name -> nebius.compute.v1.InstanceSpec
-	13, // 2: nebius.compute.v1.UpdateInstanceRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	14, // 3: nebius.compute.v1.UpdateInstanceRequest.spec:type_name -> nebius.compute.v1.InstanceSpec
-	15, // 4: nebius.compute.v1.ListInstancesResponse.items:type_name -> nebius.compute.v1.Instance
-	12, // 5: nebius.compute.v1.BatchGetResponse.items:type_name -> nebius.compute.v1.BatchGetResponse.ItemsEntry
-	15, // 6: nebius.compute.v1.BatchGetResponse.BatchGetResult.instance:type_name -> nebius.compute.v1.Instance
-	16, // 7: nebius.compute.v1.BatchGetResponse.BatchGetResult.error:type_name -> google.rpc.Status
-	11, // 8: nebius.compute.v1.BatchGetResponse.ItemsEntry.value:type_name -> nebius.compute.v1.BatchGetResponse.BatchGetResult
+	14, // 0: nebius.compute.v1.CreateInstanceRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	15, // 1: nebius.compute.v1.CreateInstanceRequest.spec:type_name -> nebius.compute.v1.InstanceSpec
+	14, // 2: nebius.compute.v1.UpdateInstanceRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	15, // 3: nebius.compute.v1.UpdateInstanceRequest.spec:type_name -> nebius.compute.v1.InstanceSpec
+	16, // 4: nebius.compute.v1.ListInstancesResponse.items:type_name -> nebius.compute.v1.Instance
+	13, // 5: nebius.compute.v1.BatchGetResponse.items:type_name -> nebius.compute.v1.BatchGetResponse.ItemsEntry
+	16, // 6: nebius.compute.v1.BatchGetResponse.BatchGetResult.instance:type_name -> nebius.compute.v1.Instance
+	17, // 7: nebius.compute.v1.BatchGetResponse.BatchGetResult.error:type_name -> google.rpc.Status
+	12, // 8: nebius.compute.v1.BatchGetResponse.ItemsEntry.value:type_name -> nebius.compute.v1.BatchGetResponse.BatchGetResult
 	0,  // 9: nebius.compute.v1.InstanceService.Get:input_type -> nebius.compute.v1.GetInstanceRequest
-	17, // 10: nebius.compute.v1.InstanceService.GetByName:input_type -> nebius.common.v1.GetByNameRequest
-	9,  // 11: nebius.compute.v1.InstanceService.BatchGet:input_type -> nebius.compute.v1.BatchGetRequest
+	18, // 10: nebius.compute.v1.InstanceService.GetByName:input_type -> nebius.common.v1.GetByNameRequest
+	10, // 11: nebius.compute.v1.InstanceService.BatchGet:input_type -> nebius.compute.v1.BatchGetRequest
 	1,  // 12: nebius.compute.v1.InstanceService.List:input_type -> nebius.compute.v1.ListInstancesRequest
-	8,  // 13: nebius.compute.v1.InstanceService.ListInstancesByNVLInstanceGroup:input_type -> nebius.compute.v1.ListInstancesByNVLInstanceGroupRequest
-	2,  // 14: nebius.compute.v1.InstanceService.Create:input_type -> nebius.compute.v1.CreateInstanceRequest
-	3,  // 15: nebius.compute.v1.InstanceService.Update:input_type -> nebius.compute.v1.UpdateInstanceRequest
-	4,  // 16: nebius.compute.v1.InstanceService.Delete:input_type -> nebius.compute.v1.DeleteInstanceRequest
-	6,  // 17: nebius.compute.v1.InstanceService.Start:input_type -> nebius.compute.v1.StartInstanceRequest
-	7,  // 18: nebius.compute.v1.InstanceService.Stop:input_type -> nebius.compute.v1.StopInstanceRequest
-	18, // 19: nebius.compute.v1.InstanceService.ListOperationsByParent:input_type -> nebius.compute.v1.ListOperationsByParentRequest
-	15, // 20: nebius.compute.v1.InstanceService.Get:output_type -> nebius.compute.v1.Instance
-	15, // 21: nebius.compute.v1.InstanceService.GetByName:output_type -> nebius.compute.v1.Instance
-	10, // 22: nebius.compute.v1.InstanceService.BatchGet:output_type -> nebius.compute.v1.BatchGetResponse
-	5,  // 23: nebius.compute.v1.InstanceService.List:output_type -> nebius.compute.v1.ListInstancesResponse
-	5,  // 24: nebius.compute.v1.InstanceService.ListInstancesByNVLInstanceGroup:output_type -> nebius.compute.v1.ListInstancesResponse
-	19, // 25: nebius.compute.v1.InstanceService.Create:output_type -> nebius.common.v1.Operation
-	19, // 26: nebius.compute.v1.InstanceService.Update:output_type -> nebius.common.v1.Operation
-	19, // 27: nebius.compute.v1.InstanceService.Delete:output_type -> nebius.common.v1.Operation
-	19, // 28: nebius.compute.v1.InstanceService.Start:output_type -> nebius.common.v1.Operation
-	19, // 29: nebius.compute.v1.InstanceService.Stop:output_type -> nebius.common.v1.Operation
-	20, // 30: nebius.compute.v1.InstanceService.ListOperationsByParent:output_type -> nebius.common.v1.ListOperationsResponse
-	20, // [20:31] is the sub-list for method output_type
-	9,  // [9:20] is the sub-list for method input_type
+	2,  // 13: nebius.compute.v1.InstanceService.ListAggregated:input_type -> nebius.compute.v1.ListAggregatedInstancesRequest
+	9,  // 14: nebius.compute.v1.InstanceService.ListInstancesByNVLInstanceGroup:input_type -> nebius.compute.v1.ListInstancesByNVLInstanceGroupRequest
+	3,  // 15: nebius.compute.v1.InstanceService.Create:input_type -> nebius.compute.v1.CreateInstanceRequest
+	4,  // 16: nebius.compute.v1.InstanceService.Update:input_type -> nebius.compute.v1.UpdateInstanceRequest
+	5,  // 17: nebius.compute.v1.InstanceService.Delete:input_type -> nebius.compute.v1.DeleteInstanceRequest
+	7,  // 18: nebius.compute.v1.InstanceService.Start:input_type -> nebius.compute.v1.StartInstanceRequest
+	8,  // 19: nebius.compute.v1.InstanceService.Stop:input_type -> nebius.compute.v1.StopInstanceRequest
+	19, // 20: nebius.compute.v1.InstanceService.ListOperationsByParent:input_type -> nebius.compute.v1.ListOperationsByParentRequest
+	16, // 21: nebius.compute.v1.InstanceService.Get:output_type -> nebius.compute.v1.Instance
+	16, // 22: nebius.compute.v1.InstanceService.GetByName:output_type -> nebius.compute.v1.Instance
+	11, // 23: nebius.compute.v1.InstanceService.BatchGet:output_type -> nebius.compute.v1.BatchGetResponse
+	6,  // 24: nebius.compute.v1.InstanceService.List:output_type -> nebius.compute.v1.ListInstancesResponse
+	6,  // 25: nebius.compute.v1.InstanceService.ListAggregated:output_type -> nebius.compute.v1.ListInstancesResponse
+	6,  // 26: nebius.compute.v1.InstanceService.ListInstancesByNVLInstanceGroup:output_type -> nebius.compute.v1.ListInstancesResponse
+	20, // 27: nebius.compute.v1.InstanceService.Create:output_type -> nebius.common.v1.Operation
+	20, // 28: nebius.compute.v1.InstanceService.Update:output_type -> nebius.common.v1.Operation
+	20, // 29: nebius.compute.v1.InstanceService.Delete:output_type -> nebius.common.v1.Operation
+	20, // 30: nebius.compute.v1.InstanceService.Start:output_type -> nebius.common.v1.Operation
+	20, // 31: nebius.compute.v1.InstanceService.Stop:output_type -> nebius.common.v1.Operation
+	21, // 32: nebius.compute.v1.InstanceService.ListOperationsByParent:output_type -> nebius.common.v1.ListOperationsResponse
+	21, // [21:33] is the sub-list for method output_type
+	9,  // [9:21] is the sub-list for method input_type
 	9,  // [9:9] is the sub-list for extension type_name
 	9,  // [9:9] is the sub-list for extension extendee
 	0,  // [0:9] is the sub-list for field type_name
@@ -804,7 +885,7 @@ func file_nebius_compute_v1_instance_service_proto_init() {
 	}
 	file_nebius_compute_v1_instance_proto_init()
 	file_nebius_compute_v1_operation_service_proto_init()
-	file_nebius_compute_v1_instance_service_proto_msgTypes[11].OneofWrappers = []any{
+	file_nebius_compute_v1_instance_service_proto_msgTypes[12].OneofWrappers = []any{
 		(*BatchGetResponse_BatchGetResult_Instance)(nil),
 		(*BatchGetResponse_BatchGetResult_Error)(nil),
 	}
@@ -814,7 +895,7 @@ func file_nebius_compute_v1_instance_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nebius_compute_v1_instance_service_proto_rawDesc), len(file_nebius_compute_v1_instance_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   13,
+			NumMessages:   14,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

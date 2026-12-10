@@ -23,6 +23,7 @@ const (
 	DiskService_Get_FullMethodName                    = "/nebius.compute.v1.DiskService/Get"
 	DiskService_GetByName_FullMethodName              = "/nebius.compute.v1.DiskService/GetByName"
 	DiskService_List_FullMethodName                   = "/nebius.compute.v1.DiskService/List"
+	DiskService_ListAggregated_FullMethodName         = "/nebius.compute.v1.DiskService/ListAggregated"
 	DiskService_Create_FullMethodName                 = "/nebius.compute.v1.DiskService/Create"
 	DiskService_Update_FullMethodName                 = "/nebius.compute.v1.DiskService/Update"
 	DiskService_Delete_FullMethodName                 = "/nebius.compute.v1.DiskService/Delete"
@@ -39,6 +40,8 @@ type DiskServiceClient interface {
 	GetByName(ctx context.Context, in *v1.GetByNameRequest, opts ...grpc.CallOption) (*Disk, error)
 	// Lists all disks within the specified parent.
 	List(ctx context.Context, in *ListDisksRequest, opts ...grpc.CallOption) (*ListDisksResponse, error)
+	// Lists disks within the specified parent across available regions.
+	ListAggregated(ctx context.Context, in *ListAggregatedDisksRequest, opts ...grpc.CallOption) (*ListDisksResponse, error)
 	// Creates a new disk with the specified configuration.
 	// For details, see https://docs.nebius.com/compute/storage/manage
 	Create(ctx context.Context, in *CreateDiskRequest, opts ...grpc.CallOption) (*v1.Operation, error)
@@ -80,6 +83,15 @@ func (c *diskServiceClient) GetByName(ctx context.Context, in *v1.GetByNameReque
 func (c *diskServiceClient) List(ctx context.Context, in *ListDisksRequest, opts ...grpc.CallOption) (*ListDisksResponse, error) {
 	out := new(ListDisksResponse)
 	err := c.cc.Invoke(ctx, DiskService_List_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *diskServiceClient) ListAggregated(ctx context.Context, in *ListAggregatedDisksRequest, opts ...grpc.CallOption) (*ListDisksResponse, error) {
+	out := new(ListDisksResponse)
+	err := c.cc.Invoke(ctx, DiskService_ListAggregated_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -132,6 +144,8 @@ type DiskServiceServer interface {
 	GetByName(context.Context, *v1.GetByNameRequest) (*Disk, error)
 	// Lists all disks within the specified parent.
 	List(context.Context, *ListDisksRequest) (*ListDisksResponse, error)
+	// Lists disks within the specified parent across available regions.
+	ListAggregated(context.Context, *ListAggregatedDisksRequest) (*ListDisksResponse, error)
 	// Creates a new disk with the specified configuration.
 	// For details, see https://docs.nebius.com/compute/storage/manage
 	Create(context.Context, *CreateDiskRequest) (*v1.Operation, error)
@@ -156,6 +170,9 @@ func (UnimplementedDiskServiceServer) GetByName(context.Context, *v1.GetByNameRe
 }
 func (UnimplementedDiskServiceServer) List(context.Context, *ListDisksRequest) (*ListDisksResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedDiskServiceServer) ListAggregated(context.Context, *ListAggregatedDisksRequest) (*ListDisksResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListAggregated not implemented")
 }
 func (UnimplementedDiskServiceServer) Create(context.Context, *CreateDiskRequest) (*v1.Operation, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Create not implemented")
@@ -231,6 +248,24 @@ func _DiskService_List_Handler(srv interface{}, ctx context.Context, dec func(in
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(DiskServiceServer).List(ctx, req.(*ListDisksRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DiskService_ListAggregated_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAggregatedDisksRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DiskServiceServer).ListAggregated(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DiskService_ListAggregated_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DiskServiceServer).ListAggregated(ctx, req.(*ListAggregatedDisksRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -325,6 +360,10 @@ var DiskService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "List",
 			Handler:    _DiskService_List_Handler,
+		},
+		{
+			MethodName: "ListAggregated",
+			Handler:    _DiskService_ListAggregated_Handler,
 		},
 		{
 			MethodName: "Create",

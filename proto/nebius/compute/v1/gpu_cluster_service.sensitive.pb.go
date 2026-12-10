@@ -8,6 +8,9 @@ package v1
 // func (x *ListGpuClustersRequest) Sanitize()            // is not generated as no sensitive fields found
 // func (x *ListGpuClustersRequest) LogValue() slog.Value // is not generated as no sensitive fields found
 
+// func (x *ListAggregatedGpuClustersRequest) Sanitize()            // is not generated as no sensitive fields found
+// func (x *ListAggregatedGpuClustersRequest) LogValue() slog.Value // is not generated as no sensitive fields found
+
 // func (x *CreateGpuClusterRequest) Sanitize()            // is not generated as no sensitive fields found
 // func (x *CreateGpuClusterRequest) LogValue() slog.Value // is not generated as no sensitive fields found
 

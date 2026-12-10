@@ -80,7 +80,9 @@ type ListTunnelRequest struct {
 	// Token for retrieving the next page of results.
 	PageToken string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	// Filter expression for narrowing results.
-	Filter        string `protobuf:"bytes,4,opt,name=filter,proto3" json:"filter,omitempty"`
+	Filter string `protobuf:"bytes,4,opt,name=filter,proto3" json:"filter,omitempty"`
+	// The region to which the API routes the request.
+	Region        string `protobuf:"bytes,5,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -143,6 +145,86 @@ func (x *ListTunnelRequest) GetFilter() string {
 	return ""
 }
 
+func (x *ListTunnelRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+// Request to list tunnels within a parent across all its regions.
+type ListAggregatedTunnelsRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Identifier of the parent resource.
+	ParentId string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	// Maximum number of items to return per page.
+	PageSize int64 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// Token for retrieving the next page of results.
+	PageToken string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// Filter expression for narrowing results.
+	Filter        string `protobuf:"bytes,4,opt,name=filter,proto3" json:"filter,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListAggregatedTunnelsRequest) Reset() {
+	*x = ListAggregatedTunnelsRequest{}
+	mi := &file_nebius_tunnel_v1_tunnel_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAggregatedTunnelsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAggregatedTunnelsRequest) ProtoMessage() {}
+
+func (x *ListAggregatedTunnelsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_tunnel_v1_tunnel_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAggregatedTunnelsRequest.ProtoReflect.Descriptor instead.
+func (*ListAggregatedTunnelsRequest) Descriptor() ([]byte, []int) {
+	return file_nebius_tunnel_v1_tunnel_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *ListAggregatedTunnelsRequest) GetParentId() string {
+	if x != nil {
+		return x.ParentId
+	}
+	return ""
+}
+
+func (x *ListAggregatedTunnelsRequest) GetPageSize() int64 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListAggregatedTunnelsRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
+func (x *ListAggregatedTunnelsRequest) GetFilter() string {
+	if x != nil {
+		return x.Filter
+	}
+	return ""
+}
+
 // Response containing a list of tunnels.
 type ListTunnelsResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -156,7 +238,7 @@ type ListTunnelsResponse struct {
 
 func (x *ListTunnelsResponse) Reset() {
 	*x = ListTunnelsResponse{}
-	mi := &file_nebius_tunnel_v1_tunnel_service_proto_msgTypes[2]
+	mi := &file_nebius_tunnel_v1_tunnel_service_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -168,7 +250,7 @@ func (x *ListTunnelsResponse) String() string {
 func (*ListTunnelsResponse) ProtoMessage() {}
 
 func (x *ListTunnelsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_tunnel_v1_tunnel_service_proto_msgTypes[2]
+	mi := &file_nebius_tunnel_v1_tunnel_service_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -181,7 +263,7 @@ func (x *ListTunnelsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTunnelsResponse.ProtoReflect.Descriptor instead.
 func (*ListTunnelsResponse) Descriptor() ([]byte, []int) {
-	return file_nebius_tunnel_v1_tunnel_service_proto_rawDescGZIP(), []int{2}
+	return file_nebius_tunnel_v1_tunnel_service_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *ListTunnelsResponse) GetItems() []*Tunnel {
@@ -211,7 +293,7 @@ type CreateTunnelRequest struct {
 
 func (x *CreateTunnelRequest) Reset() {
 	*x = CreateTunnelRequest{}
-	mi := &file_nebius_tunnel_v1_tunnel_service_proto_msgTypes[3]
+	mi := &file_nebius_tunnel_v1_tunnel_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -223,7 +305,7 @@ func (x *CreateTunnelRequest) String() string {
 func (*CreateTunnelRequest) ProtoMessage() {}
 
 func (x *CreateTunnelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_tunnel_v1_tunnel_service_proto_msgTypes[3]
+	mi := &file_nebius_tunnel_v1_tunnel_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -236,7 +318,7 @@ func (x *CreateTunnelRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTunnelRequest.ProtoReflect.Descriptor instead.
 func (*CreateTunnelRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_tunnel_v1_tunnel_service_proto_rawDescGZIP(), []int{3}
+	return file_nebius_tunnel_v1_tunnel_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *CreateTunnelRequest) GetMetadata() *v1.ResourceMetadata {
@@ -267,7 +349,7 @@ type UpdateTunnelRequest struct {
 
 func (x *UpdateTunnelRequest) Reset() {
 	*x = UpdateTunnelRequest{}
-	mi := &file_nebius_tunnel_v1_tunnel_service_proto_msgTypes[4]
+	mi := &file_nebius_tunnel_v1_tunnel_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -279,7 +361,7 @@ func (x *UpdateTunnelRequest) String() string {
 func (*UpdateTunnelRequest) ProtoMessage() {}
 
 func (x *UpdateTunnelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_tunnel_v1_tunnel_service_proto_msgTypes[4]
+	mi := &file_nebius_tunnel_v1_tunnel_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -292,7 +374,7 @@ func (x *UpdateTunnelRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateTunnelRequest.ProtoReflect.Descriptor instead.
 func (*UpdateTunnelRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_tunnel_v1_tunnel_service_proto_rawDescGZIP(), []int{4}
+	return file_nebius_tunnel_v1_tunnel_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *UpdateTunnelRequest) GetMetadata() *v1.ResourceMetadata {
@@ -320,7 +402,7 @@ type DeleteTunnelRequest struct {
 
 func (x *DeleteTunnelRequest) Reset() {
 	*x = DeleteTunnelRequest{}
-	mi := &file_nebius_tunnel_v1_tunnel_service_proto_msgTypes[5]
+	mi := &file_nebius_tunnel_v1_tunnel_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -332,7 +414,7 @@ func (x *DeleteTunnelRequest) String() string {
 func (*DeleteTunnelRequest) ProtoMessage() {}
 
 func (x *DeleteTunnelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_tunnel_v1_tunnel_service_proto_msgTypes[5]
+	mi := &file_nebius_tunnel_v1_tunnel_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -345,7 +427,7 @@ func (x *DeleteTunnelRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteTunnelRequest.ProtoReflect.Descriptor instead.
 func (*DeleteTunnelRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_tunnel_v1_tunnel_service_proto_rawDescGZIP(), []int{5}
+	return file_nebius_tunnel_v1_tunnel_service_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *DeleteTunnelRequest) GetId() string {
@@ -362,8 +444,16 @@ const file_nebius_tunnel_v1_tunnel_service_proto_rawDesc = "" +
 	"%nebius/tunnel/v1/tunnel_service.proto\x12\x10nebius.tunnel.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a\x1dnebius/tunnel/v1/tunnel.proto\"@\n" +
 	"\x10GetTunnelRequest\x12,\n" +
 	"\x02id\x18\x01 \x01(\tB\x1c\xbaH\x03\xc8\x01\x01\xe2J\x13\n" +
-	"\x11applicationtunnelR\x02id\"\x98\x01\n" +
+	"\x11applicationtunnelR\x02id\"\xb0\x01\n" +
 	"\x11ListTunnelRequest\x12/\n" +
+	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
+	"\aprojectR\bparentId\x12\x1b\n" +
+	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n" +
+	"\x06filter\x18\x04 \x01(\tR\x06filter\x12\x16\n" +
+	"\x06region\x18\x05 \x01(\tR\x06region\"\xa3\x01\n" +
+	"\x1cListAggregatedTunnelsRequest\x12/\n" +
 	"\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n" +
 	"\aprojectR\bparentId\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
@@ -381,10 +471,11 @@ const file_nebius_tunnel_v1_tunnel_service_proto_rawDesc = "" +
 	"\x04spec\x18\x02 \x01(\v2\x1c.nebius.tunnel.v1.TunnelSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\"C\n" +
 	"\x13DeleteTunnelRequest\x12,\n" +
 	"\x02id\x18\x01 \x01(\tB\x1c\xbaH\x03\xc8\x01\x01\xe2J\x13\n" +
-	"\x11applicationtunnelR\x02id2\xac\x03\n" +
+	"\x11applicationtunnelR\x02id2\x95\x04\n" +
 	"\rTunnelService\x12C\n" +
 	"\x03Get\x12\".nebius.tunnel.v1.GetTunnelRequest\x1a\x18.nebius.tunnel.v1.Tunnel\x12R\n" +
-	"\x04List\x12#.nebius.tunnel.v1.ListTunnelRequest\x1a%.nebius.tunnel.v1.ListTunnelsResponse\x12L\n" +
+	"\x04List\x12#.nebius.tunnel.v1.ListTunnelRequest\x1a%.nebius.tunnel.v1.ListTunnelsResponse\x12g\n" +
+	"\x0eListAggregated\x12..nebius.tunnel.v1.ListAggregatedTunnelsRequest\x1a%.nebius.tunnel.v1.ListTunnelsResponse\x12L\n" +
 	"\x06Create\x12%.nebius.tunnel.v1.CreateTunnelRequest\x1a\x1b.nebius.common.v1.Operation\x12L\n" +
 	"\x06Update\x12%.nebius.tunnel.v1.UpdateTunnelRequest\x1a\x1b.nebius.common.v1.Operation\x12L\n" +
 	"\x06Delete\x12%.nebius.tunnel.v1.DeleteTunnelRequest\x1a\x1b.nebius.common.v1.Operation\x1a\x18\xbaJ\x15applicationtunnel.mktB_\n" +
@@ -402,37 +493,40 @@ func file_nebius_tunnel_v1_tunnel_service_proto_rawDescGZIP() []byte {
 	return file_nebius_tunnel_v1_tunnel_service_proto_rawDescData
 }
 
-var file_nebius_tunnel_v1_tunnel_service_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_nebius_tunnel_v1_tunnel_service_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_nebius_tunnel_v1_tunnel_service_proto_goTypes = []any{
-	(*GetTunnelRequest)(nil),    // 0: nebius.tunnel.v1.GetTunnelRequest
-	(*ListTunnelRequest)(nil),   // 1: nebius.tunnel.v1.ListTunnelRequest
-	(*ListTunnelsResponse)(nil), // 2: nebius.tunnel.v1.ListTunnelsResponse
-	(*CreateTunnelRequest)(nil), // 3: nebius.tunnel.v1.CreateTunnelRequest
-	(*UpdateTunnelRequest)(nil), // 4: nebius.tunnel.v1.UpdateTunnelRequest
-	(*DeleteTunnelRequest)(nil), // 5: nebius.tunnel.v1.DeleteTunnelRequest
-	(*Tunnel)(nil),              // 6: nebius.tunnel.v1.Tunnel
-	(*v1.ResourceMetadata)(nil), // 7: nebius.common.v1.ResourceMetadata
-	(*TunnelSpec)(nil),          // 8: nebius.tunnel.v1.TunnelSpec
-	(*v1.Operation)(nil),        // 9: nebius.common.v1.Operation
+	(*GetTunnelRequest)(nil),             // 0: nebius.tunnel.v1.GetTunnelRequest
+	(*ListTunnelRequest)(nil),            // 1: nebius.tunnel.v1.ListTunnelRequest
+	(*ListAggregatedTunnelsRequest)(nil), // 2: nebius.tunnel.v1.ListAggregatedTunnelsRequest
+	(*ListTunnelsResponse)(nil),          // 3: nebius.tunnel.v1.ListTunnelsResponse
+	(*CreateTunnelRequest)(nil),          // 4: nebius.tunnel.v1.CreateTunnelRequest
+	(*UpdateTunnelRequest)(nil),          // 5: nebius.tunnel.v1.UpdateTunnelRequest
+	(*DeleteTunnelRequest)(nil),          // 6: nebius.tunnel.v1.DeleteTunnelRequest
+	(*Tunnel)(nil),                       // 7: nebius.tunnel.v1.Tunnel
+	(*v1.ResourceMetadata)(nil),          // 8: nebius.common.v1.ResourceMetadata
+	(*TunnelSpec)(nil),                   // 9: nebius.tunnel.v1.TunnelSpec
+	(*v1.Operation)(nil),                 // 10: nebius.common.v1.Operation
 }
 var file_nebius_tunnel_v1_tunnel_service_proto_depIdxs = []int32{
-	6,  // 0: nebius.tunnel.v1.ListTunnelsResponse.items:type_name -> nebius.tunnel.v1.Tunnel
-	7,  // 1: nebius.tunnel.v1.CreateTunnelRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	8,  // 2: nebius.tunnel.v1.CreateTunnelRequest.spec:type_name -> nebius.tunnel.v1.TunnelSpec
-	7,  // 3: nebius.tunnel.v1.UpdateTunnelRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	8,  // 4: nebius.tunnel.v1.UpdateTunnelRequest.spec:type_name -> nebius.tunnel.v1.TunnelSpec
+	7,  // 0: nebius.tunnel.v1.ListTunnelsResponse.items:type_name -> nebius.tunnel.v1.Tunnel
+	8,  // 1: nebius.tunnel.v1.CreateTunnelRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	9,  // 2: nebius.tunnel.v1.CreateTunnelRequest.spec:type_name -> nebius.tunnel.v1.TunnelSpec
+	8,  // 3: nebius.tunnel.v1.UpdateTunnelRequest.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	9,  // 4: nebius.tunnel.v1.UpdateTunnelRequest.spec:type_name -> nebius.tunnel.v1.TunnelSpec
 	0,  // 5: nebius.tunnel.v1.TunnelService.Get:input_type -> nebius.tunnel.v1.GetTunnelRequest
 	1,  // 6: nebius.tunnel.v1.TunnelService.List:input_type -> nebius.tunnel.v1.ListTunnelRequest
-	3,  // 7: nebius.tunnel.v1.TunnelService.Create:input_type -> nebius.tunnel.v1.CreateTunnelRequest
-	4,  // 8: nebius.tunnel.v1.TunnelService.Update:input_type -> nebius.tunnel.v1.UpdateTunnelRequest
-	5,  // 9: nebius.tunnel.v1.TunnelService.Delete:input_type -> nebius.tunnel.v1.DeleteTunnelRequest
-	6,  // 10: nebius.tunnel.v1.TunnelService.Get:output_type -> nebius.tunnel.v1.Tunnel
-	2,  // 11: nebius.tunnel.v1.TunnelService.List:output_type -> nebius.tunnel.v1.ListTunnelsResponse
-	9,  // 12: nebius.tunnel.v1.TunnelService.Create:output_type -> nebius.common.v1.Operation
-	9,  // 13: nebius.tunnel.v1.TunnelService.Update:output_type -> nebius.common.v1.Operation
-	9,  // 14: nebius.tunnel.v1.TunnelService.Delete:output_type -> nebius.common.v1.Operation
-	10, // [10:15] is the sub-list for method output_type
-	5,  // [5:10] is the sub-list for method input_type
+	2,  // 7: nebius.tunnel.v1.TunnelService.ListAggregated:input_type -> nebius.tunnel.v1.ListAggregatedTunnelsRequest
+	4,  // 8: nebius.tunnel.v1.TunnelService.Create:input_type -> nebius.tunnel.v1.CreateTunnelRequest
+	5,  // 9: nebius.tunnel.v1.TunnelService.Update:input_type -> nebius.tunnel.v1.UpdateTunnelRequest
+	6,  // 10: nebius.tunnel.v1.TunnelService.Delete:input_type -> nebius.tunnel.v1.DeleteTunnelRequest
+	7,  // 11: nebius.tunnel.v1.TunnelService.Get:output_type -> nebius.tunnel.v1.Tunnel
+	3,  // 12: nebius.tunnel.v1.TunnelService.List:output_type -> nebius.tunnel.v1.ListTunnelsResponse
+	3,  // 13: nebius.tunnel.v1.TunnelService.ListAggregated:output_type -> nebius.tunnel.v1.ListTunnelsResponse
+	10, // 14: nebius.tunnel.v1.TunnelService.Create:output_type -> nebius.common.v1.Operation
+	10, // 15: nebius.tunnel.v1.TunnelService.Update:output_type -> nebius.common.v1.Operation
+	10, // 16: nebius.tunnel.v1.TunnelService.Delete:output_type -> nebius.common.v1.Operation
+	11, // [11:17] is the sub-list for method output_type
+	5,  // [5:11] is the sub-list for method input_type
 	5,  // [5:5] is the sub-list for extension type_name
 	5,  // [5:5] is the sub-list for extension extendee
 	0,  // [0:5] is the sub-list for field type_name
@@ -450,7 +544,7 @@ func file_nebius_tunnel_v1_tunnel_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nebius_tunnel_v1_tunnel_service_proto_rawDesc), len(file_nebius_tunnel_v1_tunnel_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

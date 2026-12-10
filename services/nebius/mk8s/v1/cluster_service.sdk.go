@@ -31,6 +31,7 @@ type ClusterService interface {
 	GetByName(context.Context, *v11.GetByNameRequest, ...grpc.CallOption) (*v1.Cluster, error)
 	List(context.Context, *v1.ListClustersRequest, ...grpc.CallOption) (*v1.ListClustersResponse, error)
 	Filter(context.Context, *v1.ListClustersRequest, ...grpc.CallOption) iter.Seq2[*v1.Cluster, error]
+	ListAggregated(context.Context, *v1.ListAggregatedClustersRequest, ...grpc.CallOption) (*v1.ListClustersResponse, error)
 	Create(context.Context, *v1.CreateClusterRequest, ...grpc.CallOption) (operations.Operation, error)
 	Update(context.Context, *v1.UpdateClusterRequest, ...grpc.CallOption) (operations.Operation, error)
 	Delete(context.Context, *v1.DeleteClusterRequest, ...grpc.CallOption) (operations.Operation, error)
@@ -146,6 +147,35 @@ func (s clusterService) Filter(ctx context.Context, request *v1.ListClustersRequ
 			req.PageToken = res.GetNextPageToken()
 		}
 	}
+}
+
+func (s clusterService) ListAggregated(ctx context.Context, request *v1.ListAggregatedClustersRequest, opts ...grpc.CallOption) (
+	*v1.ListClustersResponse,
+	error,
+) {
+	if request.GetParentId() == "" {
+		if parentID := s.sdk.ParentID(); parentID != "" {
+			if check_nid.IsNIDAllowedForAutoFill(parentID, []string{"project"}) {
+				request.ParentId = parentID
+			}
+		}
+		if request.GetParentId() == "" {
+			if tenantID := s.sdk.TenantID(); tenantID != "" {
+				if check_nid.IsNIDAllowedForAutoFill(tenantID, []string{"project"}) {
+					request.ParentId = tenantID
+				}
+			}
+		}
+	}
+	address, err := s.sdk.Resolve(ctx, ClusterServiceID)
+	if err != nil {
+		return nil, err
+	}
+	con, err := s.sdk.Dial(ctx, address)
+	if err != nil {
+		return nil, err
+	}
+	return v1.NewClusterServiceClient(con).ListAggregated(ctx, request, opts...)
 }
 
 func (s clusterService) Create(ctx context.Context, request *v1.CreateClusterRequest, opts ...grpc.CallOption) (

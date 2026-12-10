@@ -31,7 +31,9 @@ type ExportLogsRequest struct {
 	Params *ExportParams `protobuf:"bytes,1,opt,name=params,proto3" json:"params,omitempty"`
 	// Project ID whose logs are exported. Also used as the default owner of the destination bucket when the bucket is
 	// resolved by name and `--bucket-parent-id` is not set.
-	ParentId      string `protobuf:"bytes,2,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	ParentId string `protobuf:"bytes,2,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	// Region whose logs are exported, for example `eu-north1`. The default is the region of the project.
+	Region        string `protobuf:"bytes,3,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -76,6 +78,13 @@ func (x *ExportLogsRequest) GetParams() *ExportParams {
 func (x *ExportLogsRequest) GetParentId() string {
 	if x != nil {
 		return x.ParentId
+	}
+	return ""
+}
+
+func (x *ExportLogsRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
 	}
 	return ""
 }
@@ -134,7 +143,9 @@ type ListExportsRequest struct {
 	// Maximum number of export operations to return in a single response page.
 	PageSize int64 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	// Sort order for the returned export operations by creation time (ascending or descending).
-	OrderBy       OrderBy `protobuf:"varint,4,opt,name=order_by,json=orderBy,proto3,enum=nebius.logging.v1.OrderBy" json:"order_by,omitempty"`
+	OrderBy OrderBy `protobuf:"varint,4,opt,name=order_by,json=orderBy,proto3,enum=nebius.logging.v1.OrderBy" json:"order_by,omitempty"`
+	// The region in which to list log exports.
+	Region        string `protobuf:"bytes,5,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -197,6 +208,76 @@ func (x *ListExportsRequest) GetOrderBy() OrderBy {
 	return OrderBy_ORDER_BY_UNSPECIFIED
 }
 
+func (x *ListExportsRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+type ListExportsAggregatedRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Project ID whose export operations are listed.
+	ParentId string `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	// Listing continuation token. Pass an empty string to start listing from the first page.
+	PageToken string `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// Maximum number of export operations to return in a single response page.
+	PageSize      int64 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListExportsAggregatedRequest) Reset() {
+	*x = ListExportsAggregatedRequest{}
+	mi := &file_nebius_logging_v1_log_export_service_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListExportsAggregatedRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListExportsAggregatedRequest) ProtoMessage() {}
+
+func (x *ListExportsAggregatedRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_logging_v1_log_export_service_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListExportsAggregatedRequest.ProtoReflect.Descriptor instead.
+func (*ListExportsAggregatedRequest) Descriptor() ([]byte, []int) {
+	return file_nebius_logging_v1_log_export_service_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *ListExportsAggregatedRequest) GetParentId() string {
+	if x != nil {
+		return x.ParentId
+	}
+	return ""
+}
+
+func (x *ListExportsAggregatedRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
+func (x *ListExportsAggregatedRequest) GetPageSize() int64 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
 type ListExportsResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// List of export operations on this result page.
@@ -209,7 +290,7 @@ type ListExportsResponse struct {
 
 func (x *ListExportsResponse) Reset() {
 	*x = ListExportsResponse{}
-	mi := &file_nebius_logging_v1_log_export_service_proto_msgTypes[3]
+	mi := &file_nebius_logging_v1_log_export_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -221,7 +302,7 @@ func (x *ListExportsResponse) String() string {
 func (*ListExportsResponse) ProtoMessage() {}
 
 func (x *ListExportsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_logging_v1_log_export_service_proto_msgTypes[3]
+	mi := &file_nebius_logging_v1_log_export_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -234,7 +315,7 @@ func (x *ListExportsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListExportsResponse.ProtoReflect.Descriptor instead.
 func (*ListExportsResponse) Descriptor() ([]byte, []int) {
-	return file_nebius_logging_v1_log_export_service_proto_rawDescGZIP(), []int{3}
+	return file_nebius_logging_v1_log_export_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *ListExportsResponse) GetExports() []*ExportStatus {
@@ -261,7 +342,7 @@ type GetExportInfoRequest struct {
 
 func (x *GetExportInfoRequest) Reset() {
 	*x = GetExportInfoRequest{}
-	mi := &file_nebius_logging_v1_log_export_service_proto_msgTypes[4]
+	mi := &file_nebius_logging_v1_log_export_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -273,7 +354,7 @@ func (x *GetExportInfoRequest) String() string {
 func (*GetExportInfoRequest) ProtoMessage() {}
 
 func (x *GetExportInfoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_logging_v1_log_export_service_proto_msgTypes[4]
+	mi := &file_nebius_logging_v1_log_export_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -286,7 +367,7 @@ func (x *GetExportInfoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetExportInfoRequest.ProtoReflect.Descriptor instead.
 func (*GetExportInfoRequest) Descriptor() ([]byte, []int) {
-	return file_nebius_logging_v1_log_export_service_proto_rawDescGZIP(), []int{4}
+	return file_nebius_logging_v1_log_export_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *GetExportInfoRequest) GetExportOperationId() string {
@@ -300,30 +381,38 @@ var File_nebius_logging_v1_log_export_service_proto protoreflect.FileDescriptor
 
 const file_nebius_logging_v1_log_export_service_proto_rawDesc = "" +
 	"\n" +
-	"*nebius/logging/v1/log_export_service.proto\x12\x11nebius.logging.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x18nebius/annotations.proto\x1a nebius/common/v1/operation.proto\x1a\"nebius/logging/v1/log_export.proto\"y\n" +
+	"*nebius/logging/v1/log_export_service.proto\x12\x11nebius.logging.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x18nebius/annotations.proto\x1a nebius/common/v1/operation.proto\x1a\"nebius/logging/v1/log_export.proto\"\x91\x01\n" +
 	"\x11ExportLogsRequest\x12?\n" +
 	"\x06params\x18\x01 \x01(\v2\x1f.nebius.logging.v1.ExportParamsB\x06\xbaH\x03\xc8\x01\x01R\x06params\x12#\n" +
-	"\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bparentId\"a\n" +
+	"\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bparentId\x12\x16\n" +
+	"\x06region\x18\x03 \x01(\tR\x06region\"a\n" +
 	"\x17CancelExportLogsRequest\x12F\n" +
 	"\x13export_operation_id\x18\x01 \x01(\tB\x16\xbaH\x03\xc8\x01\x01\xe2J\r\n" +
-	"\voplogexportR\x11exportOperationId\"\xac\x01\n" +
+	"\voplogexportR\x11exportOperationId\"\xc4\x01\n" +
 	"\x12ListExportsRequest\x12#\n" +
 	"\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bparentId\x12\x1d\n" +
 	"\n" +
 	"page_token\x18\x02 \x01(\tR\tpageToken\x12\x1b\n" +
 	"\tpage_size\x18\x03 \x01(\x03R\bpageSize\x125\n" +
-	"\border_by\x18\x04 \x01(\x0e2\x1a.nebius.logging.v1.OrderByR\aorderBy\"x\n" +
+	"\border_by\x18\x04 \x01(\x0e2\x1a.nebius.logging.v1.OrderByR\aorderBy\x12\x16\n" +
+	"\x06region\x18\x05 \x01(\tR\x06region\"\x7f\n" +
+	"\x1cListExportsAggregatedRequest\x12#\n" +
+	"\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bparentId\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x02 \x01(\tR\tpageToken\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x03R\bpageSize\"x\n" +
 	"\x13ListExportsResponse\x129\n" +
 	"\aexports\x18\x01 \x03(\v2\x1f.nebius.logging.v1.ExportStatusR\aexports\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"^\n" +
 	"\x14GetExportInfoRequest\x12F\n" +
 	"\x13export_operation_id\x18\x01 \x01(\tB\x16\xbaH\x03\xc8\x01\x01\xe2J\r\n" +
-	"\voplogexportR\x11exportOperationId2\x82\x03\n" +
+	"\voplogexportR\x11exportOperationId2\xf4\x03\n" +
 	"\x10LogExportService\x12O\n" +
 	"\n" +
 	"ExportLogs\x12$.nebius.logging.v1.ExportLogsRequest\x1a\x1b.nebius.common.v1.Operation\x12Y\n" +
 	"\rGetExportInfo\x12'.nebius.logging.v1.GetExportInfoRequest\x1a\x1f.nebius.logging.v1.ExportStatus\x12\\\n" +
-	"\vListExports\x12%.nebius.logging.v1.ListExportsRequest\x1a&.nebius.logging.v1.ListExportsResponse\x12V\n" +
+	"\vListExports\x12%.nebius.logging.v1.ListExportsRequest\x1a&.nebius.logging.v1.ListExportsResponse\x12p\n" +
+	"\x15ListExportsAggregated\x12/.nebius.logging.v1.ListExportsAggregatedRequest\x1a&.nebius.logging.v1.ListExportsResponse\x12V\n" +
 	"\x10CancelExportLogs\x12*.nebius.logging.v1.CancelExportLogsRequest\x1a\x16.google.protobuf.Empty\x1a\f\xbaJ\tcpl.teploBd\n" +
 	"\x18ai.nebius.pub.logging.v1B\x15LogExportServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/logging/v1b\x06proto3"
 
@@ -339,36 +428,39 @@ func file_nebius_logging_v1_log_export_service_proto_rawDescGZIP() []byte {
 	return file_nebius_logging_v1_log_export_service_proto_rawDescData
 }
 
-var file_nebius_logging_v1_log_export_service_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_nebius_logging_v1_log_export_service_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_nebius_logging_v1_log_export_service_proto_goTypes = []any{
-	(*ExportLogsRequest)(nil),       // 0: nebius.logging.v1.ExportLogsRequest
-	(*CancelExportLogsRequest)(nil), // 1: nebius.logging.v1.CancelExportLogsRequest
-	(*ListExportsRequest)(nil),      // 2: nebius.logging.v1.ListExportsRequest
-	(*ListExportsResponse)(nil),     // 3: nebius.logging.v1.ListExportsResponse
-	(*GetExportInfoRequest)(nil),    // 4: nebius.logging.v1.GetExportInfoRequest
-	(*ExportParams)(nil),            // 5: nebius.logging.v1.ExportParams
-	(OrderBy)(0),                    // 6: nebius.logging.v1.OrderBy
-	(*ExportStatus)(nil),            // 7: nebius.logging.v1.ExportStatus
-	(*v1.Operation)(nil),            // 8: nebius.common.v1.Operation
-	(*emptypb.Empty)(nil),           // 9: google.protobuf.Empty
+	(*ExportLogsRequest)(nil),            // 0: nebius.logging.v1.ExportLogsRequest
+	(*CancelExportLogsRequest)(nil),      // 1: nebius.logging.v1.CancelExportLogsRequest
+	(*ListExportsRequest)(nil),           // 2: nebius.logging.v1.ListExportsRequest
+	(*ListExportsAggregatedRequest)(nil), // 3: nebius.logging.v1.ListExportsAggregatedRequest
+	(*ListExportsResponse)(nil),          // 4: nebius.logging.v1.ListExportsResponse
+	(*GetExportInfoRequest)(nil),         // 5: nebius.logging.v1.GetExportInfoRequest
+	(*ExportParams)(nil),                 // 6: nebius.logging.v1.ExportParams
+	(OrderBy)(0),                         // 7: nebius.logging.v1.OrderBy
+	(*ExportStatus)(nil),                 // 8: nebius.logging.v1.ExportStatus
+	(*v1.Operation)(nil),                 // 9: nebius.common.v1.Operation
+	(*emptypb.Empty)(nil),                // 10: google.protobuf.Empty
 }
 var file_nebius_logging_v1_log_export_service_proto_depIdxs = []int32{
-	5, // 0: nebius.logging.v1.ExportLogsRequest.params:type_name -> nebius.logging.v1.ExportParams
-	6, // 1: nebius.logging.v1.ListExportsRequest.order_by:type_name -> nebius.logging.v1.OrderBy
-	7, // 2: nebius.logging.v1.ListExportsResponse.exports:type_name -> nebius.logging.v1.ExportStatus
-	0, // 3: nebius.logging.v1.LogExportService.ExportLogs:input_type -> nebius.logging.v1.ExportLogsRequest
-	4, // 4: nebius.logging.v1.LogExportService.GetExportInfo:input_type -> nebius.logging.v1.GetExportInfoRequest
-	2, // 5: nebius.logging.v1.LogExportService.ListExports:input_type -> nebius.logging.v1.ListExportsRequest
-	1, // 6: nebius.logging.v1.LogExportService.CancelExportLogs:input_type -> nebius.logging.v1.CancelExportLogsRequest
-	8, // 7: nebius.logging.v1.LogExportService.ExportLogs:output_type -> nebius.common.v1.Operation
-	7, // 8: nebius.logging.v1.LogExportService.GetExportInfo:output_type -> nebius.logging.v1.ExportStatus
-	3, // 9: nebius.logging.v1.LogExportService.ListExports:output_type -> nebius.logging.v1.ListExportsResponse
-	9, // 10: nebius.logging.v1.LogExportService.CancelExportLogs:output_type -> google.protobuf.Empty
-	7, // [7:11] is the sub-list for method output_type
-	3, // [3:7] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	6,  // 0: nebius.logging.v1.ExportLogsRequest.params:type_name -> nebius.logging.v1.ExportParams
+	7,  // 1: nebius.logging.v1.ListExportsRequest.order_by:type_name -> nebius.logging.v1.OrderBy
+	8,  // 2: nebius.logging.v1.ListExportsResponse.exports:type_name -> nebius.logging.v1.ExportStatus
+	0,  // 3: nebius.logging.v1.LogExportService.ExportLogs:input_type -> nebius.logging.v1.ExportLogsRequest
+	5,  // 4: nebius.logging.v1.LogExportService.GetExportInfo:input_type -> nebius.logging.v1.GetExportInfoRequest
+	2,  // 5: nebius.logging.v1.LogExportService.ListExports:input_type -> nebius.logging.v1.ListExportsRequest
+	3,  // 6: nebius.logging.v1.LogExportService.ListExportsAggregated:input_type -> nebius.logging.v1.ListExportsAggregatedRequest
+	1,  // 7: nebius.logging.v1.LogExportService.CancelExportLogs:input_type -> nebius.logging.v1.CancelExportLogsRequest
+	9,  // 8: nebius.logging.v1.LogExportService.ExportLogs:output_type -> nebius.common.v1.Operation
+	8,  // 9: nebius.logging.v1.LogExportService.GetExportInfo:output_type -> nebius.logging.v1.ExportStatus
+	4,  // 10: nebius.logging.v1.LogExportService.ListExports:output_type -> nebius.logging.v1.ListExportsResponse
+	4,  // 11: nebius.logging.v1.LogExportService.ListExportsAggregated:output_type -> nebius.logging.v1.ListExportsResponse
+	10, // 12: nebius.logging.v1.LogExportService.CancelExportLogs:output_type -> google.protobuf.Empty
+	8,  // [8:13] is the sub-list for method output_type
+	3,  // [3:8] is the sub-list for method input_type
+	3,  // [3:3] is the sub-list for extension type_name
+	3,  // [3:3] is the sub-list for extension extendee
+	0,  // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_nebius_logging_v1_log_export_service_proto_init() }
@@ -383,7 +475,7 @@ func file_nebius_logging_v1_log_export_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nebius_logging_v1_log_export_service_proto_rawDesc), len(file_nebius_logging_v1_log_export_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   5,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
