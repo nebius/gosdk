@@ -214,9 +214,9 @@ func (x *StreamSpec) GetDisabled() bool {
 type StreamStatus struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	State StreamStatus_State     `protobuf:"varint,1,opt,name=state,proto3,enum=nebius.logging.v1.StreamStatus_State" json:"state,omitempty"`
-	// last error message when state = ERROR
+	// last error message when state = ERROR. A stream disabled in state = ERROR keeps it.
 	LastErrorMessage string `protobuf:"bytes,2,opt,name=last_error_message,json=lastErrorMessage,proto3" json:"last_error_message,omitempty"`
-	// time the stream entered state = ERROR; unset in other states
+	// time the stream entered state = ERROR. A stream disabled in state = ERROR keeps it. Unset in other states.
 	ErrorSince *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=error_since,json=errorSince,proto3" json:"error_since,omitempty"`
 	// ID of the destination Object Storage bucket. The service resolves it from `spec.sink.object_storage` on create.
 	ObjectStorageBucketId string `protobuf:"bytes,5,opt,name=object_storage_bucket_id,json=objectStorageBucketId,proto3" json:"object_storage_bucket_id,omitempty"`
