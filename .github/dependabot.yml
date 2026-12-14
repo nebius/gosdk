@@ -1,7 +1,7 @@
 version: 2
 updates:
   - package-ecosystem: "gomod"
-    directory: "/.github/latest-deps"
+    directory: "/.latest-deps"
     schedule:
       interval: "daily"
   - package-ecosystem: "docker"

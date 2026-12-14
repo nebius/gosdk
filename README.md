@@ -447,8 +447,8 @@ Copyright (c) 2024 Nebius B.V.
 
 [go-img]: https://img.shields.io/github/go-mod/go-version/nebius/gosdk
 [go-url]: /go.mod
-[go-latest-img]: https://img.shields.io/github/go-mod/go-version/nebius/gosdk?filename=.github%2Flatest-deps%2Fgo.mod&label=tested
-[go-latest-url]: /.github/latest-deps/go.mod
+[go-latest-img]: https://img.shields.io/github/go-mod/go-version/nebius/gosdk?filename=.latest-deps%2Fgo.mod&label=tested
+[go-latest-url]: /.latest-deps/go.mod
 [ci-img]: https://github.com/nebius/gosdk/actions/workflows/ci.yml/badge.svg
 [ci-url]: https://github.com/nebius/gosdk/actions/workflows/ci.yml
 [license-img]: https://img.shields.io/github/license/nebius/gosdk.svg
