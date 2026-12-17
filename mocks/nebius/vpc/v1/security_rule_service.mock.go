@@ -132,6 +132,50 @@ func (c *MockSecurityRuleServiceDeleteCall) DoAndReturn(f func(context.Context, 
 	return c
 }
 
+// Evaluate mocks base method.
+func (m *MockSecurityRuleService) Evaluate(arg0 context.Context, arg1 *v10.EvaluateSecurityRulesRequest, arg2 ...grpc.CallOption) (*v10.EvaluateSecurityRulesResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{arg0, arg1}
+	for _, a := range arg2 {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "Evaluate", varargs...)
+	ret0, _ := ret[0].(*v10.EvaluateSecurityRulesResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// Evaluate indicates an expected call of Evaluate.
+func (mr *MockSecurityRuleServiceMockRecorder) Evaluate(arg0, arg1 any, arg2 ...any) *MockSecurityRuleServiceEvaluateCall {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{arg0, arg1}, arg2...)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Evaluate", reflect.TypeOf((*MockSecurityRuleService)(nil).Evaluate), varargs...)
+	return &MockSecurityRuleServiceEvaluateCall{Call: call}
+}
+
+// MockSecurityRuleServiceEvaluateCall wrap *gomock.Call
+type MockSecurityRuleServiceEvaluateCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockSecurityRuleServiceEvaluateCall) Return(arg0 *v10.EvaluateSecurityRulesResponse, arg1 error) *MockSecurityRuleServiceEvaluateCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockSecurityRuleServiceEvaluateCall) Do(f func(context.Context, *v10.EvaluateSecurityRulesRequest, ...grpc.CallOption) (*v10.EvaluateSecurityRulesResponse, error)) *MockSecurityRuleServiceEvaluateCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockSecurityRuleServiceEvaluateCall) DoAndReturn(f func(context.Context, *v10.EvaluateSecurityRulesRequest, ...grpc.CallOption) (*v10.EvaluateSecurityRulesResponse, error)) *MockSecurityRuleServiceEvaluateCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
 // Filter mocks base method.
 func (m *MockSecurityRuleService) Filter(arg0 context.Context, arg1 *v10.ListSecurityRulesRequest, arg2 ...grpc.CallOption) iter.Seq2[*v10.SecurityRule, error] {
 	m.ctrl.T.Helper()

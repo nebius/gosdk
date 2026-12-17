@@ -8,5 +8,17 @@ package v1
 // func (x *RegistrySpec) Sanitize()            // is not generated as no sensitive fields found
 // func (x *RegistrySpec) LogValue() slog.Value // is not generated as no sensitive fields found
 
+// func (x *CleanupPolicy) Sanitize()            // is not generated as no sensitive fields found
+// func (x *CleanupPolicy) LogValue() slog.Value // is not generated as no sensitive fields found
+
+// func (x *CleanupRule) Sanitize()            // is not generated as no sensitive fields found
+// func (x *CleanupRule) LogValue() slog.Value // is not generated as no sensitive fields found
+
+// func (x *ExpireAfterCreation) Sanitize()            // is not generated as no sensitive fields found
+// func (x *ExpireAfterCreation) LogValue() slog.Value // is not generated as no sensitive fields found
+
+// func (x *ExpireAfterLastAccess) Sanitize()            // is not generated as no sensitive fields found
+// func (x *ExpireAfterLastAccess) LogValue() slog.Value // is not generated as no sensitive fields found
+
 // func (x *RegistryStatus) Sanitize()            // is not generated as no sensitive fields found
 // func (x *RegistryStatus) LogValue() slog.Value // is not generated as no sensitive fields found

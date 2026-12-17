@@ -26,6 +26,7 @@ const (
 	SecurityRuleService_Create_FullMethodName    = "/nebius.vpc.v1.SecurityRuleService/Create"
 	SecurityRuleService_Update_FullMethodName    = "/nebius.vpc.v1.SecurityRuleService/Update"
 	SecurityRuleService_Delete_FullMethodName    = "/nebius.vpc.v1.SecurityRuleService/Delete"
+	SecurityRuleService_Evaluate_FullMethodName  = "/nebius.vpc.v1.SecurityRuleService/Evaluate"
 )
 
 // SecurityRuleServiceClient is the client API for SecurityRuleService service.
@@ -44,6 +45,20 @@ type SecurityRuleServiceClient interface {
 	Update(ctx context.Context, in *UpdateSecurityRuleRequest, opts ...grpc.CallOption) (*v1.Operation, error)
 	// Deletes a security rule by its ID.
 	Delete(ctx context.Context, in *DeleteSecurityRuleRequest, opts ...grpc.CallOption) (*v1.Operation, error)
+	// Evaluates configured routes and security rules for the requested flow.
+	// Returns INVALID_ARGUMENT when the protocol or an endpoint is invalid, or
+	// when both endpoints are CIDRs.
+	// Returns INVALID_ARGUMENT when the endpoints have no compatible address family.
+	// Returns FAILED_PRECONDITION when a selected interface has no usable address for its role in the flow.
+	// Returns FAILED_PRECONDITION when an address that a selected interface uses for its role is not reconciled yet.
+	// Returns FAILED_PRECONDITION when an address that covers or is in a requested CIDR is not reconciled yet.
+	// Such an address is being attached, replaced or removed, or its instance is stopping or being deleted.
+	// An automatic address that is not issued yet is not considered.
+	// Returns FAILED_PRECONDITION when the security groups of an interface that decides the verdict are not reconciled yet.
+	// Returns NOT_FOUND when a referenced network or compute instance does not
+	// exist, or when the compute instance has no interface with the requested
+	// name.
+	Evaluate(ctx context.Context, in *EvaluateSecurityRulesRequest, opts ...grpc.CallOption) (*EvaluateSecurityRulesResponse, error)
 }
 
 type securityRuleServiceClient struct {
@@ -108,6 +123,15 @@ func (c *securityRuleServiceClient) Delete(ctx context.Context, in *DeleteSecuri
 	return out, nil
 }
 
+func (c *securityRuleServiceClient) Evaluate(ctx context.Context, in *EvaluateSecurityRulesRequest, opts ...grpc.CallOption) (*EvaluateSecurityRulesResponse, error) {
+	out := new(EvaluateSecurityRulesResponse)
+	err := c.cc.Invoke(ctx, SecurityRuleService_Evaluate_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SecurityRuleServiceServer is the server API for SecurityRuleService service.
 // All implementations should embed UnimplementedSecurityRuleServiceServer
 // for forward compatibility
@@ -124,6 +148,20 @@ type SecurityRuleServiceServer interface {
 	Update(context.Context, *UpdateSecurityRuleRequest) (*v1.Operation, error)
 	// Deletes a security rule by its ID.
 	Delete(context.Context, *DeleteSecurityRuleRequest) (*v1.Operation, error)
+	// Evaluates configured routes and security rules for the requested flow.
+	// Returns INVALID_ARGUMENT when the protocol or an endpoint is invalid, or
+	// when both endpoints are CIDRs.
+	// Returns INVALID_ARGUMENT when the endpoints have no compatible address family.
+	// Returns FAILED_PRECONDITION when a selected interface has no usable address for its role in the flow.
+	// Returns FAILED_PRECONDITION when an address that a selected interface uses for its role is not reconciled yet.
+	// Returns FAILED_PRECONDITION when an address that covers or is in a requested CIDR is not reconciled yet.
+	// Such an address is being attached, replaced or removed, or its instance is stopping or being deleted.
+	// An automatic address that is not issued yet is not considered.
+	// Returns FAILED_PRECONDITION when the security groups of an interface that decides the verdict are not reconciled yet.
+	// Returns NOT_FOUND when a referenced network or compute instance does not
+	// exist, or when the compute instance has no interface with the requested
+	// name.
+	Evaluate(context.Context, *EvaluateSecurityRulesRequest) (*EvaluateSecurityRulesResponse, error)
 }
 
 // UnimplementedSecurityRuleServiceServer should be embedded to have forward compatible implementations.
@@ -147,6 +185,9 @@ func (UnimplementedSecurityRuleServiceServer) Update(context.Context, *UpdateSec
 }
 func (UnimplementedSecurityRuleServiceServer) Delete(context.Context, *DeleteSecurityRuleRequest) (*v1.Operation, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Delete not implemented")
+}
+func (UnimplementedSecurityRuleServiceServer) Evaluate(context.Context, *EvaluateSecurityRulesRequest) (*EvaluateSecurityRulesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Evaluate not implemented")
 }
 
 // UnsafeSecurityRuleServiceServer may be embedded to opt out of forward compatibility for this service.
@@ -268,6 +309,24 @@ func _SecurityRuleService_Delete_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SecurityRuleService_Evaluate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EvaluateSecurityRulesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SecurityRuleServiceServer).Evaluate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SecurityRuleService_Evaluate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SecurityRuleServiceServer).Evaluate(ctx, req.(*EvaluateSecurityRulesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SecurityRuleService_ServiceDesc is the grpc.ServiceDesc for SecurityRuleService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -298,6 +357,10 @@ var SecurityRuleService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Delete",
 			Handler:    _SecurityRuleService_Delete_Handler,
+		},
+		{
+			MethodName: "Evaluate",
+			Handler:    _SecurityRuleService_Evaluate_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -12,6 +12,7 @@ import (
 	v1 "github.com/nebius/gosdk/proto/nebius/common/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	durationpb "google.golang.org/protobuf/types/known/durationpb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -73,7 +74,7 @@ func (x RegistryStatus_State) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RegistryStatus_State.Descriptor instead.
 func (RegistryStatus_State) EnumDescriptor() ([]byte, []int) {
-	return file_nebius_registry_v1_registry_proto_rawDescGZIP(), []int{2, 0}
+	return file_nebius_registry_v1_registry_proto_rawDescGZIP(), []int{6, 0}
 }
 
 type Registry struct {
@@ -142,9 +143,11 @@ func (x *Registry) GetStatus() *RegistryStatus {
 }
 
 type RegistrySpec struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Description   string                 `protobuf:"bytes,1,opt,name=description,proto3" json:"description,omitempty"`
-	ImagesCount   int32                  `protobuf:"varint,2,opt,name=images_count,json=imagesCount,proto3" json:"images_count,omitempty"`
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	Description string                 `protobuf:"bytes,1,opt,name=description,proto3" json:"description,omitempty"`
+	ImagesCount int32                  `protobuf:"varint,2,opt,name=images_count,json=imagesCount,proto3" json:"images_count,omitempty"`
+	// Controls automatic image cleanup. The service keeps all images if this field is not set.
+	CleanupPolicy *CleanupPolicy `protobuf:"bytes,3,opt,name=cleanup_policy,json=cleanupPolicy,proto3" json:"cleanup_policy,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -193,6 +196,231 @@ func (x *RegistrySpec) GetImagesCount() int32 {
 	return 0
 }
 
+func (x *RegistrySpec) GetCleanupPolicy() *CleanupPolicy {
+	if x != nil {
+		return x.CleanupPolicy
+	}
+	return nil
+}
+
+// Defines automatic cleanup for images in the registry.
+type CleanupPolicy struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Rules         []*CleanupRule         `protobuf:"bytes,1,rep,name=rules,proto3" json:"rules,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CleanupPolicy) Reset() {
+	*x = CleanupPolicy{}
+	mi := &file_nebius_registry_v1_registry_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CleanupPolicy) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CleanupPolicy) ProtoMessage() {}
+
+func (x *CleanupPolicy) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_registry_v1_registry_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CleanupPolicy.ProtoReflect.Descriptor instead.
+func (*CleanupPolicy) Descriptor() ([]byte, []int) {
+	return file_nebius_registry_v1_registry_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *CleanupPolicy) GetRules() []*CleanupRule {
+	if x != nil {
+		return x.Rules
+	}
+	return nil
+}
+
+// Defines one cleanup strategy.
+type CleanupRule struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to Strategy:
+	//
+	//	*CleanupRule_ExpireAfterCreation
+	//	*CleanupRule_ExpireAfterLastAccess
+	Strategy      isCleanupRule_Strategy `protobuf_oneof:"strategy"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CleanupRule) Reset() {
+	*x = CleanupRule{}
+	mi := &file_nebius_registry_v1_registry_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CleanupRule) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CleanupRule) ProtoMessage() {}
+
+func (x *CleanupRule) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_registry_v1_registry_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CleanupRule.ProtoReflect.Descriptor instead.
+func (*CleanupRule) Descriptor() ([]byte, []int) {
+	return file_nebius_registry_v1_registry_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *CleanupRule) GetStrategy() isCleanupRule_Strategy {
+	if x != nil {
+		return x.Strategy
+	}
+	return nil
+}
+
+func (x *CleanupRule) GetExpireAfterCreation() *ExpireAfterCreation {
+	if x != nil {
+		if x, ok := x.Strategy.(*CleanupRule_ExpireAfterCreation); ok {
+			return x.ExpireAfterCreation
+		}
+	}
+	return nil
+}
+
+func (x *CleanupRule) GetExpireAfterLastAccess() *ExpireAfterLastAccess {
+	if x != nil {
+		if x, ok := x.Strategy.(*CleanupRule_ExpireAfterLastAccess); ok {
+			return x.ExpireAfterLastAccess
+		}
+	}
+	return nil
+}
+
+type isCleanupRule_Strategy interface {
+	isCleanupRule_Strategy()
+}
+
+type CleanupRule_ExpireAfterCreation struct {
+	ExpireAfterCreation *ExpireAfterCreation `protobuf:"bytes,1,opt,name=expire_after_creation,json=expireAfterCreation,proto3,oneof"`
+}
+
+type CleanupRule_ExpireAfterLastAccess struct {
+	ExpireAfterLastAccess *ExpireAfterLastAccess `protobuf:"bytes,2,opt,name=expire_after_last_access,json=expireAfterLastAccess,proto3,oneof"`
+}
+
+func (*CleanupRule_ExpireAfterCreation) isCleanupRule_Strategy() {}
+
+func (*CleanupRule_ExpireAfterLastAccess) isCleanupRule_Strategy() {}
+
+// Deletes an image after a period from its creation time.
+type ExpireAfterCreation struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Duration      *durationpb.Duration   `protobuf:"bytes,1,opt,name=duration,proto3" json:"duration,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ExpireAfterCreation) Reset() {
+	*x = ExpireAfterCreation{}
+	mi := &file_nebius_registry_v1_registry_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExpireAfterCreation) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExpireAfterCreation) ProtoMessage() {}
+
+func (x *ExpireAfterCreation) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_registry_v1_registry_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExpireAfterCreation.ProtoReflect.Descriptor instead.
+func (*ExpireAfterCreation) Descriptor() ([]byte, []int) {
+	return file_nebius_registry_v1_registry_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *ExpireAfterCreation) GetDuration() *durationpb.Duration {
+	if x != nil {
+		return x.Duration
+	}
+	return nil
+}
+
+// Deletes an image after a period from its last access time.
+type ExpireAfterLastAccess struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Duration      *durationpb.Duration   `protobuf:"bytes,1,opt,name=duration,proto3" json:"duration,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ExpireAfterLastAccess) Reset() {
+	*x = ExpireAfterLastAccess{}
+	mi := &file_nebius_registry_v1_registry_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExpireAfterLastAccess) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExpireAfterLastAccess) ProtoMessage() {}
+
+func (x *ExpireAfterLastAccess) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_registry_v1_registry_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExpireAfterLastAccess.ProtoReflect.Descriptor instead.
+func (*ExpireAfterLastAccess) Descriptor() ([]byte, []int) {
+	return file_nebius_registry_v1_registry_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *ExpireAfterLastAccess) GetDuration() *durationpb.Duration {
+	if x != nil {
+		return x.Duration
+	}
+	return nil
+}
+
 type RegistryStatus struct {
 	state       protoimpl.MessageState `protogen:"open.v1"`
 	State       RegistryStatus_State   `protobuf:"varint,10,opt,name=state,proto3,enum=nebius.registry.v1.RegistryStatus_State" json:"state,omitempty"`
@@ -205,7 +433,7 @@ type RegistryStatus struct {
 
 func (x *RegistryStatus) Reset() {
 	*x = RegistryStatus{}
-	mi := &file_nebius_registry_v1_registry_proto_msgTypes[2]
+	mi := &file_nebius_registry_v1_registry_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -217,7 +445,7 @@ func (x *RegistryStatus) String() string {
 func (*RegistryStatus) ProtoMessage() {}
 
 func (x *RegistryStatus) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_registry_v1_registry_proto_msgTypes[2]
+	mi := &file_nebius_registry_v1_registry_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -230,7 +458,7 @@ func (x *RegistryStatus) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegistryStatus.ProtoReflect.Descriptor instead.
 func (*RegistryStatus) Descriptor() ([]byte, []int) {
-	return file_nebius_registry_v1_registry_proto_rawDescGZIP(), []int{2}
+	return file_nebius_registry_v1_registry_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *RegistryStatus) GetState() RegistryStatus_State {
@@ -258,14 +486,25 @@ var File_nebius_registry_v1_registry_proto protoreflect.FileDescriptor
 
 const file_nebius_registry_v1_registry_proto_rawDesc = "" +
 	"\n" +
-	"!nebius/registry/v1/registry.proto\x12\x12nebius.registry.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\"\xde\x01\n" +
+	"!nebius/registry/v1/registry.proto\x12\x12nebius.registry.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\"\xde\x01\n" +
 	"\bRegistry\x12R\n" +
 	"\bmetadata\x18\x01 \x01(\v2\".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\aprojectR\bmetadata\x12<\n" +
 	"\x04spec\x18\x02 \x01(\v2 .nebius.registry.v1.RegistrySpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12@\n" +
-	"\x06status\x18\x03 \x01(\v2\".nebius.registry.v1.RegistryStatusB\x04\xbaJ\x01\x05R\x06status\"Y\n" +
+	"\x06status\x18\x03 \x01(\v2\".nebius.registry.v1.RegistryStatusB\x04\xbaJ\x01\x05R\x06status\"\xa3\x01\n" +
 	"\fRegistrySpec\x12 \n" +
 	"\vdescription\x18\x01 \x01(\tR\vdescription\x12'\n" +
-	"\fimages_count\x18\x02 \x01(\x05B\x04\xbaJ\x01\x05R\vimagesCount\"\xd8\x01\n" +
+	"\fimages_count\x18\x02 \x01(\x05B\x04\xbaJ\x01\x05R\vimagesCount\x12H\n" +
+	"\x0ecleanup_policy\x18\x03 \x01(\v2!.nebius.registry.v1.CleanupPolicyR\rcleanupPolicy\"P\n" +
+	"\rCleanupPolicy\x12?\n" +
+	"\x05rules\x18\x01 \x03(\v2\x1f.nebius.registry.v1.CleanupRuleB\b\xbaH\x05\x92\x01\x02\b\x01R\x05rules\"\xe5\x01\n" +
+	"\vCleanupRule\x12]\n" +
+	"\x15expire_after_creation\x18\x01 \x01(\v2'.nebius.registry.v1.ExpireAfterCreationH\x00R\x13expireAfterCreation\x12d\n" +
+	"\x18expire_after_last_access\x18\x02 \x01(\v2).nebius.registry.v1.ExpireAfterLastAccessH\x00R\x15expireAfterLastAccessB\x11\n" +
+	"\bstrategy\x12\x05\xbaH\x02\b\x01\"V\n" +
+	"\x13ExpireAfterCreation\x12?\n" +
+	"\bduration\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\b\xbaH\x05\xaa\x01\x02*\x00R\bduration\"X\n" +
+	"\x15ExpireAfterLastAccess\x12?\n" +
+	"\bduration\x18\x01 \x01(\v2\x19.google.protobuf.DurationB\b\xbaH\x05\xaa\x01\x02*\x00R\bduration\"\xd8\x01\n" +
 	"\x0eRegistryStatus\x12>\n" +
 	"\x05state\x18\n" +
 	" \x01(\x0e2(.nebius.registry.v1.RegistryStatus.StateR\x05state\x12!\n" +
@@ -292,24 +531,35 @@ func file_nebius_registry_v1_registry_proto_rawDescGZIP() []byte {
 }
 
 var file_nebius_registry_v1_registry_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_nebius_registry_v1_registry_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_nebius_registry_v1_registry_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_nebius_registry_v1_registry_proto_goTypes = []any{
-	(RegistryStatus_State)(0),   // 0: nebius.registry.v1.RegistryStatus.State
-	(*Registry)(nil),            // 1: nebius.registry.v1.Registry
-	(*RegistrySpec)(nil),        // 2: nebius.registry.v1.RegistrySpec
-	(*RegistryStatus)(nil),      // 3: nebius.registry.v1.RegistryStatus
-	(*v1.ResourceMetadata)(nil), // 4: nebius.common.v1.ResourceMetadata
+	(RegistryStatus_State)(0),     // 0: nebius.registry.v1.RegistryStatus.State
+	(*Registry)(nil),              // 1: nebius.registry.v1.Registry
+	(*RegistrySpec)(nil),          // 2: nebius.registry.v1.RegistrySpec
+	(*CleanupPolicy)(nil),         // 3: nebius.registry.v1.CleanupPolicy
+	(*CleanupRule)(nil),           // 4: nebius.registry.v1.CleanupRule
+	(*ExpireAfterCreation)(nil),   // 5: nebius.registry.v1.ExpireAfterCreation
+	(*ExpireAfterLastAccess)(nil), // 6: nebius.registry.v1.ExpireAfterLastAccess
+	(*RegistryStatus)(nil),        // 7: nebius.registry.v1.RegistryStatus
+	(*v1.ResourceMetadata)(nil),   // 8: nebius.common.v1.ResourceMetadata
+	(*durationpb.Duration)(nil),   // 9: google.protobuf.Duration
 }
 var file_nebius_registry_v1_registry_proto_depIdxs = []int32{
-	4, // 0: nebius.registry.v1.Registry.metadata:type_name -> nebius.common.v1.ResourceMetadata
-	2, // 1: nebius.registry.v1.Registry.spec:type_name -> nebius.registry.v1.RegistrySpec
-	3, // 2: nebius.registry.v1.Registry.status:type_name -> nebius.registry.v1.RegistryStatus
-	0, // 3: nebius.registry.v1.RegistryStatus.state:type_name -> nebius.registry.v1.RegistryStatus.State
-	4, // [4:4] is the sub-list for method output_type
-	4, // [4:4] is the sub-list for method input_type
-	4, // [4:4] is the sub-list for extension type_name
-	4, // [4:4] is the sub-list for extension extendee
-	0, // [0:4] is the sub-list for field type_name
+	8,  // 0: nebius.registry.v1.Registry.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	2,  // 1: nebius.registry.v1.Registry.spec:type_name -> nebius.registry.v1.RegistrySpec
+	7,  // 2: nebius.registry.v1.Registry.status:type_name -> nebius.registry.v1.RegistryStatus
+	3,  // 3: nebius.registry.v1.RegistrySpec.cleanup_policy:type_name -> nebius.registry.v1.CleanupPolicy
+	4,  // 4: nebius.registry.v1.CleanupPolicy.rules:type_name -> nebius.registry.v1.CleanupRule
+	5,  // 5: nebius.registry.v1.CleanupRule.expire_after_creation:type_name -> nebius.registry.v1.ExpireAfterCreation
+	6,  // 6: nebius.registry.v1.CleanupRule.expire_after_last_access:type_name -> nebius.registry.v1.ExpireAfterLastAccess
+	9,  // 7: nebius.registry.v1.ExpireAfterCreation.duration:type_name -> google.protobuf.Duration
+	9,  // 8: nebius.registry.v1.ExpireAfterLastAccess.duration:type_name -> google.protobuf.Duration
+	0,  // 9: nebius.registry.v1.RegistryStatus.state:type_name -> nebius.registry.v1.RegistryStatus.State
+	10, // [10:10] is the sub-list for method output_type
+	10, // [10:10] is the sub-list for method input_type
+	10, // [10:10] is the sub-list for extension type_name
+	10, // [10:10] is the sub-list for extension extendee
+	0,  // [0:10] is the sub-list for field type_name
 }
 
 func init() { file_nebius_registry_v1_registry_proto_init() }
@@ -317,13 +567,17 @@ func file_nebius_registry_v1_registry_proto_init() {
 	if File_nebius_registry_v1_registry_proto != nil {
 		return
 	}
+	file_nebius_registry_v1_registry_proto_msgTypes[3].OneofWrappers = []any{
+		(*CleanupRule_ExpireAfterCreation)(nil),
+		(*CleanupRule_ExpireAfterLastAccess)(nil),
+	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nebius_registry_v1_registry_proto_rawDesc), len(file_nebius_registry_v1_registry_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   3,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

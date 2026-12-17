@@ -36,7 +36,6 @@ type ResourceMetadata struct {
 	// Version of the resource for safe concurrent modifications and consistent reads.
 	// Positive and monotonically increases on each resource spec change (but *not* on each change of the
 	// resource's container(s) or status).
-	// Service allows zero value or current.
 	ResourceVersion int64 `protobuf:"varint,4,opt,name=resource_version,json=resourceVersion,proto3" json:"resource_version,omitempty"`
 	// Timestamp indicating when the resource was created.
 	CreatedAt *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
@@ -47,7 +46,21 @@ type ResourceMetadata struct {
 	// Resource region, such as `eu-north1` or `us-central1`.
 	// Applicable when `parent_id` is a project ID.
 	// If omitted, the project's default region is used.
-	Region        string `protobuf:"bytes,9,opt,name=region,proto3" json:"region,omitempty"`
+	Region string `protobuf:"bytes,9,opt,name=region,proto3" json:"region,omitempty"`
+	// Labels assigned to this resource by API service(s).
+	// Output-only: Read-only for API clients. API services MAY modify the labels between API calls.
+	//
+	// Service labels MUST NOT be used as security attributes.
+	// Orchestration SHOULD NOT rely on service labels _alone_.
+	//
+	// The following service labels MAY be present:
+	// * `nebius.com/managed-by-api-service-name` names the API service that manages this resource, e.g., "dns".
+	//   You SHOULD NOT update or delete this resource directly.
+	// * `nebius.com/managed-by-resource-id` gives the ID of the API resource that directly manages this resource, e.g., "computeinstance-..."
+	//   To update or delete this resource, you SHOULD use the directly managing resource.
+	// * `<service>.nebius.com/<label>` are service-specific labels, defined and documented by a particular API service.
+	//   E.g., `dns.nebius.com/vpc-network-id` contains VPC network ID for an automatically created DNS record.
+	ServiceLabels map[string]string `protobuf:"bytes,10,rep,name=service_labels,json=serviceLabels,proto3" json:"service_labels,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -138,6 +151,13 @@ func (x *ResourceMetadata) GetRegion() string {
 	return ""
 }
 
+func (x *ResourceMetadata) GetServiceLabels() map[string]string {
+	if x != nil {
+		return x.ServiceLabels
+	}
+	return nil
+}
+
 // This message is used as the request for the `GetByName` method in services supporting uniqueness
 // of `ResourceMetadata.name` within tuple (scope) <resource_type, `parent_id`, 'region'>.
 // `region` is applicable when `parent_id` is a project ID.
@@ -147,7 +167,7 @@ type GetByNameRequest struct {
 	Name     string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	// Region in which to search for the resource, such as `eu-north1` or `us-central1`.
 	// Applicable when `parent_id` is a project ID.
-	// If omitted, the project's region is used.
+	// If omitted, the project's default region is used.
 	Region        string `protobuf:"bytes,3,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -208,7 +228,7 @@ var File_nebius_common_v1_metadata_proto protoreflect.FileDescriptor
 
 const file_nebius_common_v1_metadata_proto_rawDesc = "" +
 	"\n" +
-	"\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\"\xc3\x03\n" +
+	"\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\"\xe2\x06\n" +
 	"\x10ResourceMetadata\x12\x14\n" +
 	"\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n" +
 	"\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bparentId\x12\x1c\n" +
@@ -219,8 +239,14 @@ const file_nebius_common_v1_metadata_proto_rawDesc = "" +
 	"\n" +
 	"updated_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n" +
 	"\x06labels\x18\a \x03(\v2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x12\x1d\n" +
-	"\x06region\x18\t \x01(\tB\x05\xbaJ\x02\x02\aR\x06region\x1a9\n" +
+	"\x06region\x18\t \x01(\tB\x05\xbaJ\x02\x02\aR\x06region\x12\xda\x02\n" +
+	"\x0eservice_labels\x18\n" +
+	" \x03(\v25.nebius.common.v1.ResourceMetadata.ServiceLabelsEntryB\xfb\x01\xbaH\xf3\x01\x9a\x01\xef\x01\"\xe5\x01\xba\x01\xe1\x01\n" +
+	"\x18service_labels.key.valid\x12Nservice_labels key must be of the form `<valid.domain.name>/<valid-dns_label>`\x1authis.size() <= 317 && this.matches('^[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?/[a-z0-9](?:[a-z0-9._-]{0,61}[a-z0-9])?$')*\x05r\x03(\x80\b\xbaJ\x01\bR\rserviceLabels\x1a9\n" +
 	"\vLabelsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a@\n" +
+	"\x12ServiceLabelsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"p\n" +
 	"\x10GetByNameRequest\x12#\n" +
@@ -241,22 +267,24 @@ func file_nebius_common_v1_metadata_proto_rawDescGZIP() []byte {
 	return file_nebius_common_v1_metadata_proto_rawDescData
 }
 
-var file_nebius_common_v1_metadata_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_nebius_common_v1_metadata_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_nebius_common_v1_metadata_proto_goTypes = []any{
 	(*ResourceMetadata)(nil),      // 0: nebius.common.v1.ResourceMetadata
 	(*GetByNameRequest)(nil),      // 1: nebius.common.v1.GetByNameRequest
 	nil,                           // 2: nebius.common.v1.ResourceMetadata.LabelsEntry
-	(*timestamppb.Timestamp)(nil), // 3: google.protobuf.Timestamp
+	nil,                           // 3: nebius.common.v1.ResourceMetadata.ServiceLabelsEntry
+	(*timestamppb.Timestamp)(nil), // 4: google.protobuf.Timestamp
 }
 var file_nebius_common_v1_metadata_proto_depIdxs = []int32{
-	3, // 0: nebius.common.v1.ResourceMetadata.created_at:type_name -> google.protobuf.Timestamp
-	3, // 1: nebius.common.v1.ResourceMetadata.updated_at:type_name -> google.protobuf.Timestamp
+	4, // 0: nebius.common.v1.ResourceMetadata.created_at:type_name -> google.protobuf.Timestamp
+	4, // 1: nebius.common.v1.ResourceMetadata.updated_at:type_name -> google.protobuf.Timestamp
 	2, // 2: nebius.common.v1.ResourceMetadata.labels:type_name -> nebius.common.v1.ResourceMetadata.LabelsEntry
-	3, // [3:3] is the sub-list for method output_type
-	3, // [3:3] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	3, // 3: nebius.common.v1.ResourceMetadata.service_labels:type_name -> nebius.common.v1.ResourceMetadata.ServiceLabelsEntry
+	4, // [4:4] is the sub-list for method output_type
+	4, // [4:4] is the sub-list for method input_type
+	4, // [4:4] is the sub-list for extension type_name
+	4, // [4:4] is the sub-list for extension extendee
+	0, // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_nebius_common_v1_metadata_proto_init() }
@@ -270,7 +298,7 @@ func file_nebius_common_v1_metadata_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nebius_common_v1_metadata_proto_rawDesc), len(file_nebius_common_v1_metadata_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   3,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -551,7 +551,7 @@ type ResourceAdviceStatus_Availability struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Reflects relevance of the data.
 	DataState ResourceAdviceStatus_Availability_DataState `protobuf:"varint,1,opt,name=data_state,json=dataState,proto3,enum=nebius.capacity.v1.ResourceAdviceStatus_Availability_DataState" json:"data_state,omitempty"`
-	// Current units that can be allocated immediately (clipped by quota).
+	// Current units that can be allocated immediately, limited by the remaining quota.
 	Available uint32 `protobuf:"varint,2,opt,name=available,proto3" json:"available,omitempty"`
 	// The user's maximum quota limit for this resource type.
 	Limit uint32 `protobuf:"varint,4,opt,name=limit,proto3" json:"limit,omitempty"`

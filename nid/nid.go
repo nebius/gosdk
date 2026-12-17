@@ -148,7 +148,7 @@ func (n *Nid) Scan(src any) error {
 	return nil
 }
 
-func (n Nid) MarshalYAML() (interface{}, error) {
+func (n Nid) MarshalYAML() (any, error) {
 	return n.Serialize(), nil
 }
 

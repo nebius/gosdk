@@ -451,6 +451,9 @@ type BucketSpec struct {
 	// It does not itself enable Last Access tracking.
 	// A non-empty `last_access` overrides `lifecycle_configuration.last_access_filter`.
 	LastAccess *LastAccessConfiguration `protobuf:"bytes,15,opt,name=last_access,json=lastAccess,proto3" json:"last_access,omitempty"`
+	// Smart cache configuration for a bucket. Defines which cache to use and a rule to determine whether object
+	// must be cached at all.
+	SmartCache *BucketSpec_SmartCache `protobuf:"bytes,16,opt,name=smart_cache,json=smartCache,proto3" json:"smart_cache,omitempty"`
 	// Configuration to optimize buckets for high read load.
 	ReadOptimized *ReadOptimized `protobuf:"bytes,18,opt,name=read_optimized,json=readOptimized,proto3" json:"read_optimized,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -562,6 +565,13 @@ func (x *BucketSpec) GetFilesystemBucket() *BucketSpec_FilesystemBucketType {
 func (x *BucketSpec) GetLastAccess() *LastAccessConfiguration {
 	if x != nil {
 		return x.LastAccess
+	}
+	return nil
+}
+
+func (x *BucketSpec) GetSmartCache() *BucketSpec_SmartCache {
+	if x != nil {
+		return x.SmartCache
 	}
 	return nil
 }
@@ -857,6 +867,116 @@ func (x *BucketSpec_FilesystemBucketType) GetDirectoryMode() string {
 	return ""
 }
 
+type BucketSpec_SmartCache struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Smart cache id to be used for caching bucket's blobs.
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// List of rules defining caching behavior. When rules is empty, all blobs
+	// will be cached.
+	Rules []*BucketSpec_SmartCache_Rule `protobuf:"bytes,2,rep,name=rules,proto3" json:"rules,omitempty"`
+	// Enables caching.
+	Enabled       bool `protobuf:"varint,3,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BucketSpec_SmartCache) Reset() {
+	*x = BucketSpec_SmartCache{}
+	mi := &file_nebius_storage_v1_bucket_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BucketSpec_SmartCache) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BucketSpec_SmartCache) ProtoMessage() {}
+
+func (x *BucketSpec_SmartCache) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_storage_v1_bucket_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BucketSpec_SmartCache.ProtoReflect.Descriptor instead.
+func (*BucketSpec_SmartCache) Descriptor() ([]byte, []int) {
+	return file_nebius_storage_v1_bucket_proto_rawDescGZIP(), []int{1, 1}
+}
+
+func (x *BucketSpec_SmartCache) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *BucketSpec_SmartCache) GetRules() []*BucketSpec_SmartCache_Rule {
+	if x != nil {
+		return x.Rules
+	}
+	return nil
+}
+
+func (x *BucketSpec_SmartCache) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+type BucketSpec_SmartCache_Rule struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Path GLOB to enable the cache for.
+	// Example: "cached/directory/*.lancedb" matches all .lancedb files under the cached/directory directory.
+	Path          string `protobuf:"bytes,1,opt,name=path,proto3" json:"path,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BucketSpec_SmartCache_Rule) Reset() {
+	*x = BucketSpec_SmartCache_Rule{}
+	mi := &file_nebius_storage_v1_bucket_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BucketSpec_SmartCache_Rule) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BucketSpec_SmartCache_Rule) ProtoMessage() {}
+
+func (x *BucketSpec_SmartCache_Rule) ProtoReflect() protoreflect.Message {
+	mi := &file_nebius_storage_v1_bucket_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BucketSpec_SmartCache_Rule.ProtoReflect.Descriptor instead.
+func (*BucketSpec_SmartCache_Rule) Descriptor() ([]byte, []int) {
+	return file_nebius_storage_v1_bucket_proto_rawDescGZIP(), []int{1, 1, 0}
+}
+
+func (x *BucketSpec_SmartCache_Rule) GetPath() string {
+	if x != nil {
+		return x.Path
+	}
+	return ""
+}
+
 // Specifies conditions to include or exclude request from Last Access tracking.
 type LastAccessConfiguration_Condition struct {
 	state protoimpl.MessageState                 `protogen:"open.v1"`
@@ -873,7 +993,7 @@ type LastAccessConfiguration_Condition struct {
 
 func (x *LastAccessConfiguration_Condition) Reset() {
 	*x = LastAccessConfiguration_Condition{}
-	mi := &file_nebius_storage_v1_bucket_proto_msgTypes[5]
+	mi := &file_nebius_storage_v1_bucket_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -885,7 +1005,7 @@ func (x *LastAccessConfiguration_Condition) String() string {
 func (*LastAccessConfiguration_Condition) ProtoMessage() {}
 
 func (x *LastAccessConfiguration_Condition) ProtoReflect() protoreflect.Message {
-	mi := &file_nebius_storage_v1_bucket_proto_msgTypes[5]
+	mi := &file_nebius_storage_v1_bucket_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -930,7 +1050,7 @@ const file_nebius_storage_v1_bucket_proto_rawDesc = "" +
 	"\x06Bucket\x12R\n" +
 	"\bmetadata\x18\x01 \x01(\v2\".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\aprojectR\bmetadata\x129\n" +
 	"\x04spec\x18\x02 \x01(\v2\x1d.nebius.storage.v1.BucketSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12=\n" +
-	"\x06status\x18\x03 \x01(\v2\x1f.nebius.storage.v1.BucketStatusB\x04\xbaJ\x01\x05R\x06status:\x04\xbaJ\x01\x03\"\x95\v\n" +
+	"\x06status\x18\x03 \x01(\v2\x1f.nebius.storage.v1.BucketStatusB\x04\xbaJ\x01\x05R\x06status:\x04\xbaJ\x01\x03\"\xa7\r\n" +
 	"\n" +
 	"BucketSpec\x12V\n" +
 	"\x11versioning_policy\x18\x02 \x01(\x0e2#.nebius.storage.v1.VersioningPolicyB\x04\xbaJ\x01\aR\x10versioningPolicy\x12$\n" +
@@ -943,7 +1063,9 @@ const file_nebius_storage_v1_bucket_proto_rawDesc = "" +
 	"\rbucket_policy\x18\r \x01(\v2\x1f.nebius.storage.v1.BucketPolicyR\fbucketPolicy\x12a\n" +
 	"\x11filesystem_bucket\x18\x1e \x01(\v22.nebius.storage.v1.BucketSpec.FilesystemBucketTypeH\x00R\x10filesystemBucket\x12K\n" +
 	"\vlast_access\x18\x0f \x01(\v2*.nebius.storage.v1.LastAccessConfigurationR\n" +
-	"lastAccess\x12G\n" +
+	"lastAccess\x12I\n" +
+	"\vsmart_cache\x18\x10 \x01(\v2(.nebius.storage.v1.BucketSpec.SmartCacheR\n" +
+	"smartCache\x12G\n" +
 	"\x0eread_optimized\x18\x12 \x01(\v2 .nebius.storage.v1.ReadOptimizedR\rreadOptimized\x1a\xcd\x03\n" +
 	"\x14FilesystemBucketType\x12E\n" +
 	"\rfilesystem_id\x18\x01 \x01(\tB \xbaH\x03\xc8\x01\x01\xbaJ\x01\x02\xe2J\x13\n" +
@@ -954,7 +1076,16 @@ const file_nebius_storage_v1_bucket_proto_rawDesc = "" +
 	"\tfile_mode\x18\x05 \x01(\tBd\xbaHa\xba\x01^\n" +
 	"\x10file_permissions\x12\x1emust be valid file permissions\x1a*this == '' || this.matches('^[0-7]{1,4}$')R\bfileMode\x12\x8b\x01\n" +
 	"\x0edirectory_mode\x18\x06 \x01(\tBd\xbaHa\xba\x01^\n" +
-	"\x10file_permissions\x12\x1emust be valid file permissions\x1a*this == '' || this.matches('^[0-7]{1,4}$')R\rdirectoryMode\"^\n" +
+	"\x10file_permissions\x12\x1emust be valid file permissions\x1a*this == '' || this.matches('^[0-7]{1,4}$')R\rdirectoryMode\x1a\xc4\x01\n" +
+	"\n" +
+	"SmartCache\x12'\n" +
+	"\x02id\x18\x01 \x01(\tB\x17\xbaH\x03\xc8\x01\x01\xe2J\x0e\n" +
+	"\fstoragecacheR\x02id\x12M\n" +
+	"\x05rules\x18\x02 \x03(\v2-.nebius.storage.v1.BucketSpec.SmartCache.RuleB\b\xbaH\x05\x92\x01\x02\x10\n" +
+	"R\x05rules\x12\x18\n" +
+	"\aenabled\x18\x03 \x01(\bR\aenabled\x1a$\n" +
+	"\x04Rule\x12\x1c\n" +
+	"\x04path\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x04R\x04path\"^\n" +
 	"\x12ObjectAuditLogging\x12$\n" +
 	" OBJECT_AUDIT_LOGGING_UNSPECIFIED\x10\x00\x12\b\n" +
 	"\x04NONE\x10\x01\x12\x0f\n" +
@@ -1032,7 +1163,7 @@ func file_nebius_storage_v1_bucket_proto_rawDescGZIP() []byte {
 }
 
 var file_nebius_storage_v1_bucket_proto_enumTypes = make([]protoimpl.EnumInfo, 6)
-var file_nebius_storage_v1_bucket_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_nebius_storage_v1_bucket_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_nebius_storage_v1_bucket_proto_goTypes = []any{
 	(BucketSpec_ObjectAuditLogging)(0),            // 0: nebius.storage.v1.BucketSpec.ObjectAuditLogging
 	(BucketStatus_State)(0),                       // 1: nebius.storage.v1.BucketStatus.State
@@ -1045,46 +1176,50 @@ var file_nebius_storage_v1_bucket_proto_goTypes = []any{
 	(*BucketStatus)(nil),                          // 8: nebius.storage.v1.BucketStatus
 	(*LastAccessConfiguration)(nil),               // 9: nebius.storage.v1.LastAccessConfiguration
 	(*BucketSpec_FilesystemBucketType)(nil),       // 10: nebius.storage.v1.BucketSpec.FilesystemBucketType
-	(*LastAccessConfiguration_Condition)(nil),     // 11: nebius.storage.v1.LastAccessConfiguration.Condition
-	(*v1.ResourceMetadata)(nil),                   // 12: nebius.common.v1.ResourceMetadata
-	(VersioningPolicy)(0),                         // 13: nebius.storage.v1.VersioningPolicy
-	(*LifecycleConfiguration)(nil),                // 14: nebius.storage.v1.LifecycleConfiguration
-	(*CORSConfiguration)(nil),                     // 15: nebius.storage.v1.CORSConfiguration
-	(StorageClass)(0),                             // 16: nebius.storage.v1.StorageClass
-	(*BucketPolicy)(nil),                          // 17: nebius.storage.v1.BucketPolicy
-	(*ReadOptimized)(nil),                         // 18: nebius.storage.v1.ReadOptimized
-	(*BucketCounters)(nil),                        // 19: nebius.storage.v1.BucketCounters
-	(*timestamppb.Timestamp)(nil),                 // 20: google.protobuf.Timestamp
-	(*InsecureEndpoint)(nil),                      // 21: nebius.storage.v1.InsecureEndpoint
+	(*BucketSpec_SmartCache)(nil),                 // 11: nebius.storage.v1.BucketSpec.SmartCache
+	(*BucketSpec_SmartCache_Rule)(nil),            // 12: nebius.storage.v1.BucketSpec.SmartCache.Rule
+	(*LastAccessConfiguration_Condition)(nil),     // 13: nebius.storage.v1.LastAccessConfiguration.Condition
+	(*v1.ResourceMetadata)(nil),                   // 14: nebius.common.v1.ResourceMetadata
+	(VersioningPolicy)(0),                         // 15: nebius.storage.v1.VersioningPolicy
+	(*LifecycleConfiguration)(nil),                // 16: nebius.storage.v1.LifecycleConfiguration
+	(*CORSConfiguration)(nil),                     // 17: nebius.storage.v1.CORSConfiguration
+	(StorageClass)(0),                             // 18: nebius.storage.v1.StorageClass
+	(*BucketPolicy)(nil),                          // 19: nebius.storage.v1.BucketPolicy
+	(*ReadOptimized)(nil),                         // 20: nebius.storage.v1.ReadOptimized
+	(*BucketCounters)(nil),                        // 21: nebius.storage.v1.BucketCounters
+	(*timestamppb.Timestamp)(nil),                 // 22: google.protobuf.Timestamp
+	(*InsecureEndpoint)(nil),                      // 23: nebius.storage.v1.InsecureEndpoint
 }
 var file_nebius_storage_v1_bucket_proto_depIdxs = []int32{
-	12, // 0: nebius.storage.v1.Bucket.metadata:type_name -> nebius.common.v1.ResourceMetadata
+	14, // 0: nebius.storage.v1.Bucket.metadata:type_name -> nebius.common.v1.ResourceMetadata
 	7,  // 1: nebius.storage.v1.Bucket.spec:type_name -> nebius.storage.v1.BucketSpec
 	8,  // 2: nebius.storage.v1.Bucket.status:type_name -> nebius.storage.v1.BucketStatus
-	13, // 3: nebius.storage.v1.BucketSpec.versioning_policy:type_name -> nebius.storage.v1.VersioningPolicy
-	14, // 4: nebius.storage.v1.BucketSpec.lifecycle_configuration:type_name -> nebius.storage.v1.LifecycleConfiguration
-	15, // 5: nebius.storage.v1.BucketSpec.cors:type_name -> nebius.storage.v1.CORSConfiguration
-	16, // 6: nebius.storage.v1.BucketSpec.default_storage_class:type_name -> nebius.storage.v1.StorageClass
+	15, // 3: nebius.storage.v1.BucketSpec.versioning_policy:type_name -> nebius.storage.v1.VersioningPolicy
+	16, // 4: nebius.storage.v1.BucketSpec.lifecycle_configuration:type_name -> nebius.storage.v1.LifecycleConfiguration
+	17, // 5: nebius.storage.v1.BucketSpec.cors:type_name -> nebius.storage.v1.CORSConfiguration
+	18, // 6: nebius.storage.v1.BucketSpec.default_storage_class:type_name -> nebius.storage.v1.StorageClass
 	0,  // 7: nebius.storage.v1.BucketSpec.object_audit_logging:type_name -> nebius.storage.v1.BucketSpec.ObjectAuditLogging
-	17, // 8: nebius.storage.v1.BucketSpec.bucket_policy:type_name -> nebius.storage.v1.BucketPolicy
+	19, // 8: nebius.storage.v1.BucketSpec.bucket_policy:type_name -> nebius.storage.v1.BucketPolicy
 	10, // 9: nebius.storage.v1.BucketSpec.filesystem_bucket:type_name -> nebius.storage.v1.BucketSpec.FilesystemBucketType
 	9,  // 10: nebius.storage.v1.BucketSpec.last_access:type_name -> nebius.storage.v1.LastAccessConfiguration
-	18, // 11: nebius.storage.v1.BucketSpec.read_optimized:type_name -> nebius.storage.v1.ReadOptimized
-	19, // 12: nebius.storage.v1.BucketStatus.counters:type_name -> nebius.storage.v1.BucketCounters
-	1,  // 13: nebius.storage.v1.BucketStatus.state:type_name -> nebius.storage.v1.BucketStatus.State
-	2,  // 14: nebius.storage.v1.BucketStatus.suspension_state:type_name -> nebius.storage.v1.BucketStatus.SuspensionState
-	20, // 15: nebius.storage.v1.BucketStatus.deleted_at:type_name -> google.protobuf.Timestamp
-	20, // 16: nebius.storage.v1.BucketStatus.purge_at:type_name -> google.protobuf.Timestamp
-	21, // 17: nebius.storage.v1.BucketStatus.insecure_endpoint:type_name -> nebius.storage.v1.InsecureEndpoint
-	3,  // 18: nebius.storage.v1.BucketStatus.bucket_type:type_name -> nebius.storage.v1.BucketStatus.BucketType
-	11, // 19: nebius.storage.v1.LastAccessConfiguration.conditions:type_name -> nebius.storage.v1.LastAccessConfiguration.Condition
-	4,  // 20: nebius.storage.v1.LastAccessConfiguration.Condition.type:type_name -> nebius.storage.v1.LastAccessConfiguration.Condition.Type
-	5,  // 21: nebius.storage.v1.LastAccessConfiguration.Condition.methods:type_name -> nebius.storage.v1.LastAccessConfiguration.Condition.Method
-	22, // [22:22] is the sub-list for method output_type
-	22, // [22:22] is the sub-list for method input_type
-	22, // [22:22] is the sub-list for extension type_name
-	22, // [22:22] is the sub-list for extension extendee
-	0,  // [0:22] is the sub-list for field type_name
+	11, // 11: nebius.storage.v1.BucketSpec.smart_cache:type_name -> nebius.storage.v1.BucketSpec.SmartCache
+	20, // 12: nebius.storage.v1.BucketSpec.read_optimized:type_name -> nebius.storage.v1.ReadOptimized
+	21, // 13: nebius.storage.v1.BucketStatus.counters:type_name -> nebius.storage.v1.BucketCounters
+	1,  // 14: nebius.storage.v1.BucketStatus.state:type_name -> nebius.storage.v1.BucketStatus.State
+	2,  // 15: nebius.storage.v1.BucketStatus.suspension_state:type_name -> nebius.storage.v1.BucketStatus.SuspensionState
+	22, // 16: nebius.storage.v1.BucketStatus.deleted_at:type_name -> google.protobuf.Timestamp
+	22, // 17: nebius.storage.v1.BucketStatus.purge_at:type_name -> google.protobuf.Timestamp
+	23, // 18: nebius.storage.v1.BucketStatus.insecure_endpoint:type_name -> nebius.storage.v1.InsecureEndpoint
+	3,  // 19: nebius.storage.v1.BucketStatus.bucket_type:type_name -> nebius.storage.v1.BucketStatus.BucketType
+	13, // 20: nebius.storage.v1.LastAccessConfiguration.conditions:type_name -> nebius.storage.v1.LastAccessConfiguration.Condition
+	12, // 21: nebius.storage.v1.BucketSpec.SmartCache.rules:type_name -> nebius.storage.v1.BucketSpec.SmartCache.Rule
+	4,  // 22: nebius.storage.v1.LastAccessConfiguration.Condition.type:type_name -> nebius.storage.v1.LastAccessConfiguration.Condition.Type
+	5,  // 23: nebius.storage.v1.LastAccessConfiguration.Condition.methods:type_name -> nebius.storage.v1.LastAccessConfiguration.Condition.Method
+	24, // [24:24] is the sub-list for method output_type
+	24, // [24:24] is the sub-list for method input_type
+	24, // [24:24] is the sub-list for extension type_name
+	24, // [24:24] is the sub-list for extension extendee
+	0,  // [0:24] is the sub-list for field type_name
 }
 
 func init() { file_nebius_storage_v1_bucket_proto_init() }
@@ -1108,7 +1243,7 @@ func file_nebius_storage_v1_bucket_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nebius_storage_v1_bucket_proto_rawDesc), len(file_nebius_storage_v1_bucket_proto_rawDesc)),
 			NumEnums:      6,
-			NumMessages:   6,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

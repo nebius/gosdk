@@ -955,6 +955,7 @@ func TestMask_Equal(t *testing.T) {
 func TestMask_Copy(t *testing.T) {
 	t.Parallel()
 	t.Run("simple", func(t *testing.T) {
+		t.Parallel()
 		infiniteMask := New()
 		infiniteMask.Any = infiniteMask
 		infiniteMaskError := strings.Repeat("*: ", recursionTooDeep-1) + "recursion too deep"
