@@ -395,7 +395,7 @@ var File_nebius_vpc_v1_security_rule_service_proto protoreflect.FileDescriptor
 
 const file_nebius_vpc_v1_security_rule_service_proto_rawDesc = "" +
 	"\n" +
-	")nebius/vpc/v1/security_rule_service.proto\x12\rnebius.vpc.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a!nebius/vpc/v1/security_rule.proto\"D\n" +
+	")nebius/vpc/v1/security_rule_service.proto\x12\rnebius.vpc.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a!nebius/vpc/v1/security_rule.proto\x1a5nebius/vpc/v1/security_rule_evaluation_messages.proto\"D\n" +
 	"\x16GetSecurityRuleRequest\x12*\n" +
 	"\x02id\x18\x01 \x01(\tB\x1a\xbaH\x03\xc8\x01\x01\xe2J\x11\n" +
 	"\x0fvpcsecurityruleR\x02id\"t\n" +
@@ -422,14 +422,15 @@ const file_nebius_vpc_v1_security_rule_service_proto_rawDesc = "" +
 	"\x04spec\x18\x02 \x01(\v2\x1f.nebius.vpc.v1.SecurityRuleSpecR\x04spec\"G\n" +
 	"\x19DeleteSecurityRuleRequest\x12*\n" +
 	"\x02id\x18\x01 \x01(\tB\x1a\xbaH\x03\xc8\x01\x01\xe2J\x11\n" +
-	"\x0fvpcsecurityruleR\x02id2\x8d\x04\n" +
+	"\x0fvpcsecurityruleR\x02id2\xf4\x04\n" +
 	"\x13SecurityRuleService\x12I\n" +
 	"\x03Get\x12%.nebius.vpc.v1.GetSecurityRuleRequest\x1a\x1b.nebius.vpc.v1.SecurityRule\x12U\n" +
 	"\tGetByName\x12+.nebius.vpc.v1.GetSecurityRuleByNameRequest\x1a\x1b.nebius.vpc.v1.SecurityRule\x12Y\n" +
 	"\x04List\x12'.nebius.vpc.v1.ListSecurityRulesRequest\x1a(.nebius.vpc.v1.ListSecurityRulesResponse\x12O\n" +
 	"\x06Create\x12(.nebius.vpc.v1.CreateSecurityRuleRequest\x1a\x1b.nebius.common.v1.Operation\x12O\n" +
 	"\x06Update\x12(.nebius.vpc.v1.UpdateSecurityRuleRequest\x1a\x1b.nebius.common.v1.Operation\x12O\n" +
-	"\x06Delete\x12(.nebius.vpc.v1.DeleteSecurityRuleRequest\x1a\x1b.nebius.common.v1.Operation\x1a\x06\xbaJ\x03vpcB_\n" +
+	"\x06Delete\x12(.nebius.vpc.v1.DeleteSecurityRuleRequest\x1a\x1b.nebius.common.v1.Operation\x12e\n" +
+	"\bEvaluate\x12+.nebius.vpc.v1.EvaluateSecurityRulesRequest\x1a,.nebius.vpc.v1.EvaluateSecurityRulesResponse\x1a\x06\xbaJ\x03vpcB_\n" +
 	"\x14ai.nebius.pub.vpc.v1B\x18SecurityRuleServiceProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/vpc/v1b\x06proto3"
 
 var (
@@ -446,17 +447,19 @@ func file_nebius_vpc_v1_security_rule_service_proto_rawDescGZIP() []byte {
 
 var file_nebius_vpc_v1_security_rule_service_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_nebius_vpc_v1_security_rule_service_proto_goTypes = []any{
-	(*GetSecurityRuleRequest)(nil),       // 0: nebius.vpc.v1.GetSecurityRuleRequest
-	(*GetSecurityRuleByNameRequest)(nil), // 1: nebius.vpc.v1.GetSecurityRuleByNameRequest
-	(*ListSecurityRulesRequest)(nil),     // 2: nebius.vpc.v1.ListSecurityRulesRequest
-	(*ListSecurityRulesResponse)(nil),    // 3: nebius.vpc.v1.ListSecurityRulesResponse
-	(*CreateSecurityRuleRequest)(nil),    // 4: nebius.vpc.v1.CreateSecurityRuleRequest
-	(*UpdateSecurityRuleRequest)(nil),    // 5: nebius.vpc.v1.UpdateSecurityRuleRequest
-	(*DeleteSecurityRuleRequest)(nil),    // 6: nebius.vpc.v1.DeleteSecurityRuleRequest
-	(*SecurityRule)(nil),                 // 7: nebius.vpc.v1.SecurityRule
-	(*v1.ResourceMetadata)(nil),          // 8: nebius.common.v1.ResourceMetadata
-	(*SecurityRuleSpec)(nil),             // 9: nebius.vpc.v1.SecurityRuleSpec
-	(*v1.Operation)(nil),                 // 10: nebius.common.v1.Operation
+	(*GetSecurityRuleRequest)(nil),        // 0: nebius.vpc.v1.GetSecurityRuleRequest
+	(*GetSecurityRuleByNameRequest)(nil),  // 1: nebius.vpc.v1.GetSecurityRuleByNameRequest
+	(*ListSecurityRulesRequest)(nil),      // 2: nebius.vpc.v1.ListSecurityRulesRequest
+	(*ListSecurityRulesResponse)(nil),     // 3: nebius.vpc.v1.ListSecurityRulesResponse
+	(*CreateSecurityRuleRequest)(nil),     // 4: nebius.vpc.v1.CreateSecurityRuleRequest
+	(*UpdateSecurityRuleRequest)(nil),     // 5: nebius.vpc.v1.UpdateSecurityRuleRequest
+	(*DeleteSecurityRuleRequest)(nil),     // 6: nebius.vpc.v1.DeleteSecurityRuleRequest
+	(*SecurityRule)(nil),                  // 7: nebius.vpc.v1.SecurityRule
+	(*v1.ResourceMetadata)(nil),           // 8: nebius.common.v1.ResourceMetadata
+	(*SecurityRuleSpec)(nil),              // 9: nebius.vpc.v1.SecurityRuleSpec
+	(*EvaluateSecurityRulesRequest)(nil),  // 10: nebius.vpc.v1.EvaluateSecurityRulesRequest
+	(*v1.Operation)(nil),                  // 11: nebius.common.v1.Operation
+	(*EvaluateSecurityRulesResponse)(nil), // 12: nebius.vpc.v1.EvaluateSecurityRulesResponse
 }
 var file_nebius_vpc_v1_security_rule_service_proto_depIdxs = []int32{
 	7,  // 0: nebius.vpc.v1.ListSecurityRulesResponse.items:type_name -> nebius.vpc.v1.SecurityRule
@@ -470,14 +473,16 @@ var file_nebius_vpc_v1_security_rule_service_proto_depIdxs = []int32{
 	4,  // 8: nebius.vpc.v1.SecurityRuleService.Create:input_type -> nebius.vpc.v1.CreateSecurityRuleRequest
 	5,  // 9: nebius.vpc.v1.SecurityRuleService.Update:input_type -> nebius.vpc.v1.UpdateSecurityRuleRequest
 	6,  // 10: nebius.vpc.v1.SecurityRuleService.Delete:input_type -> nebius.vpc.v1.DeleteSecurityRuleRequest
-	7,  // 11: nebius.vpc.v1.SecurityRuleService.Get:output_type -> nebius.vpc.v1.SecurityRule
-	7,  // 12: nebius.vpc.v1.SecurityRuleService.GetByName:output_type -> nebius.vpc.v1.SecurityRule
-	3,  // 13: nebius.vpc.v1.SecurityRuleService.List:output_type -> nebius.vpc.v1.ListSecurityRulesResponse
-	10, // 14: nebius.vpc.v1.SecurityRuleService.Create:output_type -> nebius.common.v1.Operation
-	10, // 15: nebius.vpc.v1.SecurityRuleService.Update:output_type -> nebius.common.v1.Operation
-	10, // 16: nebius.vpc.v1.SecurityRuleService.Delete:output_type -> nebius.common.v1.Operation
-	11, // [11:17] is the sub-list for method output_type
-	5,  // [5:11] is the sub-list for method input_type
+	10, // 11: nebius.vpc.v1.SecurityRuleService.Evaluate:input_type -> nebius.vpc.v1.EvaluateSecurityRulesRequest
+	7,  // 12: nebius.vpc.v1.SecurityRuleService.Get:output_type -> nebius.vpc.v1.SecurityRule
+	7,  // 13: nebius.vpc.v1.SecurityRuleService.GetByName:output_type -> nebius.vpc.v1.SecurityRule
+	3,  // 14: nebius.vpc.v1.SecurityRuleService.List:output_type -> nebius.vpc.v1.ListSecurityRulesResponse
+	11, // 15: nebius.vpc.v1.SecurityRuleService.Create:output_type -> nebius.common.v1.Operation
+	11, // 16: nebius.vpc.v1.SecurityRuleService.Update:output_type -> nebius.common.v1.Operation
+	11, // 17: nebius.vpc.v1.SecurityRuleService.Delete:output_type -> nebius.common.v1.Operation
+	12, // 18: nebius.vpc.v1.SecurityRuleService.Evaluate:output_type -> nebius.vpc.v1.EvaluateSecurityRulesResponse
+	12, // [12:19] is the sub-list for method output_type
+	5,  // [5:12] is the sub-list for method input_type
 	5,  // [5:5] is the sub-list for extension type_name
 	5,  // [5:5] is the sub-list for extension extendee
 	0,  // [0:5] is the sub-list for field type_name
@@ -489,6 +494,7 @@ func file_nebius_vpc_v1_security_rule_service_proto_init() {
 		return
 	}
 	file_nebius_vpc_v1_security_rule_proto_init()
+	file_nebius_vpc_v1_security_rule_evaluation_messages_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

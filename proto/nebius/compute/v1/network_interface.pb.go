@@ -310,8 +310,10 @@ type NetworkInterfaceStatus struct {
 	Fqdn string `protobuf:"bytes,9,opt,name=fqdn,proto3" json:"fqdn,omitempty"`
 	// Effective security groups associated with the network interface.
 	SecurityGroups []*SecurityGroupStatus `protobuf:"bytes,10,rep,name=security_groups,json=securityGroups,proto3" json:"security_groups,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// Subnet ID used by the interface, including when spec.subnet_id is omitted.
+	SubnetId      string `protobuf:"bytes,11,opt,name=subnet_id,json=subnetId,proto3" json:"subnet_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *NetworkInterfaceStatus) Reset() {
@@ -398,6 +400,13 @@ func (x *NetworkInterfaceStatus) GetSecurityGroups() []*SecurityGroupStatus {
 		return x.SecurityGroups
 	}
 	return nil
+}
+
+func (x *NetworkInterfaceStatus) GetSubnetId() string {
+	if x != nil {
+		return x.SubnetId
+	}
+	return ""
 }
 
 type IPAddressStatus struct {
@@ -678,7 +687,7 @@ const file_nebius_compute_v1_network_interface_proto_rawDesc = "" +
 	"allocation\"H\n" +
 	"\aIPAlias\x12=\n" +
 	"\rallocation_id\x18\x01 \x01(\tB\x18\xbaH\x03\xc8\x01\x01\xe2J\x0f\n" +
-	"\rvpcallocationR\fallocationId\"\x9f\x03\n" +
+	"\rvpcallocationR\fallocationId\"\xcc\x03\n" +
 	"\x16NetworkInterfaceStatus\x12\x14\n" +
 	"\x05index\x18\x01 \x01(\x05R\x05index\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12A\n" +
@@ -690,7 +699,9 @@ const file_nebius_compute_v1_network_interface_proto_rawDesc = "" +
 	"macAddress\x12\x12\n" +
 	"\x04fqdn\x18\t \x01(\tR\x04fqdn\x12O\n" +
 	"\x0fsecurity_groups\x18\n" +
-	" \x03(\v2&.nebius.compute.v1.SecurityGroupStatusR\x0esecurityGroups\"d\n" +
+	" \x03(\v2&.nebius.compute.v1.SecurityGroupStatusR\x0esecurityGroups\x12+\n" +
+	"\tsubnet_id\x18\v \x01(\tB\x0e\xe2J\v\n" +
+	"\tvpcsubnetR\bsubnetId\"d\n" +
 	"\x0fIPAddressStatus\x12\x18\n" +
 	"\aaddress\x18\x01 \x01(\tR\aaddress\x127\n" +
 	"\rallocation_id\x18\x02 \x01(\tB\x12\xe2J\x0f\n" +

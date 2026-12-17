@@ -34,6 +34,7 @@ type SecurityRuleService interface {
 	Create(context.Context, *v1.CreateSecurityRuleRequest, ...grpc.CallOption) (operations.Operation, error)
 	Update(context.Context, *v1.UpdateSecurityRuleRequest, ...grpc.CallOption) (operations.Operation, error)
 	Delete(context.Context, *v1.DeleteSecurityRuleRequest, ...grpc.CallOption) (operations.Operation, error)
+	Evaluate(context.Context, *v1.EvaluateSecurityRulesRequest, ...grpc.CallOption) (*v1.EvaluateSecurityRulesResponse, error)
 	GetOperation(context.Context, *v11.GetOperationRequest, ...grpc.CallOption) (operations.Operation, error)
 	ListOperations(context.Context, *v11.ListOperationsRequest, ...grpc.CallOption) (*v11.ListOperationsResponse, error)
 }
@@ -227,6 +228,21 @@ func (s securityRuleService) Delete(ctx context.Context, request *v1.DeleteSecur
 		return nil, err
 	}
 	return operations.New(op, v11.NewOperationServiceClient(con))
+}
+
+func (s securityRuleService) Evaluate(ctx context.Context, request *v1.EvaluateSecurityRulesRequest, opts ...grpc.CallOption) (
+	*v1.EvaluateSecurityRulesResponse,
+	error,
+) {
+	address, err := s.sdk.Resolve(ctx, SecurityRuleServiceID)
+	if err != nil {
+		return nil, err
+	}
+	con, err := s.sdk.Dial(ctx, address)
+	if err != nil {
+		return nil, err
+	}
+	return v1.NewSecurityRuleServiceClient(con).Evaluate(ctx, request, opts...)
 }
 
 func (s securityRuleService) GetOperation(ctx context.Context, request *v11.GetOperationRequest, opts ...grpc.CallOption) (operations.Operation, error) {
