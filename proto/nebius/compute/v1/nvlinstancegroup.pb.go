@@ -195,6 +195,13 @@ type NVLInstanceGroupStatus struct {
 	Instances map[string]*NVLInstanceGroupStatus_InstanceInfo `protobuf:"bytes,1,rep,name=instances,proto3" json:"instances,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// Indicates whether there is an ongoing operation with any VM in the InstanceGroup
 	Reconciling bool `protobuf:"varint,3,opt,name=reconciling,proto3" json:"reconciling,omitempty"`
+	// Number of nodes in the rack that are healthy and can host a VM of this
+	// group. Includes nodes that already run a VM of the group. Excludes nodes
+	// under maintenance or otherwise unable to start a VM.
+	TotalNodesSchedulable int64 `protobuf:"varint,7,opt,name=total_nodes_schedulable,json=totalNodesSchedulable,proto3" json:"total_nodes_schedulable,omitempty"`
+	// Number of schedulable nodes that currently have no running VM and can host
+	// a new one.
+	AvailableSchedulableNodes int64 `protobuf:"varint,8,opt,name=available_schedulable_nodes,json=availableSchedulableNodes,proto3" json:"available_schedulable_nodes,omitempty"`
 	// ID of the active nebius.compute.v2 maintenance event with the earliest deadline for this NVLink instance group.
 	// Empty if the group has no active maintenance events.
 	MaintenanceEventId string `protobuf:"bytes,11,opt,name=maintenance_event_id,json=maintenanceEventId,proto3" json:"maintenance_event_id,omitempty"`
@@ -244,6 +251,20 @@ func (x *NVLInstanceGroupStatus) GetReconciling() bool {
 		return x.Reconciling
 	}
 	return false
+}
+
+func (x *NVLInstanceGroupStatus) GetTotalNodesSchedulable() int64 {
+	if x != nil {
+		return x.TotalNodesSchedulable
+	}
+	return 0
+}
+
+func (x *NVLInstanceGroupStatus) GetAvailableSchedulableNodes() int64 {
+	if x != nil {
+		return x.AvailableSchedulableNodes
+	}
+	return 0
 }
 
 func (x *NVLInstanceGroupStatus) GetMaintenanceEventId() string {
@@ -315,10 +336,12 @@ const file_nebius_compute_v1_nvlinstancegroup_proto_rawDesc = "" +
 	"\x14NVLInstanceGroupType\x12\x0f\n" +
 	"\vUNSPECIFIED\x10\x00\x12\t\n" +
 	"\x05GB200\x10\x01\x12\t\n" +
-	"\x05GB300\x10\x02\"\xc3\x03\n" +
+	"\x05GB300\x10\x02\"\xbb\x04\n" +
 	"\x16NVLInstanceGroupStatus\x12V\n" +
 	"\tinstances\x18\x01 \x03(\v28.nebius.compute.v1.NVLInstanceGroupStatus.InstancesEntryR\tinstances\x12 \n" +
-	"\vreconciling\x18\x03 \x01(\bR\vreconciling\x12I\n" +
+	"\vreconciling\x18\x03 \x01(\bR\vreconciling\x126\n" +
+	"\x17total_nodes_schedulable\x18\a \x01(\x03R\x15totalNodesSchedulable\x12>\n" +
+	"\x1bavailable_schedulable_nodes\x18\b \x01(\x03R\x19availableSchedulableNodes\x12I\n" +
 	"\x14maintenance_event_id\x18\v \x01(\tB\x17\xe2J\x14\n" +
 	"\x12computemaintenanceR\x12maintenanceEventId\x1an\n" +
 	"\fInstanceInfo\x12^\n" +

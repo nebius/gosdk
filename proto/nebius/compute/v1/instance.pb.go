@@ -448,7 +448,8 @@ type InstanceSpec struct {
 	// Instance's hostname. Used to generate default DNS record in format `<hostname>.<network_id>.compute.internal.`
 	// or `<instance_id>.<network_id>.compute.internal.` if hostname is not specified.
 	Hostname string `protobuf:"bytes,20,opt,name=hostname,proto3" json:"hostname,omitempty"`
-	// NVLink Instance Group ID associated with the VM
+	// ID of the NVLink instance group for this VM.
+	// You can set this ID only when you create the VM.
 	NvlInstanceGroupId string             `protobuf:"bytes,21,opt,name=nvl_instance_group_id,json=nvlInstanceGroupId,proto3" json:"nvl_instance_group_id,omitempty"`
 	ReservationPolicy  *ReservationPolicy `protobuf:"bytes,23,opt,name=reservation_policy,json=reservationPolicy,proto3" json:"reservation_policy,omitempty"`
 	// Local disks are meaningfully different from regular (remote) disks:
@@ -1760,7 +1761,7 @@ const file_nebius_compute_v1_instance_proto_rawDesc = "" +
 	"\x02id\x12\x11\n" +
 	"\x0fcomputeinstanceR\bmetadata\x123\n" +
 	"\x04spec\x18\x02 \x01(\v2\x1f.nebius.compute.v1.InstanceSpecR\x04spec\x129\n" +
-	"\x06status\x18\x03 \x01(\v2!.nebius.compute.v1.InstanceStatusR\x06status\"\xc4\v\n" +
+	"\x06status\x18\x03 \x01(\v2!.nebius.compute.v1.InstanceStatusR\x06status\"\xc8\v\n" +
 	"\fInstanceSpec\x12E\n" +
 	"\x12service_account_id\x18\x01 \x01(\tB\x17\xbaJ\x01\x02\xe2J\x10\n" +
 	"\x0eserviceaccountR\x10serviceAccountId\x12F\n" +
@@ -1776,8 +1777,8 @@ const file_nebius_compute_v1_instance_proto_rawDesc = "" +
 	"\x0frecovery_policy\x18\x0f \x01(\x0e2).nebius.compute.v1.InstanceRecoveryPolicyB\x04\xbaJ\x01\x02R\x0erecoveryPolicy\x12D\n" +
 	"\vpreemptible\x18\x13 \x01(\v2\".nebius.compute.v1.PreemptibleSpecR\vpreemptible\x12\x93\x01\n" +
 	"\bhostname\x18\x14 \x01(\tBw\xbaHt\xba\x01q\n" +
-	"\x0ehostname.valid\x12\x1evalue must be a valid hostname\x1a?this == '' || this.matches('^[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$')R\bhostname\x12O\n" +
-	"\x15nvl_instance_group_id\x18\x15 \x01(\tB\x1c\xe2J\x19\n" +
+	"\x0ehostname.valid\x12\x1evalue must be a valid hostname\x1a?this == '' || this.matches('^[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$')R\bhostname\x12S\n" +
+	"\x15nvl_instance_group_id\x18\x15 \x01(\tB \xbaJ\x01\x02\xe2J\x19\n" +
 	"\x17computenvlinstancegroupR\x12nvlInstanceGroupId\x12S\n" +
 	"\x12reservation_policy\x18\x17 \x01(\v2$.nebius.compute.v1.ReservationPolicyR\x11reservationPolicy\x12B\n" +
 	"\vlocal_disks\x18\x18 \x01(\v2!.nebius.compute.v1.LocalDisksSpecR\n" +
