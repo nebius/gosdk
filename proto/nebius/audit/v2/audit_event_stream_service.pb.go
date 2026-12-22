@@ -87,7 +87,7 @@ func (x *CreateAuditEventStreamRequest) GetRegion() string {
 
 type UpdateAuditEventStreamRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The metadata of the stream. Set `metadata.id` to identify the stream.
+	// Set `metadata.id` to identify the stream. Other metadata fields are optional.
 	Metadata *v1.ResourceMetadata `protobuf:"bytes,1,opt,name=metadata,proto3" json:"metadata,omitempty"`
 	// The stream fields to update.
 	Spec          *AuditEventStreamSpec `protobuf:"bytes,2,opt,name=spec,proto3" json:"spec,omitempty"`
@@ -418,10 +418,10 @@ const file_nebius_audit_v2_audit_event_stream_service_proto_rawDesc = "" +
 	"\x1dCreateAuditEventStreamRequest\x12F\n" +
 	"\bmetadata\x18\x01 \x01(\v2\".nebius.common.v1.ResourceMetadataB\x06\xbaH\x03\xc8\x01\x01R\bmetadata\x12A\n" +
 	"\x04spec\x18\x02 \x01(\v2%.nebius.audit.v2.AuditEventStreamSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12\x1e\n" +
-	"\x06region\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x06region\"\xaa\x01\n" +
+	"\x06region\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x06region\"\xa2\x01\n" +
 	"\x1dUpdateAuditEventStreamRequest\x12F\n" +
-	"\bmetadata\x18\x01 \x01(\v2\".nebius.common.v1.ResourceMetadataB\x06\xbaH\x03\xc8\x01\x01R\bmetadata\x12A\n" +
-	"\x04spec\x18\x02 \x01(\v2%.nebius.audit.v2.AuditEventStreamSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\"L\n" +
+	"\bmetadata\x18\x01 \x01(\v2\".nebius.common.v1.ResourceMetadataB\x06\xbaH\x03\xc8\x01\x01R\bmetadata\x129\n" +
+	"\x04spec\x18\x02 \x01(\v2%.nebius.audit.v2.AuditEventStreamSpecR\x04spec\"L\n" +
 	"\x1dDeleteAuditEventStreamRequest\x12+\n" +
 	"\x02id\x18\x01 \x01(\tB\x1b\xbaH\x03\xc8\x01\x01\xe2J\x12\n" +
 	"\x10auditeventstreamR\x02id\"I\n" +
