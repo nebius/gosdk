@@ -7,6 +7,7 @@
 package v1
 
 import (
+	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/nebius/gosdk/proto/nebius"
 	v1 "github.com/nebius/gosdk/proto/nebius/common/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
@@ -24,8 +25,9 @@ const (
 )
 
 type GetTenantUserAccountRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"` // Tenant user account ID, such as `tenantuseraccount-{region}someuniquesuffix`.
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Tenant user account ID, such as `tenantuseraccount-{region}someuniquesuffix`.
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -194,8 +196,9 @@ func (x *ListTenantUserAccountsResponse) GetNextPageToken() string {
 }
 
 type BlockTenantUserAccountRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Tenant user account ID, such as `tenantuseraccount-{region}someuniquesuffix`.
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -238,8 +241,9 @@ func (x *BlockTenantUserAccountRequest) GetId() string {
 }
 
 type UnblockTenantUserAccountRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Tenant user account ID, such as `tenantuseraccount-{region}someuniquesuffix`.
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -285,9 +289,10 @@ var File_nebius_iam_v1_tenant_user_account_service_proto protoreflect.FileDescri
 
 const file_nebius_iam_v1_tenant_user_account_service_proto_rawDesc = "" +
 	"\n" +
-	"/nebius/iam/v1/tenant_user_account_service.proto\x12\rnebius.iam.v1\x1a\x18nebius/annotations.proto\x1a nebius/common/v1/operation.proto\x1a'nebius/iam/v1/tenant_user_account.proto\"-\n" +
-	"\x1bGetTenantUserAccountRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"\x95\x01\n" +
+	"/nebius/iam/v1/tenant_user_account_service.proto\x12\rnebius.iam.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a nebius/common/v1/operation.proto\x1a'nebius/iam/v1/tenant_user_account.proto\"K\n" +
+	"\x1bGetTenantUserAccountRequest\x12,\n" +
+	"\x02id\x18\x01 \x01(\tB\x1c\xbaH\x03\xc8\x01\x01\xe2J\x13\n" +
+	"\x11tenantuseraccountR\x02id\"\x95\x01\n" +
 	"\x1dListTenantUserAccountsRequest\x12\x1b\n" +
 	"\tparent_id\x18\x01 \x01(\tR\bparentId\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x03R\bpageSize\x12\x1d\n" +
@@ -296,11 +301,13 @@ const file_nebius_iam_v1_tenant_user_account_service_proto_rawDesc = "" +
 	"\x06filter\x18\x04 \x01(\tB\x03\xc0J\x01R\x06filter\"\x80\x01\n" +
 	"\x1eListTenantUserAccountsResponse\x126\n" +
 	"\x05items\x18\x01 \x03(\v2 .nebius.iam.v1.TenantUserAccountR\x05items\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"/\n" +
-	"\x1dBlockTenantUserAccountRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"1\n" +
-	"\x1fUnblockTenantUserAccountRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id2\x8c\x03\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"M\n" +
+	"\x1dBlockTenantUserAccountRequest\x12,\n" +
+	"\x02id\x18\x01 \x01(\tB\x1c\xbaH\x03\xc8\x01\x01\xe2J\x13\n" +
+	"\x11tenantuseraccountR\x02id\"O\n" +
+	"\x1fUnblockTenantUserAccountRequest\x12,\n" +
+	"\x02id\x18\x01 \x01(\tB\x1c\xbaH\x03\xc8\x01\x01\xe2J\x13\n" +
+	"\x11tenantuseraccountR\x02id2\x8c\x03\n" +
 	"\x18TenantUserAccountService\x12S\n" +
 	"\x03Get\x12*.nebius.iam.v1.GetTenantUserAccountRequest\x1a .nebius.iam.v1.TenantUserAccount\x12c\n" +
 	"\x04List\x12,.nebius.iam.v1.ListTenantUserAccountsRequest\x1a-.nebius.iam.v1.ListTenantUserAccountsResponse\x12R\n" +

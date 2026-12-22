@@ -47,6 +47,7 @@ type AuditEventStreamServiceClient interface {
 	//
 	//
 	// Omitted fields keep their current values. Use the `x-resetmask` header to reset mutable fields to their defaults.
+	// Include the enclosing messages when you reset a nested field through the API gateway.
 	// The storage type and bucket are fixed when you create the stream.
 	Update(ctx context.Context, in *UpdateAuditEventStreamRequest, opts ...grpc.CallOption) (*v1.Operation, error)
 	// Deletes an audit event stream. Default CPL streams cannot be deleted.
@@ -137,6 +138,7 @@ type AuditEventStreamServiceServer interface {
 	//
 	//
 	// Omitted fields keep their current values. Use the `x-resetmask` header to reset mutable fields to their defaults.
+	// Include the enclosing messages when you reset a nested field through the API gateway.
 	// The storage type and bucket are fixed when you create the stream.
 	Update(context.Context, *UpdateAuditEventStreamRequest) (*v1.Operation, error)
 	// Deletes an audit event stream. Default CPL streams cannot be deleted.
