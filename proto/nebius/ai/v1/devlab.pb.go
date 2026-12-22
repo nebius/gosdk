@@ -400,6 +400,12 @@ type DevlabSpec struct {
 	PublicIp bool `protobuf:"varint,25,opt,name=public_ip,json=publicIp,proto3" json:"public_ip,omitempty"`
 	// Public keys to be authorized for SSH access to the Devlab.
 	SshAuthorizedKeys []string `protobuf:"bytes,26,rep,name=ssh_authorized_keys,json=sshAuthorizedKeys,proto3" json:"ssh_authorized_keys,omitempty"`
+	// If true, the Devlab uses a preemptible VM. The platform can stop this VM at any time.
+	// The workspace disk survives preemption. Restart the Devlab to resume work with a new session.
+	Preemptible bool `protobuf:"varint,27,opt,name=preemptible,proto3" json:"preemptible,omitempty"`
+	// For a preemptible VM, select follows_spot_price or spot_pricing_policy.
+	// For a regular VM, select on_demand or omit this field.
+	PricingModel *PricingModelSpec `protobuf:"bytes,28,opt,name=pricing_model,json=pricingModel,proto3" json:"pricing_model,omitempty"`
 	// Primary workspace storage for user state.
 	Workspace *DevlabSpec_Workspace `protobuf:"bytes,30,opt,name=workspace,proto3" json:"workspace,omitempty"`
 	// Primary web route exposed through the managed HTTPS endpoint.
@@ -580,6 +586,20 @@ func (x *DevlabSpec) GetPublicIp() bool {
 func (x *DevlabSpec) GetSshAuthorizedKeys() []string {
 	if x != nil {
 		return x.SshAuthorizedKeys
+	}
+	return nil
+}
+
+func (x *DevlabSpec) GetPreemptible() bool {
+	if x != nil {
+		return x.Preemptible
+	}
+	return false
+}
+
+func (x *DevlabSpec) GetPricingModel() *PricingModelSpec {
+	if x != nil {
+		return x.PricingModel
 	}
 	return nil
 }
@@ -1595,11 +1615,11 @@ var File_nebius_ai_v1_devlab_proto protoreflect.FileDescriptor
 
 const file_nebius_ai_v1_devlab_proto_rawDesc = "" +
 	"\n" +
-	"\x19nebius/ai/v1/devlab.proto\x12\fnebius.ai.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x18nebius/annotations.proto\x1a\x1cnebius/common/v1/error.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a\x1cnebius/compute/v1/disk.proto\x1a nebius/compute/v1/instance.proto\"\xcc\x01\n" +
+	"\x19nebius/ai/v1/devlab.proto\x12\fnebius.ai.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1anebius/ai/v1/pricing.proto\x1a\x18nebius/annotations.proto\x1a\x1cnebius/common/v1/error.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a\x1cnebius/compute/v1/disk.proto\x1a nebius/compute/v1/instance.proto\"\xcc\x01\n" +
 	"\x06Devlab\x12R\n" +
 	"\bmetadata\x18\x01 \x01(\v2\".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\aprojectR\bmetadata\x124\n" +
 	"\x04spec\x18\x02 \x01(\v2\x18.nebius.ai.v1.DevlabSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x128\n" +
-	"\x06status\x18\x03 \x01(\v2\x1a.nebius.ai.v1.DevlabStatusB\x04\xbaJ\x01\x05R\x06status\"\xeb5\n" +
+	"\x06status\x18\x03 \x01(\v2\x1a.nebius.ai.v1.DevlabStatusB\x04\xbaJ\x01\x05R\x06status\"\x929\n" +
 	"\n" +
 	"DevlabSpec\x12\x1a\n" +
 	"\x05image\x18\x01 \x01(\tB\x04\xbaJ\x01\x02R\x05image\x12g\n" +
@@ -1620,7 +1640,9 @@ const file_nebius_ai_v1_devlab_proto_rawDesc = "" +
 	"\tsubnet_id\x18\x18 \x01(\tB\x13\xbaJ\x02\x02\a\xe2J\v\n" +
 	"\tvpcsubnetR\bsubnetId\x12!\n" +
 	"\tpublic_ip\x18\x19 \x01(\bB\x04\xbaJ\x01\x02R\bpublicIp\x124\n" +
-	"\x13ssh_authorized_keys\x18\x1a \x03(\tB\x04\xbaJ\x01\x02R\x11sshAuthorizedKeys\x12L\n" +
+	"\x13ssh_authorized_keys\x18\x1a \x03(\tB\x04\xbaJ\x01\x02R\x11sshAuthorizedKeys\x12&\n" +
+	"\vpreemptible\x18\x1b \x01(\bB\x04\xbaJ\x01\x02R\vpreemptible\x12I\n" +
+	"\rpricing_model\x18\x1c \x01(\v2\x1e.nebius.ai.v1.PricingModelSpecB\x04\xbaJ\x01\x02R\fpricingModel\x12L\n" +
 	"\tworkspace\x18\x1e \x01(\v2\".nebius.ai.v1.DevlabSpec.WorkspaceB\n" +
 	"\xbaH\x03\xc8\x01\x01\xbaJ\x01\x02R\tworkspace\x12P\n" +
 	"\rprimary_route\x18\x1f \x01(\v2%.nebius.ai.v1.DevlabSpec.PrimaryRouteB\x04\xbaJ\x01\x02R\fprimaryRoute\x12D\n" +
@@ -1696,7 +1718,8 @@ const file_nebius_ai_v1_devlab_proto_rawDesc = "" +
 	"\n" +
 	"version_id\x18\x02 \x01(\tB\r\xe2J\n" +
 	"\n" +
-	"\bmbsecverR\tversionId:\x9c\x10\xbaH\x98\x10\x1a\xe2\x01\n" +
+	"\bmbsecverR\tversionId:\xd0\x12\xbaH\xcc\x12\x1a\xb1\x02\n" +
+	"!pricing_model_matches_preemptible\x12\xb6\x01Select pricing_model.follows_spot_price or pricing_model.spot_pricing_policy for a preemptible workload. For a regular workload, select pricing_model.on_demand or omit pricing_model.\x1aS(has(this.pricing_model) && !has(this.pricing_model.on_demand)) == this.preemptible\x1a\xe2\x01\n" +
 	"\x1fprimary_route_matches_http_port\x12Cprimary_route.container_port must reference an HTTP port from ports\x1az!has(this.primary_route) || this.ports.exists(p, p.container_port == this.primary_route.container_port && p.protocol == 1)\x1a\xe3\x02\n" +
 	"%volume_paths_do_not_overlap_workspace\x12?volume container_path must not overlap workspace.container_path\x1a\xf8\x01this.workspace.container_path == '' || this.volumes.all(v, !(v.container_path == this.workspace.container_path || v.container_path.startsWith(this.workspace.container_path + '/') || this.workspace.container_path.startsWith(v.container_path + '/')))\x1as\n" +
 	"\x1fimage_required_without_template\x12(image is required unless template is set\x1a&has(this.template) || this.image != ''\x1ay\n" +
@@ -1792,10 +1815,11 @@ var file_nebius_ai_v1_devlab_proto_goTypes = []any{
 	(*DevlabSpec_VolumeMount_S3Config)(nil), // 19: nebius.ai.v1.DevlabSpec.VolumeMount.S3Config
 	nil,                                     // 20: nebius.ai.v1.DevlabSpec.Template.InputFieldValuesEntry
 	(*v1.ResourceMetadata)(nil),             // 21: nebius.common.v1.ResourceMetadata
-	(*v1.ServiceError)(nil),                 // 22: nebius.common.v1.ServiceError
-	(v11.InstanceStatus_InstanceState)(0),   // 23: nebius.compute.v1.InstanceStatus.InstanceState
-	(v11.DiskSpec_DiskType)(0),              // 24: nebius.compute.v1.DiskSpec.DiskType
-	(*structpb.Value)(nil),                  // 25: google.protobuf.Value
+	(*PricingModelSpec)(nil),                // 22: nebius.ai.v1.PricingModelSpec
+	(*v1.ServiceError)(nil),                 // 23: nebius.common.v1.ServiceError
+	(v11.InstanceStatus_InstanceState)(0),   // 24: nebius.compute.v1.InstanceStatus.InstanceState
+	(v11.DiskSpec_DiskType)(0),              // 25: nebius.compute.v1.DiskSpec.DiskType
+	(*structpb.Value)(nil),                  // 26: google.protobuf.Value
 }
 var file_nebius_ai_v1_devlab_proto_depIdxs = []int32{
 	21, // 0: nebius.ai.v1.Devlab.metadata:type_name -> nebius.common.v1.ResourceMetadata
@@ -1806,31 +1830,32 @@ var file_nebius_ai_v1_devlab_proto_depIdxs = []int32{
 	11, // 5: nebius.ai.v1.DevlabSpec.volumes:type_name -> nebius.ai.v1.DevlabSpec.VolumeMount
 	13, // 6: nebius.ai.v1.DevlabSpec.registry_credentials:type_name -> nebius.ai.v1.DevlabSpec.RegistryCredentials
 	12, // 7: nebius.ai.v1.DevlabSpec.disk:type_name -> nebius.ai.v1.DevlabSpec.DiskSpec
-	14, // 8: nebius.ai.v1.DevlabSpec.workspace:type_name -> nebius.ai.v1.DevlabSpec.Workspace
-	15, // 9: nebius.ai.v1.DevlabSpec.primary_route:type_name -> nebius.ai.v1.DevlabSpec.PrimaryRoute
-	17, // 10: nebius.ai.v1.DevlabSpec.template:type_name -> nebius.ai.v1.DevlabSpec.Template
-	16, // 11: nebius.ai.v1.DevlabSpec.injected_files:type_name -> nebius.ai.v1.DevlabSpec.FileInjection
-	18, // 12: nebius.ai.v1.DevlabSpec.auth_token_mysterybox_secret:type_name -> nebius.ai.v1.DevlabSpec.MysteryBoxSecretRef
-	18, // 13: nebius.ai.v1.DevlabSpec.auth_token_secretstash_secret:type_name -> nebius.ai.v1.DevlabSpec.MysteryBoxSecretRef
-	8,  // 14: nebius.ai.v1.DevlabStatus.instances:type_name -> nebius.ai.v1.DevlabInstanceStatus
-	2,  // 15: nebius.ai.v1.DevlabStatus.state:type_name -> nebius.ai.v1.DevlabStatus.State
-	7,  // 16: nebius.ai.v1.DevlabStatus.state_details:type_name -> nebius.ai.v1.DevlabStateDetails
-	22, // 17: nebius.ai.v1.DevlabStateDetails.service_error:type_name -> nebius.common.v1.ServiceError
-	3,  // 18: nebius.ai.v1.DevlabInstanceStatus.state:type_name -> nebius.ai.v1.DevlabInstanceStatus.State
-	23, // 19: nebius.ai.v1.DevlabInstanceStatus.compute_instance_state:type_name -> nebius.compute.v1.InstanceStatus.InstanceState
-	18, // 20: nebius.ai.v1.DevlabSpec.EnvironmentVariable.mysterybox_secret:type_name -> nebius.ai.v1.DevlabSpec.MysteryBoxSecretRef
-	0,  // 21: nebius.ai.v1.DevlabSpec.Port.protocol:type_name -> nebius.ai.v1.DevlabSpec.Port.Protocol
-	1,  // 22: nebius.ai.v1.DevlabSpec.VolumeMount.mode:type_name -> nebius.ai.v1.DevlabSpec.VolumeMount.Mode
-	19, // 23: nebius.ai.v1.DevlabSpec.VolumeMount.s3_config:type_name -> nebius.ai.v1.DevlabSpec.VolumeMount.S3Config
-	24, // 24: nebius.ai.v1.DevlabSpec.DiskSpec.type:type_name -> nebius.compute.v1.DiskSpec.DiskType
-	20, // 25: nebius.ai.v1.DevlabSpec.Template.input_field_values:type_name -> nebius.ai.v1.DevlabSpec.Template.InputFieldValuesEntry
-	18, // 26: nebius.ai.v1.DevlabSpec.VolumeMount.S3Config.mysterybox_secret:type_name -> nebius.ai.v1.DevlabSpec.MysteryBoxSecretRef
-	25, // 27: nebius.ai.v1.DevlabSpec.Template.InputFieldValuesEntry.value:type_name -> google.protobuf.Value
-	28, // [28:28] is the sub-list for method output_type
-	28, // [28:28] is the sub-list for method input_type
-	28, // [28:28] is the sub-list for extension type_name
-	28, // [28:28] is the sub-list for extension extendee
-	0,  // [0:28] is the sub-list for field type_name
+	22, // 8: nebius.ai.v1.DevlabSpec.pricing_model:type_name -> nebius.ai.v1.PricingModelSpec
+	14, // 9: nebius.ai.v1.DevlabSpec.workspace:type_name -> nebius.ai.v1.DevlabSpec.Workspace
+	15, // 10: nebius.ai.v1.DevlabSpec.primary_route:type_name -> nebius.ai.v1.DevlabSpec.PrimaryRoute
+	17, // 11: nebius.ai.v1.DevlabSpec.template:type_name -> nebius.ai.v1.DevlabSpec.Template
+	16, // 12: nebius.ai.v1.DevlabSpec.injected_files:type_name -> nebius.ai.v1.DevlabSpec.FileInjection
+	18, // 13: nebius.ai.v1.DevlabSpec.auth_token_mysterybox_secret:type_name -> nebius.ai.v1.DevlabSpec.MysteryBoxSecretRef
+	18, // 14: nebius.ai.v1.DevlabSpec.auth_token_secretstash_secret:type_name -> nebius.ai.v1.DevlabSpec.MysteryBoxSecretRef
+	8,  // 15: nebius.ai.v1.DevlabStatus.instances:type_name -> nebius.ai.v1.DevlabInstanceStatus
+	2,  // 16: nebius.ai.v1.DevlabStatus.state:type_name -> nebius.ai.v1.DevlabStatus.State
+	7,  // 17: nebius.ai.v1.DevlabStatus.state_details:type_name -> nebius.ai.v1.DevlabStateDetails
+	23, // 18: nebius.ai.v1.DevlabStateDetails.service_error:type_name -> nebius.common.v1.ServiceError
+	3,  // 19: nebius.ai.v1.DevlabInstanceStatus.state:type_name -> nebius.ai.v1.DevlabInstanceStatus.State
+	24, // 20: nebius.ai.v1.DevlabInstanceStatus.compute_instance_state:type_name -> nebius.compute.v1.InstanceStatus.InstanceState
+	18, // 21: nebius.ai.v1.DevlabSpec.EnvironmentVariable.mysterybox_secret:type_name -> nebius.ai.v1.DevlabSpec.MysteryBoxSecretRef
+	0,  // 22: nebius.ai.v1.DevlabSpec.Port.protocol:type_name -> nebius.ai.v1.DevlabSpec.Port.Protocol
+	1,  // 23: nebius.ai.v1.DevlabSpec.VolumeMount.mode:type_name -> nebius.ai.v1.DevlabSpec.VolumeMount.Mode
+	19, // 24: nebius.ai.v1.DevlabSpec.VolumeMount.s3_config:type_name -> nebius.ai.v1.DevlabSpec.VolumeMount.S3Config
+	25, // 25: nebius.ai.v1.DevlabSpec.DiskSpec.type:type_name -> nebius.compute.v1.DiskSpec.DiskType
+	20, // 26: nebius.ai.v1.DevlabSpec.Template.input_field_values:type_name -> nebius.ai.v1.DevlabSpec.Template.InputFieldValuesEntry
+	18, // 27: nebius.ai.v1.DevlabSpec.VolumeMount.S3Config.mysterybox_secret:type_name -> nebius.ai.v1.DevlabSpec.MysteryBoxSecretRef
+	26, // 28: nebius.ai.v1.DevlabSpec.Template.InputFieldValuesEntry.value:type_name -> google.protobuf.Value
+	29, // [29:29] is the sub-list for method output_type
+	29, // [29:29] is the sub-list for method input_type
+	29, // [29:29] is the sub-list for extension type_name
+	29, // [29:29] is the sub-list for extension extendee
+	0,  // [0:29] is the sub-list for field type_name
 }
 
 func init() { file_nebius_ai_v1_devlab_proto_init() }
@@ -1838,6 +1863,7 @@ func file_nebius_ai_v1_devlab_proto_init() {
 	if File_nebius_ai_v1_devlab_proto != nil {
 		return
 	}
+	file_nebius_ai_v1_pricing_proto_init()
 	file_nebius_ai_v1_devlab_proto_msgTypes[5].OneofWrappers = []any{
 		(*DevlabSpec_EnvironmentVariable_Value)(nil),
 		(*DevlabSpec_EnvironmentVariable_MysteryboxSecret)(nil),
